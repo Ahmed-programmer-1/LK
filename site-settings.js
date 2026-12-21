@@ -34,5 +34,11 @@ window.SITE_SETTINGS = {
       "mobile": true
     }
   },
-  "indexNowKey": "6bac04eefe5c2774b57de4cbf60068d4"
+  "indexNowKey": "6bac04eefe5c2774b57de4cbf60068d4",
+  "about": {
+    "body": "",
+    "editorial": "",
+    "team": [],
+    "updated": "٢١ ديسمبر ٢٠٢٦"
+  }
 };
