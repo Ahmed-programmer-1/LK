@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/index.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/index.html</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/about.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/about.html</loc>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/contact.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/contact.html</loc>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/privacy.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/privacy.html</loc>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/news.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/news.html</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/schedule.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/schedule.html</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/polls.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/polls.html</loc>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/course-imla/</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/course-imla/</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <image:image>
@@ -38,7 +38,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/course-imla/s1/ep1.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/course-imla/s1/ep1.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <video:video>
@@ -51,14 +51,14 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep1.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep1.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 1 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 1 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-1_20260812/EP1.mp4</video:content_loc>
@@ -66,10 +66,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep2.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep2.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 2 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 2 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-2_20260812/EP2.mp4</video:content_loc>
@@ -77,10 +77,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep3.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep3.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 3 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 3 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-3_20260812/EP3.mp4</video:content_loc>
@@ -88,10 +88,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep4.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep4.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 4 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 4 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-4_20260812/EP4.mp4</video:content_loc>
@@ -99,10 +99,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep5.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep5.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 5 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 5 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-5_20260812/EP5.mp4</video:content_loc>
@@ -110,10 +110,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep6.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep6.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 6 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 6 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-6_20260812/EP6.mp4</video:content_loc>
@@ -121,10 +121,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep7.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep7.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 7 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 7 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-7_20260812/EP7.mp4</video:content_loc>
@@ -132,10 +132,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep8.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep8.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 8 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 8 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-8_20260812/EP8.mp4</video:content_loc>
@@ -143,10 +143,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep9.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep9.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 9 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 9 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-9_20260812/EP9.mp4</video:content_loc>
@@ -154,10 +154,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep10.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep10.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 10 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 10 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-10_202608/EP10.mp4</video:content_loc>
@@ -165,10 +165,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep11.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep11.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 11 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 11 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-11_202608/EP11.mp4</video:content_loc>
@@ -176,10 +176,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep12.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep12.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 12 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 12 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-12_202608/EP12.mp4</video:content_loc>
@@ -187,10 +187,10 @@
     </video:video>
   </url>
   <url>
-    <loc>https://ahmed-programmer-1.github.io/Kl/course/AAA1/s1/ep13.html</loc>
+    <loc>https://ahmed-programmer-1.github.io/LK/course/AAA1/s1/ep13.html</loc>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/Kl/icon-512.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ahmed-programmer-1.github.io/LK/icon-512.png</video:thumbnail_loc>
       <video:title>اللغة العربية — الجزء الأول الحلقة 13 (الموسم 1) — مشاهدة وتحميل</video:title>
       <video:description>شاهد وحمّل الحلقة 13 من اللغة العربية — الجزء الأول الموسم 1 (من 13 حلقة) مجانًا… — كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت</video:description>
       <video:content_loc>https://archive.org/download/ep-13_202608/EP13.mp4</video:content_loc>
