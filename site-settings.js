@@ -18,7 +18,7 @@ window.SITE_SETTINGS = {
   "dlNudge": {
     "ids": []
   },
-  "adwall": false,
+  "adwall": true,
   "homeTitle": {
     "show": true,
     "text": "",
@@ -40,5 +40,6 @@ window.SITE_SETTINGS = {
     "editorial": "",
     "team": [],
     "updated": "٢١ ديسمبر ٢٠٢٦"
-  }
+  },
+  "dailyLimit": 2
 };
