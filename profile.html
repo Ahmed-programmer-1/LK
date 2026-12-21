@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script src="urls.js"></script>
+<script src="core.js"></script>
+<script>window.__hakimBIP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__hakimBIP=e;window.dispatchEvent(new Event('hakim-bip'));});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملفي الشخصي — منصة حكيم التعليمية</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e5202c">
+<style>
+/* ============================================================
+   منصة حكيم التعليمية — نظام التصميم (نسخة موسّعة)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+:root {
+  --bg: #0c0c0d;
+  --surface: #161616;
+  --surface-2: #1c1c1e;
+  --line: #2a2a2c;
+  --text: #f2f2f2;
+  --text-muted: #9a9a9d;
+
+  --red: #e5202c;
+  --red-dim: #a3141c;
+  --red-glow: rgba(229,32,44,0.35);
+
+  --green: #2fb85f;
+  --amber: #e8a33d;
+
+  --font-display: 'Tajawal', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+
+  --radius-card: 10px;
+  --radius-sm: 8px;
+
+  --shadow-lift: 0 16px 32px rgba(0,0,0,0.55);
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 15% 0%, rgba(229,32,44,0.09), transparent 45%);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- الرأس ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(12,12,13,0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--red-dim);
+}
+
+.site-header-inner { display: flex; align-items: center; gap: 14px; padding: 14px 22px; }
+.brand { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+
+.brand-mark { width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(229,32,44,0.55)); animation: logo-pulse 3.2s ease-in-out infinite; }
+@keyframes logo-pulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(229,32,44,0.45)); }
+  50% { filter: drop-shadow(0 0 14px rgba(229,32,44,0.85)); }
+}
+
+.brand-text h1, .brand-text .site-brand-name { font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; margin: 0; letter-spacing: 0.3px; }
+.brand-text h1 span, .brand-text .site-brand-name span { color: var(--red); }
+.brand-text p { margin: 0; font-size: 0.74rem; color: var(--text-muted); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.mylists-wrap { position: relative; display: flex; align-items: center; }
+.nav-pill { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; max-width: 210px; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.nav-pill-label { overflow: hidden; text-overflow: ellipsis; }
+.nav-pill svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; transition: transform .22s ease; }
+.nav-pill:hover { border-color: var(--red-dim); background: var(--surface-2); }
+.nav-pill:focus-visible, .mylists-row:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.nav-pill.active-mylists { background: rgba(229,32,44,0.12); border-color: var(--red); color: var(--red); }
+.nav-pill.active-mylists svg { transform: rotate(180deg); }
+.install-btn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--red); background: var(--red); color: #fff; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: filter .15s ease, transform .15s ease; }
+.install-btn:hover { filter: brightness(1.12); }
+.install-btn:active { transform: scale(0.97); }
+.install-btn svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 640px) { .install-btn { width: 34px; height: 34px; padding: 0; justify-content: center; } .install-label { display: none; } }
+.mylists-dropdown {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
+  width: max-content; min-width: 230px; max-width: min(340px, calc(100vw - 20px));
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.98); transform-origin: top right; pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.mylists-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
+.mylists-rows { display: flex; flex-direction: column; gap: 2px; }
+.mylists-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 14px; border-radius: 10px; color: var(--text); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: background .14s ease, color .14s ease; }
+.mylists-row:hover { background: rgba(229,32,44,0.12); }
+.mylists-row.is-all { color: var(--red); background: rgba(229,32,44,0.07); font-weight: 700; }
+.mylists-row.current { background: rgba(229,32,44,0.16); color: var(--red); }
+.mylists-row .count { font-size: 0.74rem; color: var(--text-muted); background: var(--surface-2); border-radius: 999px; padding: 1px 8px; font-weight: 600; }
+@media (max-width: 640px) {
+  .mylists-wrap { position: static; }
+  .nav-pill { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; }
+  .nav-pill-label { display: none; }
+  .mylists-dropdown { top: calc(100% + 6px); left: 12px; right: 12px; width: auto; min-width: 0; max-width: none; transform-origin: top center; }
+}
+.mylists-rows { display: flex; flex-direction: column; gap: 2px; }
+.mylists-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.84rem; }
+.mylists-row:hover { background: var(--surface-2); }
+.mylists-row .count { color: var(--text-muted); font-size: 0.74rem; flex-shrink: 0; }
+.mylists-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mylists-divider { height: 1px; background: var(--line); margin: 6px 2px; }
+.mylists-empty-hint { padding: 8px 10px; color: var(--text-muted); font-size: 0.78rem; }
+.mylists-new-form { display: flex; gap: 6px; padding: 4px 2px 2px; }
+.mylists-new-form input { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; color: var(--text); font-size: 0.78rem; }
+.mylists-new-form button { background: var(--red); color: #fff; border: none; border-radius: 8px; padding: 7px 11px; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
+.icon-btn.active-mylists { color: var(--red); border-color: var(--red); }
+.icon-btn.active-mylists svg { transform: rotate(180deg); }
+.icon-btn svg { transition: transform .18s ease; }
+.mylists-card-remove { background: none; border: 1px solid var(--line); color: var(--text-muted); border-radius: 8px; padding: 6px 10px; font-size: 0.75rem; cursor: pointer; }
+.mylists-card-remove:hover { color: #ff5c5c; border-color: #ff5c5c; }
+.mylists-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.mylists-subtab-btn { background: var(--surface); border: 1px solid var(--line); color: var(--text-muted); border-radius: 20px; padding: 9px 16px; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.mylists-subtab-btn .n { color: var(--text-muted); font-size: 0.72rem; }
+.mylists-subtab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+.mylists-subtab-btn.active .n { color: rgba(255,255,255,0.8); }
+.mylists-course-card { position: relative; }
+.mylists-course-card .mylists-card-remove { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(12,12,13,0.85); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--surface); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-muted); transition: all 0.15s ease; flex-shrink: 0;
+}
+.icon-btn:hover { color: var(--red); border-color: var(--red-dim); }
+.icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.icon-btn .sun { display: none; }
+
+/* ---------- شريط البحث والتصنيف ---------- */
+.tab-btn {
+  background: var(--surface); border: 1px solid var(--line); color: var(--text-muted);
+  font-family: var(--font-body); font-weight: 500; font-size: 0.82rem; padding: 8px 18px;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s ease;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--red-dim); }
+.tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
+
+/* ---------- شبكة الكروت ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; padding: 22px 0 60px; }
+.course-card { position: relative; display: block; cursor: pointer; opacity: 0; transform: translateY(10px); animation: card-in 0.45s ease forwards; }
+@keyframes card-in { to { opacity: 1; transform: translateY(0); } }
+
+.card-media { position: relative; width: 100%; aspect-ratio: 2/3; border-radius: var(--radius-card); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+.card-badge { position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 4px 11px; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+.card-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); opacity: 0; transition: opacity 0.2s ease; }
+.card-play svg { width: 46px; height: 46px; fill: #fff; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transform: scale(0.85); transition: transform 0.2s ease; }
+.card-body { padding: 10px 2px 0; }
+.card-body h3 { margin: 0 0 3px; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; text-align: center; color: var(--text); }
+.card-body p { margin: 0; font-size: 0.76rem; color: var(--text-muted); text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.course-card:hover .card-media, .course-card:focus-visible .card-media { border-color: var(--red); box-shadow: var(--shadow-lift), 0 0 0 1px var(--red-glow); }
+.course-card:hover .card-media img { transform: scale(1.06); }
+.course-card:hover .card-play { opacity: 1; }
+.course-card:hover .card-play svg { transform: scale(1); }
+
+/* ---------- حالة عدم وجود كورسات ---------- */
+
+/* ---------- التذييل ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 34px; text-align: center; }
+.site-footer p { margin: 0 0 6px; font-size: 0.78rem; color: var(--text-muted); }
+.site-footer .rights-note { max-width: 560px; margin: 0 auto; font-size: 0.72rem; color: var(--text-muted); opacity: 0.7; }
+.site-footer .admin-link { display: inline-block; margin-top: 10px; font-size: 0.7rem; color: var(--text-muted); opacity: 0.5; }
+.site-footer .admin-link:hover { opacity: 1; color: var(--red); }
+
+/* ============================================================
+   صفحة الكورس (course.html)
+   ============================================================ */
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;
+  margin: 22px 0 0; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; transition: color .15s ease, border-color .15s ease;
+}
+.back-link:hover { color: var(--red); border-color: var(--red-dim); }
+.back-link svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* قسم المعلومات */
+
+/* أزرار الحلقة السابقة / التالية */
+
+/* تبويبات تجميع الحلقات */
+
+/* ============================================================
+   إصلاحات الهاتف — الموقع كان شبه من غير أي تجاوب حقيقي غير
+   نقطتين صغيرين، فده تمرير عام لأهم المشاكل: تكدّس الهيدر،
+   قوائم منسدلة بتخرج بره الشاشة، حشو زيادة على الجنبين، وسكرول أفقي.
+   ============================================================ */
+html, body { overflow-x: hidden; max-width: 100%; }
+@media (max-width: 720px) {
+  .wrap { padding: 0 14px; }
+  .site-header-inner { padding: 10px 14px; gap: 6px; flex-wrap: nowrap; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-text p { display: none; }
+  .brand-text h1, .brand-text .site-brand-name { font-size: 1rem; }
+  .header-actions { gap: 3px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .admin-card { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .brand-text h1, .brand-text .site-brand-name { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-card, .card-media img, .brand-mark { transition: none !important; animation: none !important; }
+  .course-card { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   مشغّل الفيديو المخصص (player.js)
+   ============================================================ */
+@keyframes hp-spin { to { transform: rotate(360deg); } }
+@keyframes hp-pulse { 0% { transform: scale(1); } 40% { transform: scale(0.85); } 100% { transform: scale(1); } }
+
+/* ============================================================
+   صفحة الأدمن (admin.html)
+   ============================================================ */
+.admin-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 28px; margin-bottom: 20px; }
+.admin-card h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 6px; }
+.admin-card .hint { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 18px; line-height: 1.8; }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+.field input[type="text"], .field input[type="password"], .field input[type="url"], .field textarea, .field select {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+  font-family: var(--font-body); font-size: 0.9rem; padding: 11px 13px; border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--red); outline: none; }
+.field textarea { min-height: 80px; resize: vertical; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+.btn-primary, .btn-secondary, .btn-danger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 22px; border-radius: var(--radius-sm); font-family: var(--font-body);
+  font-weight: 700; font-size: 0.86rem; cursor: pointer; border: none; transition: all 0.15s ease;
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: #ff2e3b; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+.btn-secondary:hover { border-color: var(--red-dim); }
+.btn-danger { background: transparent; color: #ff5c5c; border: 1px solid rgba(255,92,92,0.4); }
+.btn-danger:hover { background: rgba(255,92,92,0.1); }
+
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--surface-2); border: 1px solid var(--line); color: var(--text); padding: 13px 22px; border-radius: var(--radius-sm); font-size: 0.85rem; box-shadow: var(--shadow-lift); z-index: 100; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: var(--green); }
+.toast.error { border-color: #ff5c5c; }
+
+/* ============================================================
+   إضافات: القائمة الجانبية، الأقسام، الإشعارات/الاستطلاعات/المواعيد
+   ============================================================ */
+
+/* قائمة الهامبرغر */
+.hamburger-btn { display: flex; }
+.menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.menu-overlay.show { opacity: 1; pointer-events: auto; }
+.side-menu {
+  position: fixed; top: 0; bottom: 0; right: 0; width: 300px; max-width: 86vw;
+  background: var(--surface); border-left: 1px solid var(--line); z-index: 41;
+  transform: translateX(100%); transition: transform 0.25s ease; overflow-y: auto;
+  padding: 18px;
+}
+.side-menu.show { transform: translateX(0); }
+.side-menu h3 { font-family: var(--font-display); font-size: 0.78rem; color: var(--text-muted); margin: 18px 0 8px; padding: 0 4px; }
+.side-menu h3:first-child { margin-top: 0; }
+.side-menu a.menu-link {
+  display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: var(--radius-sm);
+  color: var(--text); font-size: 0.9rem; font-weight: 600; transition: background 0.15s ease;
+}
+.side-menu a.menu-link:hover { background: var(--surface-2); }
+.side-menu a.menu-link svg { width: 18px; height: 18px; fill: var(--text-muted); flex-shrink: 0; }
+.side-menu .menu-close { position: absolute; top: 14px; left: 14px; }
+
+/* صفحة الأقسام (section.html) والمركز (hub.html) */
+
+.hub-tabs { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 22px 0 0; border-bottom: 1px solid var(--line); }
+.hub-tab { padding: 11px 16px; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.hub-tab.active { color: var(--red); border-color: var(--red); }
+@media (max-width: 640px) { .hub-tab { padding: 9px 10px; font-size: 0.78rem; } }
+.hub-panel { display: none; padding-bottom: 60px; }
+.hub-panel.active { display: block; }
+
+.notif-card, .schedule-card {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-card);
+  padding: 16px 18px; margin-bottom: 12px;
+}
+.notif-card h4, .schedule-card h4 { margin: 0 0 6px; font-size: 0.95rem; font-family: var(--font-display); }
+.notif-card p, .schedule-card p { margin: 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; }
+.notif-card .date, .schedule-card .date { font-size: 0.72rem; color: var(--red); margin-top: 8px; direction: ltr; text-align: right; }
+
+.poll-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 18px; margin-bottom: 16px; }
+.poll-card h4 { margin: 0 0 14px; font-size: 0.98rem; font-family: var(--font-display); }
+.poll-option { margin-bottom: 10px; }
+.poll-option-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; }
+.poll-option-label b { font-weight: 700; }
+.poll-bar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+.poll-bar-fill { height: 100%; background: var(--red); border-radius: 999px; transition: width 0.4s ease; }
+.poll-total { font-size: 0.72rem; color: var(--text-muted); margin-top: 10px; }
+
+.empty-hub { text-align: center; padding: 50px 20px; color: var(--text-muted); font-size: 0.86rem; }
+
+/* شارات المشاهدات والإعجاب (عرض فقط) */
+
+/* ترقيم صفحات الحلقات (أرقام بسيطة) */
+
+
+/* إحصائيات الأدمن */
+
+/* أزرار الإعجاب/عدم الإعجاب التفاعلية وزر الإبلاغ */
+
+/* نموذج الاستطلاع التفاعلي */
+.poll-form-opts label:hover { color: var(--red); }
+.poll-result-msg strong { color: var(--text); }
+
+/* تقييم النجوم (الحلقة + الكورس ككل) */
+
+/* زر تليجرام عائم */
+.floating-telegram {
+  position: fixed; bottom: 22px; left: 22px; width: 52px; height: 52px; border-radius: 50%;
+  background: #229ed9; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4); z-index: 50; transition: transform 0.15s ease;
+}
+.floating-telegram:hover { transform: scale(1.08); }
+.floating-telegram svg { width: 26px; height: 26px; fill: #fff; }
+
+/* شريط إشعارات/استطلاعات بارز في الرئيسية */
+.home-alert-banner {
+  background: linear-gradient(90deg, rgba(229,32,44,0.16), rgba(229,32,44,0.04));
+  border: 1px solid var(--red-dim); border-radius: var(--radius-sm);
+  padding: 12px 16px; margin: 18px 0; display: flex; align-items: center; gap: 10px;
+  font-size: 0.86rem; animation: banner-in 0.4s ease;
+}
+.home-alert-banner svg { width: 18px; height: 18px; fill: var(--red); flex-shrink: 0; }
+.home-alert-banner a { color: var(--red); font-weight: 700; margin-right: auto; white-space: nowrap; }
+@keyframes banner-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+
+/* ---------- رأس مضغوط (نفس الصفحة الرئيسية) ---------- */
+.brand-mark { width: 30px; height: 30px; animation: none; filter: none; }
+.brand-text h1, .brand-text .site-brand-name { font-size: 1.02rem; }
+.brand-text p { display: none; }
+@media (max-width: 900px) {
+  .nav-pill { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
+  .nav-pill-label, .install-label { display: none; }
+  .install-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+}
+@media (max-width: 720px) { .brand-text { display: block; min-width: 0; } .brand-text h1, .brand-text .site-brand-name { font-size: 0.82rem !important; max-width: 38vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .brand-mark { width: 26px !important; height: 26px !important; } }
+</style>
+<script src="nav.js" defer></script>
+<meta name="robots" content="noindex">
+<style id="pf-v2">
+/* ============================================================
+   ملف المستخدم v2 — تصميم جديد (ديسمبر 2026)
+   كل أسماء الكلاسات/الـIDs القديمة محفوظة (pf-card, pf-avatar, pf-name, pf-fire, pf-planbdg, pf-sublist, hk-frame ...)
+   لأن account.js و plans-features.js و engage.js بتتعامل معاها.
+   ============================================================ */
+.pf-page { max-width: 860px; margin: 0 auto; padding-bottom: 36px; }
+.back-link { margin: 16px 0 12px; }
+
+/* ---------- البطاقات والعناوين ---------- */
+.pf-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg, 20px); padding: 20px; margin: 0 0 14px; }
+.pf-h { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pf-h4 { margin: 16px 0 8px; font-size: .85rem; color: var(--text-muted); }
+.pf-sub { margin: 0 0 8px; font-size: .82rem; color: var(--text-muted); line-height: 1.8; }
+.pf-hint { margin: 0 0 10px; font-size: .84rem; color: var(--text-muted); line-height: 1.8; }
+.pf-msg { min-height: 18px; font-size: .8rem; margin-top: 8px; color: #ff7b84; }
+.pf-msg.ok { color: #4ade80; }
+.pf-msg:empty { min-height: 0; margin: 0; }
+.pf-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.pf-sec-h .pf-h { margin: 0; }
+.pf-link { color: var(--red-ink, #ef4452); font-size: .8rem; font-weight: 700; text-decoration: none; white-space: nowrap; padding: 6px 4px; }
+.pf-link:hover { text-decoration: underline; }
+
+/* ---------- الأزرار ---------- */
+.pf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: border-color .15s, background .15s, transform .12s, filter .15s; }
+.pf-btn:hover { border-color: var(--red-dim); }
+.pf-btn:active { transform: scale(.97); }
+.pf-btn:disabled { opacity: .55; cursor: not-allowed; }
+.pf-btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.pf-btn.primary:hover { filter: brightness(1.1); }
+.pf-btn.danger { color: #ff7b84; border-color: rgba(255,123,132,.4); background: transparent; }
+.pf-btn.danger:hover { background: rgba(255,123,132,.1); border-color: #ff7b84; }
+.pf-btn.sm { min-height: 36px; padding: 0 12px; font-size: .78rem; border-radius: 10px; }
+.pf-mini { background: var(--surface-2); border: 1px solid var(--line); color: var(--text-muted); border-radius: 10px; width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; font: inherit; font-size: .85rem; cursor: pointer; flex: 0 0 auto; transition: border-color .15s, color .15s; }
+.pf-mini:hover { border-color: var(--red); color: var(--text); }
+.pf-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pf-input, .pf-textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+.pf-textarea { resize: vertical; min-height: 76px; line-height: 1.7; }
+.pf-input:focus, .pf-textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(229,32,44,.16); }
+.pf-input::placeholder, .pf-textarea::placeholder { color: var(--text-muted); opacity: .6; }
+.pf-field { display: grid; gap: 6px; margin-bottom: 12px; }
+.pf-field > label { font-size: .8rem; font-weight: 700; color: var(--text-muted); }
+.pf-field .pf-row .pf-input { flex: 1 1 200px; width: auto; }
+
+/* ---------- بطاقة الهوية (Hero) ---------- */
+.pf-hero { position: relative; overflow: hidden; padding: 0; }
+.pf-hero::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 104px; background: radial-gradient(120% 140% at 85% 0%, rgba(229,32,44,.42), transparent 62%), linear-gradient(180deg, rgba(229,32,44,.12), transparent); pointer-events: none; }
+.pf-hero-in { position: relative; padding: 24px 22px 18px; }
+.pf-head { display: flex; gap: 18px; align-items: flex-end; }
+.pf-avwrap { position: relative; flex: 0 0 auto; }
+.pf-avatar { position: relative; width: 98px; height: 98px; border-radius: 50%; background: linear-gradient(145deg, #ff3b47, #a3141c); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; font-weight: 800; overflow: hidden; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--red), 0 10px 26px rgba(0,0,0,.45); }
+.pf-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pf-avatar.hk-frame { border-color: #ffd66b; box-shadow: 0 0 0 3px rgba(255,214,107,.55), 0 0 20px rgba(255,190,60,.65); animation: hkFrame 2.6s ease-in-out infinite; }
+@keyframes hkFrame { 0%, 100% { box-shadow: 0 0 0 3px rgba(255,214,107,.55), 0 0 14px rgba(255,190,60,.45); } 50% { box-shadow: 0 0 0 4px rgba(255,230,140,.85), 0 0 26px rgba(255,200,70,.85); } }
+.pf-cam { position: absolute; bottom: 2px; left: 2px; width: 34px; height: 34px; border-radius: 50%; background: var(--red); border: 3px solid var(--surface); color: #fff; display: grid; place-items: center; padding: 0; font-size: .85rem; line-height: 1; cursor: pointer; transition: transform .15s, filter .15s; }
+.pf-cam:hover { transform: scale(1.1); filter: brightness(1.1); }
+.pf-info { flex: 1; min-width: 0; padding-bottom: 4px; }
+.pf-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--font-display); font-size: 1.45rem; font-weight: 900; margin: 0 0 2px; line-height: 1.3; }
+.pf-name > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.pf-email { font-size: .78rem; color: var(--text-muted); direction: ltr; text-align: right; overflow-wrap: anywhere; }
+.pf-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pf-title { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px; background: rgba(229,32,44,.14); border: 1px solid rgba(229,32,44,.5); font-size: .76rem; font-weight: 700; }
+.pf-since { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .76rem; color: var(--text-muted); }
+.pf-planbdg { display: inline-block; font-size: .72rem; font-weight: 800; padding: 2px 10px; border-radius: 99px; background: linear-gradient(90deg, #ffd66b, #ff9d00); color: #2a1500; }
+.pf-bio { color: var(--text-muted); font-size: .88rem; margin: 14px 0 0; line-height: 1.8; display: flex; align-items: flex-start; gap: 8px; }
+.pf-bio .tx { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.pf-bio .ph { opacity: .6; }
+.pf-code { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 14px; background: rgba(255,255,255,.02); }
+.pf-code .lb { font-size: .78rem; color: var(--text-muted); }
+.pf-code b { font-size: 1.15rem; letter-spacing: 3px; font-family: ui-monospace, Menlo, Consolas, monospace; direction: ltr; }
+.pf-code .acts { margin-inline-start: auto; display: flex; gap: 6px; }
+.pf-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: rgba(0,0,0,.18); }
+.pf-strip > div { padding: 14px 8px; text-align: center; }
+.pf-strip > div + div { border-inline-start: 1px solid var(--line); }
+.pf-strip .n { font-size: 1.4rem; font-weight: 900; line-height: 1.2; font-family: var(--font-display); }
+.pf-strip .l { font-size: .72rem; color: var(--text-muted); margin-top: 2px; }
+.pf-edit { margin: 10px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+
+/* ---------- التبويبات ---------- */
+.pf-tabs { position: sticky; top: var(--pf-top, 62px); z-index: 15; display: flex; gap: 4px; padding: 5px; margin: 0 0 14px; background: rgba(22,22,22,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 999px; overflow-x: auto; scrollbar-width: none; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.pf-tabs::-webkit-scrollbar { display: none; }
+.pf-tab { position: relative; flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-muted); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background .18s, color .18s, box-shadow .18s; }
+.pf-tab:hover { color: var(--text); }
+.pf-tab[aria-selected="true"] { background: var(--red); color: #fff; box-shadow: 0 4px 14px var(--red-glow); }
+.pf-tab .dot { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #fff; color: var(--red); font-size: .68rem; font-weight: 900; display: inline-grid; place-items: center; }
+.pf-tab[aria-selected="false"] .dot { background: var(--red); color: #fff; }
+.pf-tab .dot:empty { display: none; }
+.pf-panel { animation: pfIn .28s ease both; }
+.pf-panel[hidden] { display: none; }
+@keyframes pfIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- مفاتيح التشغيل ---------- */
+.pf-sw { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pf-sw:first-of-type { padding-top: 4px; }
+.pf-sw:last-child { border-bottom: 0; padding-bottom: 2px; }
+.pf-sw .tx { min-width: 0; } .pf-sw .tx b { display: block; font-size: .92rem; } .pf-sw .tx small { display: block; color: var(--text-muted); font-size: .76rem; line-height: 1.6; margin-top: 1px; }
+.pf-tg, .pf-swi { position: relative; flex: 0 0 50px; width: 50px; height: 28px; border-radius: 999px; border: 1px solid #3c3c40; background: #2a2a2d; cursor: pointer; padding: 0; margin: 0; transition: background .2s, border-color .2s; -webkit-appearance: none; appearance: none; }
+.pf-tg::after, .pf-swi::after { content: ''; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #8d8d93; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: transform .2s, background .2s; }
+.pf-tg[aria-checked="true"], .pf-swi:checked { background: var(--red); border-color: var(--red); }
+.pf-tg[aria-checked="true"]::after, .pf-swi:checked::after { transform: translateX(-22px); background: #fff; }
+.pf-tg:focus-visible, .pf-swi:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- الكورسات والقوائم ---------- */
+.pf-list { display: flex; flex-direction: column; gap: 8px; }
+.pf-course { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+a.pf-course:hover { border-color: var(--red); transform: translateY(-1px); }
+.pf-course img { width: 46px; height: 64px; object-fit: cover; border-radius: 9px; flex: 0 0 auto; background: var(--surface); }
+.pf-course .tt { flex: 1; min-width: 0; } .pf-course .tt b { display: block; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pf-course .tt small { color: var(--text-muted); font-size: .76rem; }
+.pf-course.big img { width: 62px; height: 88px; } .pf-course.big { padding: 10px; border-color: rgba(229,32,44,.45); background: linear-gradient(90deg, rgba(229,32,44,.10), var(--surface-2) 70%); }
+.pf-course.big .tt b { font-size: 1rem; }
+.pf-course.gone { opacity: .55; border-style: dashed; }
+.pf-course .go { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: .8rem; }
+.pf-bar { height: 5px; border-radius: 99px; background: var(--line); margin-top: 8px; overflow: hidden; } .pf-bar i { display: block; height: 100%; background: var(--red); border-radius: 99px; }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 6px; } .pf-chip { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .78rem; background: var(--surface-2); }
+.pf-empty { text-align: center; padding: 20px 12px; color: var(--text-muted); font-size: .86rem; }
+.pf-empty .ic { font-size: 1.8rem; display: block; margin-bottom: 4px; opacity: .85; }
+.pf-empty .pf-btn { margin-top: 10px; }
+.pf-sub-h { font-size: .86rem; margin: 18px 0 8px; color: var(--text-muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.pf-sub-h a { color: var(--red-ink, #ef4452); font-size: .78rem; text-decoration: none; }
+
+/* ---------- الإحصائيات والشارات ---------- */
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.pf-stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px; text-align: center; background: var(--surface-2); }
+.pf-stat .n { font-size: 1.45rem; font-weight: 900; font-family: var(--font-display); line-height: 1.3; } .pf-stat .l { font-size: .74rem; color: var(--text-muted); }
+.pf-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pf-badge { border: 1px solid var(--line); border-radius: 16px; padding: 16px 12px 14px; text-align: center; background: var(--surface-2); }
+.pf-badge .ic { font-size: 2rem; line-height: 1.2; } .pf-badge .t { font-weight: 800; font-size: .86rem; margin-top: 6px; } .pf-badge .d { font-size: .72rem; color: var(--text-muted); margin-top: 2px; line-height: 1.6; }
+.pf-badge.on { border-color: rgba(229,32,44,.6); background: linear-gradient(160deg, rgba(229,32,44,.18), var(--surface-2) 65%); box-shadow: 0 6px 20px rgba(229,32,44,.12); }
+.pf-badge.off .ic { filter: grayscale(1); opacity: .45; }
+.pf-badge.off .t { color: var(--text-muted); }
+.pf-badge .pf-bar { margin-top: 10px; } .pf-badge .pf-pn { font-size: .68rem; color: var(--text-muted); margin-top: 4px; }
+.pf-next { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: rgba(229,32,44,.1); border: 1px solid rgba(229,32,44,.55); font-size: .86rem; display: flex; align-items: center; gap: 8px; }
+.pf-rank { display: flex; align-items: center; gap: 12px; } .pf-rank .ic { font-size: 1.6rem; } .pf-soon { font-size: .72rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-muted); white-space: nowrap; }
+
+/* ---------- الاشتراك وكود التكريم ---------- */
+.pf-promo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pf-promo .ic { font-size: 1.8rem; }
+.pf-promo .tx { flex: 1 1 220px; min-width: 0; } .pf-promo .tx b { display: block; font-size: .98rem; font-family: var(--font-display); } .pf-promo .tx span { display: block; font-size: .8rem; color: var(--text-muted); line-height: 1.7; margin-top: 2px; }
+.pf-sublist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: .9rem; }
+.pf-subsw { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; min-height: 44px; line-height: 1.6; cursor: pointer; } .pf-subsw input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--red); } .pf-subsw small { color: var(--text-muted); }
+.pf-honor { display: flex; gap: 8px; } .pf-honor .pf-input { flex: 1; text-transform: uppercase; direction: ltr; text-align: left; letter-spacing: 1px; }
+@property --hk-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.pf-fire { padding: 2px; border-radius: 15px; margin: 8px 0; background: conic-gradient(from var(--hk-a), #ff2d00, #ff9d00, #ffe14d, #ff4d00, #ff0040, #ff9d00, #ff2d00); animation: hkSpin 3.2s linear infinite, hkFlick 2.2s ease-in-out infinite; }
+.pf-fire .in { display: block; border-radius: 13px; padding: 12px 13px; background: linear-gradient(160deg, #2b0c05, #120709); }
+.pf-fire .tag { display: inline-block; font-size: .68rem; font-weight: 900; padding: 1px 9px; border-radius: 99px; background: linear-gradient(90deg, #ff2d00, #ff9d00); color: #fff; margin-bottom: 6px; }
+.pf-fire .t { display: block; font-weight: 900; font-size: 1rem; background: linear-gradient(90deg, #ffe14d, #ff9d00 55%, #ff4d00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #ffb454; }
+.pf-fire .s { display: block; margin-top: 3px; font-size: .8rem; color: #ffc9a8; }
+@keyframes hkSpin { to { --hk-a: 360deg; } }
+@keyframes hkFlick { 0%, 100% { box-shadow: 0 0 16px rgba(255,90,0,.50), 0 0 34px rgba(255,45,0,.22); } 45% { box-shadow: 0 0 24px rgba(255,150,0,.70), 0 0 46px rgba(255,60,0,.32); } 70% { box-shadow: 0 0 14px rgba(255,70,0,.42), 0 0 30px rgba(255,30,0,.20); } }
+@media (prefers-reduced-motion: reduce) { .pf-fire, .pf-avatar.hk-frame, .pf-panel { animation: none; } }
+#pfStreakHost { margin-bottom: 14px; } #pfStreakHost .hk-streak { margin-top: 0; border-radius: var(--r-lg, 20px); padding: 16px 18px; }
+#pfStreakHost .hk-invite { border-radius: var(--r-lg, 20px); }
+
+/* ---------- الرسائل (ردود الإدارة) ---------- */
+.pf-badge-n { font-size: .7rem; background: var(--red); color: #fff; border-radius: 999px; padding: 2px 8px; vertical-align: middle; } .pf-badge-n:empty { display: none; }
+.pf-reply { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 10px; background: var(--surface-2); }
+.pf-reply.new { border-color: var(--red); background: linear-gradient(90deg, rgba(229,32,44,.08), var(--surface-2)); }
+.pf-reply-h { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; margin-bottom: 6px; } .pf-reply-h span { color: var(--text-muted); }
+.pf-reply-q { font-size: .76rem; color: var(--text-muted); border-right: 3px solid var(--line); padding-right: 8px; margin-bottom: 8px; }
+.pf-reply-b { font-size: .88rem; line-height: 1.7; }
+
+/* ---------- تذكير المذاكرة ---------- */
+.pf-rem-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; font-weight: 700; font-size: .9rem; }
+.pf-rem-row input[type=time] { min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-size: 16px; }
+#pfRem .pf-sw { border-bottom: 0; padding-bottom: 0; }
+.pf-rem-body { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 2px; }
+.pf-rem-days { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; align-items: center; } .pf-rem-days > .lb { font-weight: 700; font-size: .9rem; width: 100%; margin-bottom: 2px; }
+.pf-day { position: relative; display: inline-flex; cursor: pointer; }
+.pf-day input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pf-day span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: .8rem; font-weight: 600; color: var(--text-muted); transition: background .15s, color .15s, border-color .15s; }
+.pf-day input:checked + span { background: rgba(229,32,44,.2); border-color: var(--red); color: #fff; }
+.pf-day input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- الحساب والخطر ---------- */
+.pf-split { border-top: 1px solid var(--line); margin: 16px 0 0; padding-top: 16px; }
+.pf-danger { border: 1px solid rgba(255,123,132,.4); border-radius: var(--r-lg, 20px); background: rgba(255,123,132,.04); margin: 0 0 14px; }
+.pf-danger > summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 800; color: #ff7b84; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; }
+.pf-danger > summary::-webkit-details-marker { display: none; }
+.pf-danger > summary::after { content: '▾'; transition: transform .2s; opacity: .8; } .pf-danger[open] > summary::after { transform: rotate(180deg); }
+.pf-danger .in { padding: 0 20px 20px; }
+.pf-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+
+/* ---------- حالات خاصة ---------- */
+.pf-center { text-align: center; padding: 34px 18px; }
+.pf-center .big { font-size: 2.6rem; line-height: 1.2; }
+.pf-perks { list-style: none; margin: 14px auto 18px; padding: 0; max-width: 360px; display: grid; gap: 8px; text-align: start; font-size: .88rem; color: var(--text-muted); }
+.pf-perks li::before { content: '✓'; color: var(--red-ink, #ef4452); font-weight: 900; margin-inline-end: 8px; }
+
+@media (max-width: 560px) {
+  .pf-card { padding: 16px; border-radius: 16px; }
+  .pf-hero-in { padding: 18px 16px 14px; }
+  .pf-head { gap: 14px; align-items: center; } .pf-avatar { width: 80px; height: 80px; font-size: 2rem; } .pf-cam { width: 30px; height: 30px; }
+  .pf-name { font-size: 1.2rem; }
+  .pf-tab { padding: 0 6px; font-size: .78rem; gap: 4px; min-height: 40px; }
+  .pf-code .acts { margin-inline-start: 0; width: 100%; } .pf-code .acts .pf-btn { flex: 1; }
+  .pf-honor { flex-direction: column; } .pf-honor .pf-btn { width: 100%; }
+  .pf-danger > summary { padding: 14px 16px; } .pf-danger .in { padding: 0 16px 16px; }
+}
+
+</style>
+<style id="hk-fixes">
+/* ===== إصلاحات الموبايل + زر تيليجرام + روابط الفوتر (أكتوبر 2026) ===== */
+@media (max-width: 720px) { .header-actions .mylists-wrap:nth-of-type(2) { display: none; } } /* قوائمي في الشريط السفلي؛ زر الأقسام ▼ فاضل ظاهر */
+.floating-telegram { width: 60px !important; height: 60px !important; animation: tg-pulse 2.6s infinite; }
+.floating-telegram svg { width: 30px !important; height: 30px !important; }
+@keyframes tg-pulse { 0% { box-shadow: 0 6px 18px rgba(0,0,0,.4), 0 0 0 0 rgba(34,158,217,.6); } 70% { box-shadow: 0 6px 18px rgba(0,0,0,.4), 0 0 0 18px rgba(34,158,217,0); } 100% { box-shadow: 0 6px 18px rgba(0,0,0,.4), 0 0 0 0 rgba(34,158,217,0); } }
+@media (prefers-reduced-motion: reduce) { .floating-telegram { animation: none; } }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; margin-top: 8px; }
+</style>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="bggm" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="#1a1a1c"/><stop offset="100%" stop-color="#0c0c0d"/></radialGradient>
+            <linearGradient id="bladegm" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff5a63"/><stop offset="55%" stop-color="#e5202c"/><stop offset="100%" stop-color="#8c0f18"/></linearGradient>
+            <linearGradient id="flamegm" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#ff2e3b" stop-opacity="0"/><stop offset="100%" stop-color="#ff6a52"/></linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="98" fill="url(#bggm)" stroke="#e5202c" stroke-width="3"/>
+          <path d="M100 34 L112 92 L100 168 L88 92 Z" fill="url(#bladegm)"/>
+          <path d="M100 96 C70 86 58 60 66 30 C74 56 84 70 100 78 Z" fill="url(#flamegm)"/>
+          <path d="M100 96 C130 86 142 60 134 30 C126 56 116 70 100 78 Z" fill="url(#flamegm)"/>
+          <circle cx="100" cy="46" r="5" fill="#fff" opacity="0.9"/>
+        </svg>
+        <div class="brand-text">
+          <h1 class="js-site-name">منصة حكيم التعليمية</h1>
+          <p class="js-tagline">تعلّم بالترتيب الذي تريده أنت</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div class="mylists-wrap">
+          <button class="nav-pill" id="sectionsBtn" title="الأقسام" aria-label="الأقسام" aria-haspopup="true" aria-expanded="false"><span class="nav-pill-label" id="sectionsBtnLabel">الصفحة الرئيسية</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+          <div class="mylists-dropdown" id="sectionsDropdown"></div>
+        </div>
+        <div class="mylists-wrap">
+          <button class="nav-pill" id="myListsBtn" title="قوائمي" aria-label="قوائمي" aria-haspopup="true" aria-expanded="false"><span class="nav-pill-label">قوائمي</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+          <div class="mylists-dropdown" id="myListsDropdown"></div>
+        </div>
+        <button class="install-btn" id="installAppBtn" type="button" title="تثبيت التطبيق" aria-label="تثبيت التطبيق"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 011 1v9.59l3.3-3.3a1 1 0 111.4 1.42l-5 5a1 1 0 01-1.4 0l-5-5a1 1 0 111.4-1.42l3.3 3.3V4a1 1 0 011-1zM5 19a1 1 0 011-1h12a1 1 0 110 2H6a1 1 0 01-1-1z"/></svg><span class="install-label">تثبيت التطبيق</span></button>
+        <button class="icon-btn hamburger-btn" id="menuBtn" title="القائمة" aria-label="القائمة">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <nav class="side-menu" id="sideMenu">
+    <button class="icon-btn menu-close" id="menuCloseBtn" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6.4 4.98L4.98 6.4 10.59 12l-5.61 5.6 1.42 1.42L12 13.41l5.6 5.61 1.42-1.42L13.41 12l5.61-5.6-1.42-1.42L12 10.59z"/></svg></button>
+    <div id="sideMenuItems"></div>
+  </nav>
+
+  <main class="wrap">
+  <div class="pf-page">
+  <a href="index.html" class="back-link">
+    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>
+    العودة للرئيسية
+  </a>
+  <div id="pfRoot"><div class="pf-card pf-center">جارٍ التحميل...</div></div>
+  </div>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="js-footer-rights">© 2026 منصة حكيم التعليمية — جميع الحقوق محفوظة</p>
+      <p class="rights-note js-footer-note">
+        المحتوى التعليمي المعروض على المنصة ملك لأصحابه ومقدّمي الكورسات الأصليين؛
+        هذه المنصة أداة عرض وتنظيم فقط ولا تدّعي ملكية أي مادة تعليمية بها.
+      </p>
+      <nav class="footer-links">
+        <a href="privacy.html" class="admin-link">سياسة الخصوصية</a>
+        <a href="contact.html?tab=complaint" class="admin-link">قسم الشكوى وتقييم بلاغ</a>
+        <a href="contact.html?tab=contact" class="admin-link">اتصل بنا</a>
+        <a href="contact.html?tab=dmca" class="admin-link">DMCA</a>
+      </nav>
+      
+    </div>
+  </footer>
+
+<script>
+/* لا تعدّل هذا الملف — هذه دالة داخلية يستخدمها كل ملف كورس تلقائيًا */
+</script>
+<script>
+/* ============================================================
+   common.js — دوال مشتركة بين كل صفحات الموقع
+   ============================================================ */
+
+/* ملفات البيانات (إعدادات الموقع/القوائم/الكورسات) بنطلبها بنسخة كل 30 ثانية، عشان تعديلات الأدمن (وضع الصيانة مثلًا)
+   تظهر بسرعة بدل ما تستنى كاش المتصفح والـCDN (حوالي 10 دقايق على GitHub Pages) */
+/* تحميل بيانات كارت الكورس: من courses-index.js (ملف واحد سريع) مع رجوع لملف الكورس القديم .js لو لسه موجود */
+/* ---------------- زر تثبيت التطبيق (PWA) ---------------- */
+let __hakimInstallPrompt = null;
+window.addEventListener('appinstalled', () => {
+  window.__hakimBIP = null;
+  document.querySelectorAll('#installAppBtn').forEach(b => { b.style.display = 'none'; });
+  if (typeof hakimToast === 'function') hakimToast('تم تثبيت التطبيق بنجاح ✅', 'success');
+});
+/* ينتظر حدث beforeinstallprompt لحظة قصيرة (مصدره سكربت صغير في أول الصفحة) */
+const HAKIM_PLACEHOLDER_IMG =
+  'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0f13"/><stop offset="1" stop-color="#0f1016"/></linearGradient></defs><rect width="300" height="450" fill="url(#g)"/><circle cx="150" cy="215" r="46" fill="none" stroke="#e5202c" stroke-width="3" opacity=".85"/><path d="M138 192v46l38-23z" fill="#e5202c" opacity=".9"/></svg>`);
+
+/* إعدادات الموقع (اسم/فوتر/حقوق) — يتم تحميلها وتطبيقها على أي عنصر بالكلاسات المذكورة */
+window.addEventListener('resize', () => document.querySelectorAll('.mylists-dropdown.show').forEach(p => p._btn && hakimPlaceDropdown(p._btn, p)));
+
+/* ============================================================
+   قوائمي — المفضلة + المتابعة + قوائم تشغيل مخصصة (محلي بالكامل)
+   ============================================================ */
+/* ============================================================
+   Supabase — تحليلات، تقييمات، شكاوى، اقتراحات (بدون مكتبات خارجية)
+   ============================================================ */
+/* fetch بمهلة (10 ثواني): بدون مهلة أي طلب Supabase واقف كان بيسيب الواجهة على "جارٍ التحميل" للأبد */
+/* حقن كود مخصص (زي سكربت إعلانات Monetag) — بيتفعّل فورًا/يتوقف فورًا
+   عبر مفتاح site_config.ads.enabled في Supabase، حتى لو الكود نفسه
+   محفوظ بالفعل في site-settings.js (المتحكم السريع هو التفعيل بس) */
+</script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const params = new URLSearchParams(location.search);
+  const viewCode = (params.get('u') || '').trim().toUpperCase();
+
+  /* ----- التصنيف العالمي: لسه ما اتصنعش -----
+     TODO(rank): خطة نظام التصنيف لسه ما اتحدّدتش. المكان محجوز في الواجهة (بطاقة "التصنيف العالمي")،
+     ولما الخطة تتحدّد هنحسبه من الخادم (مش من الجهاز) عشان ما يتزوّرش. */
+
+  const BADGES = [
+    { id: 'member', ic: '🌱', t: 'عضو جديد', d: 'أنشأت حسابك', ok: (s) => s.loggedIn },
+    { id: 'first', ic: '🎬', t: 'أول حلقة', d: 'شاهد حلقة واحدة على الأقل', ok: (s) => s.watched >= 1, left: (s) => 1 - s.watched, u: 'حلقة', cur: (s) => s.watched, goal: 1 },
+    { id: 'active', ic: '🔥', t: 'متابع نشيط', d: 'شاهد 10 حلقات', ok: (s) => s.watched >= 10, left: (s) => 10 - s.watched, u: 'حلقات', cur: (s) => s.watched, goal: 10 },
+    { id: 'collector', ic: '📚', t: 'جامع كورسات', d: 'احفظ 5 كورسات في قوائمك', ok: (s) => s.saved >= 5, left: (s) => 5 - s.saved, u: 'كورسات تحفظها', cur: (s) => s.saved, goal: 5 },
+    { id: 'explorer', ic: '🧭', t: 'مستكشف', d: 'شاهد حلقات من 3 كورسات مختلفة', ok: (s) => s.courses >= 3, left: (s) => 3 - s.courses, u: 'كورسات مختلفة', cur: (s) => s.courses, goal: 3 }
+  ];
+  /* أقرب شارة لسه مفتوحة (تأثير تدرّج الهدف): بنوري كام باقي عليها فعلًا */
+  function nextBadgeHint(st) {
+    const c = BADGES.filter((b) => !b.ok(st) && b.left).map((b) => ({ b, n: b.left(st) })).filter((x) => x.n > 0).sort((a, z) => a.n - z.n)[0];
+    return c ? `<div class="pf-next"><span aria-hidden="true">🎯</span><span>فاضلك <b>${c.n} ${esc(c.b.u)}</b> وتفتح شارة «${esc(c.b.t)}» ${c.b.ic}</span></div>` : '';
+  }
+  const TITLES = ['طالب جديد', 'متعلّم', 'مثابر', 'متقن', 'حكيم'];
+
+  function localStats() {
+    let watched = 0, courses = 0, saved = new Set();
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('hakim_watched_') === 0) { try { const n = (JSON.parse(localStorage.getItem(k)) || []).length; watched += n; if (n) courses++; } catch (e) {} }
+      }
+      const l = JSON.parse(localStorage.getItem('hakim_mylists') || '{}');
+      (l.favorites || []).forEach((x) => saved.add(x)); (l.following || []).forEach((x) => saved.add(x));
+      (l.playlists || []).forEach((p) => (p.courses || []).forEach((x) => saved.add(x)));
+    } catch (e) {}
+    return { watched, courses, saved: saved.size };
+  }
+
+  function shareUrl(code) { return location.origin + location.pathname.replace(/[^/]*$/, '') + 'profile.html?u=' + encodeURIComponent(code); }
+  async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok; } }
+  async function shareProfile(code, name) {
+    const url = shareUrl(code), text = 'شوف ملفي الشخصي على منصة حكيم التعليمية — ' + name;
+    if (navigator.share) { try { await navigator.share({ title: name, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    hakimToast((await copy(url)) ? 'اتنسخ رابط ملفك الشخصي 🔗' : url, 'success');
+  }
+
+  function avatarHtml(p, editable) {
+    const nm = (p && p.username) || '؟';
+    let frm = false; try { const c = window.HakimAccount && HakimAccount.controls && HakimAccount.controls(); frm = !!(c && c.frame); } catch (e) {}
+    return `<div class="pf-avwrap"><div class="pf-avatar${frm ? ' hk-frame' : ''}">${p && p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="">` : esc(nm.charAt(0).toUpperCase())}</div>${editable ? '<button class="pf-cam" type="button" id="pfCam" title="تغيير الصورة" aria-label="تغيير الصورة">📷</button><input type="file" id="pfFile" accept="image/*" style="display:none">' : ''}</div>`;
+  }
+
+  /* ---------------- مساعدات ملف المستخدم ---------------- */
+  const rj = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  let IDX = null;
+  async function loadIdx() { if (IDX) return IDX; try { await hakimLoadScript('courses-index.js'); } catch (e) {} IDX = window.COURSES_INDEX || {}; return IDX; }
+  const PH = (typeof HAKIM_PLACEHOLDER_IMG !== 'undefined') ? HAKIM_PLACEHOLDER_IMG : '';
+  function courseRow(id, sub, pct, big) {
+    const c = IDX[id]; if (!c) return '';
+    return `<a class="pf-course${big ? ' big' : ''}" href="${hakimCourseHref(id)}${sub && sub.ep ? '?ep=' + sub.ep : ''}"><img referrerpolicy="no-referrer" loading="lazy" src="${esc(c.img || PH)}" alt="" onerror="this.onerror=null;this.src='${PH}'"><div class="tt"><b>${esc(c.name || id)}</b><small>${esc(sub && sub.text || c.category || '')}</small>${pct != null ? `<div class="pf-bar"><i style="width:${Math.round(pct * 100)}%"></i></div>` : ''}</div>${big ? '<span class="go" aria-hidden="true">▶</span>' : ''}</a>`;
+  }
+  /* كورس محفوظ في قوائمك بس مش موجود دلوقتي في الموقع (اتحذف أو اتغيّر معرّفه) */
+  const goneRow = (id) => `<div class="pf-course gone"><div class="tt"><b>كورس لم يعد متاحًا</b><small>${esc(id)}</small></div></div>`;
+  function tasteChips(lists, hist) {
+    const m = {}, bump = (id, w) => { const c = IDX[id]; if (!c) return; [c.category].concat(c.categories || []).filter(Boolean).forEach((k) => { m[k] = (m[k] || 0) + w; }); };
+    (lists.favorites || []).forEach((i) => bump(i, 3)); (lists.following || []).forEach((i) => bump(i, 2)); (lists.later || []).forEach((i) => bump(i, 1)); (hist || []).forEach((h) => bump(h.id, 2));
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('hakim_watched_') === 0) bump(k.slice(14), 1); }
+    return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => x[0]);
+  }
+  const ago = (ts) => { if (!ts) return 'لسه ما حصلتش'; const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'دلوقتي' : m < 60 ? `من ${m} دقيقة` : m < 1440 ? `من ${Math.round(m / 60)} ساعة` : `من ${Math.round(m / 1440)} يوم`; };
+  const toggle = (id, on, label) => `<button type="button" class="pf-tg" id="${id}" role="switch" aria-checked="${on ? 'true' : 'false'}"${label ? ` aria-label="${esc(label)}"` : ''}></button>`;
+  const TABS = [['overview', '🏠', 'نظرة عامة'], ['library', '📚', 'مكتبتي'], ['badges', '🏅', 'إنجازاتي'], ['settings', '⚙️', 'الإعدادات']];
+  let pfTab = ''; try { pfTab = sessionStorage.getItem('hk_pf_tab') || ''; } catch (e) {}
+  try { const hs = String(location.hash || '').replace('#', ''); if (TABS.some((t) => t[0] === hs)) pfTab = hs; } catch (e) {}
+  function pfHeaderH() { const h = document.querySelector('.site-header'); return h ? h.offsetHeight : 62; }
+  function pfShowTab(id, userClick) {
+    if (!TABS.some((t) => t[0] === id)) id = 'overview';
+    pfTab = id; try { sessionStorage.setItem('hk_pf_tab', id); } catch (e) {}
+    document.querySelectorAll('.pf-tab').forEach((b) => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('.pf-panel').forEach((pn) => { pn.hidden = pn.id !== 'pfPanel_' + id; });
+    if (userClick) { const bar = document.querySelector('.pf-tabs'), hero = document.querySelector('.pf-hero'); if (bar && hero && bar.getBoundingClientRect().top <= pfHeaderH() + 2) window.scrollTo(0, Math.max(0, hero.getBoundingClientRect().bottom + window.scrollY - pfHeaderH() - 8)); }
+  }
+  function pfBindTabs() {
+    const tabs = [...document.querySelectorAll('.pf-tab')];
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => pfShowTab(b.dataset.tab, true));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault();
+        const n = tabs[(i + (e.key === 'ArrowLeft' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); pfShowTab(n.dataset.tab, false);   /* RTL: السهم الشمال = التبويب اللي بعده */
+      });
+    });
+  }
+
+  /* ---------------- ملفي الشخصي ---------------- */
+  /* ---------- تذكير المذاكرة (localStorage: hakim_reminder — بيتزامن مع الحساب) ---------- */
+  function remTx(k, d) { return (window.SITE_TEXT && window.SITE_TEXT[k]) || d; }
+  function remGet() { try { const r = JSON.parse(localStorage.getItem('hakim_reminder')); return r && typeof r === 'object' ? r : null; } catch (e) { return null; } }
+  function remIcs(time, days) {
+    const [hh, mm] = String(time || '20:00').split(':').map((x) => parseInt(x, 10) || 0), pad = (n) => String(n).padStart(2, '0');
+    const now = new Date(), stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + '00Z';
+    const start = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + 'T' + pad(hh) + pad(mm) + '00';
+    const BY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'], by = (days && days.length ? days : [0, 1, 2, 3, 4, 5, 6]).map((i) => BY[i]).join(',');
+    const site = (window.SITE_SETTINGS && window.SITE_SETTINGS.siteName) || 'المنصة';
+    const title = remTx('remEventTitle', 'وقت مذاكرتك على {site} 📚').split('{site}').join(site), url = new URL('index.html', location.href).href;
+    const esc2 = (x) => String(x).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hakim//Study Reminder//AR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:hakim-study-reminder-' + (location.host || 'site') + '@hakim', 'DTSTAMP:' + stamp, 'DTSTART:' + start, 'DURATION:PT30M', 'RRULE:FREQ=WEEKLY;BYDAY=' + by, 'SUMMARY:' + esc2(title), 'DESCRIPTION:' + esc2(url), 'URL:' + url, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2(title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  }
+  function pfInitReminder() {
+    const on = $('remOn'); if (!on) return;
+    const r = remGet() || { on: false, time: '20:00', days: [0, 1, 2, 3, 4, 5, 6] };
+    on.checked = !!r.on; $('remTime').value = r.time || '20:00';
+    document.querySelectorAll('.remDay').forEach((c) => { c.checked = (r.days || []).indexOf(parseInt(c.value, 10)) > -1; });
+    const sync = () => { $('remBody').style.display = on.checked ? '' : 'none'; };
+    const save = () => {
+      const o = { on: on.checked, time: $('remTime').value || '20:00', days: [...document.querySelectorAll('.remDay')].filter((c) => c.checked).map((c) => parseInt(c.value, 10)) };
+      try { localStorage.setItem('hakim_reminder', JSON.stringify(o)); localStorage.removeItem('hakim_rem_dismiss'); } catch (e) {}
+      sync(); if (typeof hakimToast === 'function') hakimToast(remTx('remSaved', 'اتحفظ التذكير ✅'), 'success');
+    };
+    sync(); on.addEventListener('change', save); $('remTime').addEventListener('change', save); document.querySelectorAll('.remDay').forEach((c) => c.addEventListener('change', save));
+    $('remCal').addEventListener('click', () => {
+      const days = [...document.querySelectorAll('.remDay')].filter((c) => c.checked).map((c) => parseInt(c.value, 10));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([remIcs($('remTime').value, days)], { type: 'text/calendar;charset=utf-8' })); a.download = 'study-reminder.ics'; document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+  /* ردود الإدارة على رسائل المستخدم (جدول message_replies — بيكتبه الأدمن) */
+  /* سلسلة الأيام (اتنقلت من الرئيسية لصفحة الملف الشخصي) */
+  /* ===== 💳 اشتراكي (الباقة + المزايا المفعّلة + مفتاح المزيل الأقوى) — بيتحدّث لوحده لحظة وصول الاشتراك (حدث hakim-ctl) ===== */
+  async function pfInitSub() {
+    const box = document.getElementById('pfSubBox'); if (!box || !window.HakimAccount) return;
+    try { await hakimLoadScript('plans-features.js'); } catch (e) {}
+    const A = window.HakimAccount, E = hakimEscapeHtml;
+    const draw = async () => {
+      let row = null; try { const r = await A.rpc('my_subscription', {}); row = Array.isArray(r) ? r[0] : null; } catch (e) {}
+      const c = (A.controls && A.controls()) || {};
+      /* شارة الاسم + إطار الصورة (من مزايا الباقة) */
+      try {
+        const nm = document.querySelector('.pf-name'); let b = document.getElementById('pfPlanBdg');
+        if (c.pb) { if (!b && nm) { b = document.createElement('span'); b.id = 'pfPlanBdg'; b.className = 'pf-planbdg'; nm.appendChild(b); } if (b) b.textContent = '🏅 ' + c.pb; } else if (b) b.remove();
+        const av = document.querySelector('.pf-avatar'); if (av) av.classList.toggle('hk-frame', !!c.frame);
+      } catch (e) {}
+      if (!row) {
+        box.innerHTML = '<div class="pf-promo"><span class="ic" aria-hidden="true">💳</span><div class="tx"><b>الاشتراكات</b><span>اشترك علشان تتخلّص من الإعلانات وتاخد شارة وإطار مميز لحسابك. بتتفعّل المزايا تلقائيًا.</span></div><a class="pf-btn primary" href="plans.html">شوف الباقات</a></div>';
+        return;
+      }
+      const feats = Array.isArray(row.features) ? row.features : [];
+      const fire = feats.some(f => f && f.k === 'vidnoads');
+      const exp = row.expires_at ? new Date(row.expires_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) : 'بدون انتهاء';
+      const li = feats.map(f => (window.HK_FEATURE && HK_FEATURE(f) && HK_FEATURE(f).fire) ? '' : '<li>' + E((window.HK_FEATURE_ICON ? HK_FEATURE_ICON(f) : '✓') + ' ' + (window.HK_FEATURE_TEXT ? HK_FEATURE_TEXT(f) : (f.label || ''))) + '</li>').join('');
+      const maxOff = (() => { try { return localStorage.getItem('hk_max_off') === '1'; } catch (e) { return false; } })();
+      box.innerHTML = '<h2 class="pf-h">💳 اشتراكك: ' + E(row.name || row.plan) + (row.badge ? ' <span class="pf-planbdg">' + E(row.badge) + '</span>' : '') + '</h2>' +
+        '<p class="pf-sub">ينتهي: <b>' + E(exp) + '</b> — المزايا شغّالة على حسابك دلوقتي.</p>' +
+        (fire ? '<div class="pf-fire"><span class="in"><span class="tag">🔥 حصري للباقة الأعلى</span><span class="t">لا إعلانات على مشغّل الفيديو</span><span class="s">أقوى مزيل إعلانات شغّال لك طوال مدة اشتراكك</span></span></div>' : '') +
+        '<ul class="pf-sublist">' + li + '</ul>' +
+        (fire ? '<label class="pf-subsw"><input type="checkbox" id="pfMaxOn" ' + (maxOff ? '' : 'checked') + '> <span>المزيل الأقوى للإعلانات شغّال <small>(لو فيديو معيّن ما اشتغلش معاك، قفله وجرّب)</small></span></label>' : '') +
+        '<div style="margin-top:12px"><a class="pf-btn" href="plans.html">إدارة / تجديد الاشتراك</a></div>';
+      const sw = document.getElementById('pfMaxOn'); if (sw) sw.onchange = () => { try { if (sw.checked) localStorage.removeItem('hk_max_off'); else localStorage.setItem('hk_max_off', '1'); } catch (e) {} try { hakimToast(sw.checked ? 'المزيل الأقوى هيشتغل من الصفحة الجاية' : 'اتقفل المزيل الأقوى — حدّث الصفحة', 'success'); } catch (e) {} };
+    };
+    await draw(); window.addEventListener('hakim-ctl', () => { draw(); });
+    try { if (A.refreshControls) A.refreshControls(false); } catch (e) {}
+  }
+
+  async function pfInitStreak() {
+    try {
+      if (!window.HakimEngage) await new Promise((r) => { const s = document.createElement('script'); s.src = 'engage.js?v=' + (window.hakimVer ? hakimVer() : Math.floor(Date.now() / 600000)); s.onload = r; s.onerror = r; document.head.appendChild(s); });
+      if (!window.HakimEngage) return;
+      HakimEngage.renderStreak('pfStreakHost', { ids: (window.COURSES_LIST || []).slice(0, 60) });
+    } catch (e) {}
+  }
+  async function pfLoadInbox(acc) {
+    const box = $('pfInbox'); if (!box) return;
+    try {
+      const tok = await acc.token(), c = acc.cfg(); if (!tok) return;
+      const H = { apikey: c.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+      const res = await fetch(c.url + '/rest/v1/message_replies?select=*&order=created_at.desc&limit=30', { headers: H });
+      if (!res.ok) return;
+      const rows = await res.json(); if (!rows.length) return;
+      const unread = rows.filter((r) => !r.read_at).length;
+      $('pfInboxN').textContent = unread ? unread + ' جديد' : '';
+      const tdot = $('pfTabDot'); if (tdot) tdot.textContent = unread ? String(unread) : '';
+      const KIND = { contact: 'رسالة اتصل بنا', complaint: 'شكوى', suggestion: 'اقتراح', report: 'بلاغ حلقة', admin: '📣 رسالة من الإدارة' };
+      $('pfInboxList').innerHTML = rows.map((r) => `<div class="pf-reply${r.read_at ? '' : ' new'}">
+        <div class="pf-reply-h"><b>${esc(KIND[r.source] || 'رسالة')}</b><span>${esc(new Date(r.created_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }))}</span></div>
+        ${r.quote ? (r.source === 'admin' ? `<div class="pf-reply-q"><b>${esc(r.quote)}</b></div>` : `<div class="pf-reply-q">رسالتك: ${esc(r.quote)}</div>`) : ''}
+        <div class="pf-reply-b">${esc(r.body).replace(/\n/g, '<br>')}</div></div>`).join('');
+      box.style.display = '';
+      if (unread) fetch(c.url + '/rest/v1/message_replies?read_at=is.null', { method: 'PATCH', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify({ read_at: new Date().toISOString() }) }).catch(() => {});
+    } catch (e) {}
+  }
+  let pfRendered = false;
+  async function renderOwn() {
+    const root = $('pfRoot'), acc = window.HakimAccount, keepY = pfRendered ? window.scrollY : 0;
+    if (!acc || !acc.enabled()) {
+      root.innerHTML = `<div class="pf-card pf-center"><div class="big">👤</div><h2 class="pf-h" style="justify-content:center">الحسابات لسه ما اتفعّلتش</h2><p class="pf-sub">نظام التسجيل محتاج ربط الموقع بـ Supabase من لوحة الإدارة.</p></div>`;
+      return;
+    }
+    const u = acc.user, p = acc.profile;
+    if (!u) {
+      root.innerHTML = `<div class="pf-card pf-center"><div class="big">👤</div><h2 class="pf-h" style="justify-content:center">ملفك الشخصي</h2><p class="pf-sub" style="max-width:420px;margin:6px auto 0">سجّل دخولك عشان تحفظ كورساتك وتكمّل من حيث وقفت على أي جهاز.</p><ul class="pf-perks"><li>قوائمك وآخر حلقة وصلتلها تلحقك على أي جهاز</li><li>شارات وإنجازات وسلسلة أيام متتالية</li><li>توصيات على ذوقك</li></ul><div class="pf-actions" style="max-width:360px;margin:0 auto"><button type="button" id="pfLogin" class="pf-btn primary">🔒 تسجيل الدخول</button><button type="button" id="pfSignup" class="pf-btn">✨ إنشاء حساب</button></div></div>`;
+      $('pfLogin').addEventListener('click', () => acc.openAuth('login')); $('pfSignup').addEventListener('click', () => acc.openAuth('signup'));
+      return;
+    }
+    if (!p) {
+      /* بدل "جارٍ التحميل" للأبد: نقول السبب الحقيقي (الصف مش موجود / فشل الاتصال) ونوفّر زر إعادة المحاولة */
+      const why = acc.profileError || '';
+      const msg = why === 'missing' ? 'حسابك اتسجّل بس ملفك الشخصي لسه ما اتجهّزش على السيرفر. (للأدمن: شغّل hakim-database.sql في Supabase وتأكد من الـtrigger وسياسات RLS على جدول profiles.)'
+        : (why === 'http401' || why === 'http403') ? 'السيرفر رفض قراءة ملفك الشخصي (' + esc(why) + '). غالبًا صلاحيات جدول profiles ناقصة في Supabase. (للأدمن: شغّل hakim-database-all.sql كامل — القسم الأخير فيه بيمنح الصلاحيات.) لو المشكلة بس في الجلسة، جرّب تسجيل الخروج والدخول من جديد.'
+        : why ? 'تعذّر تحميل ملفك الشخصي دلوقتي (' + esc(why) + ') — غالبًا النت بطيء أو السيرفر مشغول.' : 'جارٍ تحميل ملفك...';
+      root.innerHTML = '<div class="pf-card pf-center"><p class="pf-sub" style="margin:0 0 ' + (why ? '14' : '0') + 'px">' + msg + '</p>' + (why ? '<button type="button" class="pf-btn primary" id="pfRetry">🔄 إعادة المحاولة</button>' : '') + '</div>';
+      const rb = $('pfRetry'); if (rb) rb.addEventListener('click', async () => { rb.disabled = true; rb.textContent = 'جارٍ المحاولة...'; try { await acc.refreshProfile(); } catch (e) {} renderOwn(); });
+      return;
+    }
+    await loadIdx();
+    pfRendered = true;
+    const lists = Object.assign({ favorites: [], following: [], later: [], playlists: [] }, rj('hakim_mylists', {}) || {});
+    const hist = (rj('hakim_watch_history', []) || []).filter((h) => h && IDX[h.id]).slice(0, 6);
+    const st = Object.assign(localStats(), { loggedIn: true });
+    const earned = BADGES.filter((b) => b.ok(st)), title = TITLES[Math.min(earned.length - 1, TITLES.length - 1)] || TITLES[0];
+    const joined = p.created_at ? new Date(p.created_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long' }) : '';
+    const chips = tasteChips(lists, hist), syncOn = acc.sync.enabled(), personalize = localStorage.getItem('hakim_personalize') !== '0';
+    if (!TABS.some((t) => t[0] === pfTab)) pfTab = 'overview';
+    const libCard = (ic, label, arr, key) => `<section class="pf-card">
+        <div class="pf-sec-h"><h2 class="pf-h">${ic} ${label} <span class="pf-chip">${arr.length}</span></h2><a class="pf-link" href="mylists.html?list=${key}">إدارة ←</a></div>
+        ${arr.length ? `<div class="pf-list">${arr.slice(0, 4).map((i) => courseRow(i) || goneRow(i)).join('')}</div>${arr.length > 4 ? `<p class="pf-sub" style="margin:10px 0 0;text-align:center">و ${arr.length - 4} كورس آخر — <a class="pf-link" href="mylists.html?list=${key}">عرض الكل</a></p>` : ''}` : '<div class="pf-empty">فاضية لسه — أي كورس تضيفه هيظهر هنا.</div>'}
+      </section>`;
+    const tabsHtml = TABS.map(([id, ic, lb]) => `<button type="button" class="pf-tab" role="tab" id="pfTab_${id}" data-tab="${id}" aria-selected="${id === pfTab}" aria-controls="pfPanel_${id}" tabindex="${id === pfTab ? 0 : -1}"><span aria-hidden="true">${ic}</span><span>${lb}</span>${id === 'overview' ? '<span class="dot" id="pfTabDot"></span>' : ''}</button>`).join('');
+    const panel = (id, inner) => `<div class="pf-panel" role="tabpanel" id="pfPanel_${id}" aria-labelledby="pfTab_${id}"${id === pfTab ? '' : ' hidden'}>${inner}</div>`;
+    const resume = hist.length
+      ? `<div class="pf-list">${hist.map((h, i) => courseRow(h.id, { ep: (h.index || 0) + 1, text: `الحلقة ${h.num || (h.index || 0) + 1}` }, h.pct || 0, i === 0)).join('')}</div>`
+      : '<div class="pf-empty"><span class="ic">🎬</span>لسه ما بدأتش أي حلقة. أول ما تشوف حلقة هتلاقيها هنا.<br><a class="pf-btn primary" href="index.html">ابدأ أول كورس</a></div>';
+    const bioHtml = p.bio ? esc(p.bio) : '<span class="ph">أضف نبذة عنك…</span>';
+    root.innerHTML = `
+      <section class="pf-card pf-hero">
+        <div class="pf-hero-in">
+          <div class="pf-head">
+            ${avatarHtml(p, true)}
+            <div class="pf-info">
+              <div class="pf-name"><span id="pfNameTxt">${esc(p.username)}</span><button class="pf-mini" id="pfEditName" type="button" title="تعديل الاسم" aria-label="تعديل الاسم">✏️</button></div>
+              <div class="pf-email">${esc((acc && acc.isNoEmail && acc.isNoEmail(u)) ? 'بدون إيميل — الدخول باسم المستخدم' : (u.email || ''))}</div>
+              <div class="pf-meta"><span class="pf-title">🏷️ ${esc(title)}</span>${joined ? `<span class="pf-since">📅 عضو من ${esc(joined)}</span>` : ''}</div>
+            </div>
+          </div>
+          <div class="pf-edit" id="pfNameEdit" style="display:none"><div class="pf-row"><input class="pf-input" id="pfNameInp" maxlength="24" value="${esc(p.username)}" aria-label="الاسم الجديد" style="flex:1 1 180px;width:auto"><button class="pf-btn primary" id="pfNameSave" type="button">حفظ</button><button class="pf-btn" id="pfNameCancel" type="button">إلغاء</button></div><div class="pf-msg" id="pfNameMsg"></div></div>
+          <div class="pf-bio"><div class="tx" id="pfBioTxt">${bioHtml}</div><button class="pf-mini" id="pfEditBio" type="button" title="تعديل النبذة" aria-label="تعديل النبذة">✏️</button></div>
+          <div class="pf-edit" id="pfBioEdit" style="display:none"><textarea class="pf-textarea" id="pfBioInp" maxlength="160" placeholder="نبذة قصيرة (حتى 160 حرف)">${esc(p.bio || '')}</textarea><div class="pf-row" style="margin-top:8px"><button class="pf-btn primary" id="pfBioSave" type="button">حفظ النبذة</button><button class="pf-btn" id="pfBioCancel" type="button">إلغاء</button></div><div class="pf-msg" id="pfBioMsg"></div></div>
+          <div class="pf-code"><span class="lb">رمزك المميز</span><b id="pfCode">${esc(p.code)}</b><div class="acts"><button class="pf-btn sm" id="pfCopyCode" type="button">📋 نسخ</button><button class="pf-btn sm" id="pfShare" type="button">🔗 مشاركة</button></div></div>
+        </div>
+        <div class="pf-strip">
+          <div><div class="n">${st.watched}</div><div class="l">حلقة اتشافت</div></div>
+          <div><div class="n">${st.courses}</div><div class="l">كورس بدأته</div></div>
+          <div><div class="n">${earned.length}/${BADGES.length}</div><div class="l">شارات</div></div>
+        </div>
+      </section>
+
+      <div class="pf-tabs" role="tablist" aria-label="أقسام الملف الشخصي">${tabsHtml}</div>
+
+      ${panel('overview', `
+        <section class="pf-card" id="pfInbox" style="display:none">
+          <h2 class="pf-h">📬 ردود الإدارة <span class="pf-badge-n" id="pfInboxN"></span></h2><p class="pf-sub">الرد على رسائلك وشكاويك واقتراحاتك بيوصلك هنا.</p>
+          <div id="pfInboxList"></div>
+        </section>
+        ${nextBadgeHint(st)}
+        <div id="pfStreakHost" class="hk-host" aria-live="polite"></div>
+        <section class="pf-card">
+          <div class="pf-sec-h"><h2 class="pf-h">▶️ كمّل من حيث وقفت</h2></div>
+          ${resume}
+        </section>
+        <section class="pf-card" id="pfSubCard" aria-live="polite"><div id="pfSubBox"></div></section>
+        <section class="pf-card" id="pfHonorCard">
+          <h2 class="pf-h">🎖️ عندك كود تكريم؟</h2>
+          <p class="pf-hint">اكتب الكود وهيتفعّل على حسابك (مرة واحدة لكل حساب).</p>
+          <div class="pf-honor"><input class="pf-input" id="pfHonorIn" dir="ltr" maxlength="32" autocomplete="off" placeholder="HK-XXXXXX" aria-label="كود التكريم"><button type="button" class="pf-btn primary" id="pfHonorGo">تفعيل</button></div>
+          <div id="pfHonorMsg" class="pf-hint" style="margin:8px 0 0"></div>
+        </section>`)}
+
+      ${panel('library', `
+        ${libCard('❤️', 'المفضلة', lists.favorites, 'favorites')}
+        ${libCard('📌', 'المتابعة', lists.following, 'following')}
+        ${libCard('⏱', 'المشاهدة لاحقًا', lists.later, 'later')}
+        ${lists.playlists.length ? `<section class="pf-card"><div class="pf-sec-h"><h2 class="pf-h">🗂️ قوائمك المخصّصة <span class="pf-chip">${lists.playlists.length}</span></h2><a class="pf-link" href="mylists.html">إدارة ←</a></div><div class="pf-chips">${lists.playlists.map((l) => `<span class="pf-chip">${esc(l.name || '')} · ${(l.courses || []).length}</span>`).join('')}</div></section>` : ''}
+        <section class="pf-card">
+          <h2 class="pf-h">🎯 ذوقي</h2><p class="pf-sub">التوصيات بتتبني من اللي بتشوفه وتحفظه وتبحث عنه، وبتتحفظ على حسابك.</p>
+          ${chips.length ? `<div class="pf-chips" style="margin:4px 0 12px">${chips.map((c) => `<span class="pf-chip">${esc(c)}</span>`).join('')}</div>` : '<p class="pf-sub">لسه مفيش كفاية بيانات نحدد ذوقك.</p>'}
+          <div class="pf-sw"><div class="tx"><b>تخصيص التوصيات</b><small>لو أوقفته هتظهرلك الكورسات من غير ترتيب على ذوقك.</small></div>${toggle('pfPersTg', personalize, 'تخصيص التوصيات')}</div>
+          <div class="pf-row" style="margin-top:10px"><button class="pf-btn" id="pfClearSearch" type="button">🧹 امسح سجل بحثي</button></div><div class="pf-msg" id="pfTasteMsg"></div>
+        </section>`)}
+
+      ${panel('badges', `
+        <section class="pf-card">
+          <h2 class="pf-h">🎖️ شاراتك</h2><p class="pf-sub">الشارات المقفولة بتفتح لما تكمّل شرطها.</p>
+          <div class="pf-badges">${BADGES.map((b) => { const on = b.ok(st), cur = b.cur ? Math.min(b.cur(st), b.goal) : 0; return `<div class="pf-badge ${on ? 'on' : 'off'}"><div class="ic">${on ? b.ic : '🔒'}</div><div class="t">${esc(b.t)}</div><div class="d">${esc(b.d)}</div>${!on && b.goal ? `<div class="pf-bar"><i style="width:${Math.round(cur / b.goal * 100)}%"></i></div><div class="pf-pn">${cur} / ${b.goal}</div>` : ''}</div>`; }).join('')}</div>
+        </section>
+        <section class="pf-card">
+          <h2 class="pf-h">📊 أرقامك</h2>
+          <div class="pf-grid" style="margin-top:10px">
+            <div class="pf-stat"><div class="n">${lists.favorites.length}</div><div class="l">مفضلة</div></div>
+            <div class="pf-stat"><div class="n">${lists.following.length}</div><div class="l">بتتابعها</div></div>
+            <div class="pf-stat"><div class="n">${lists.later.length}</div><div class="l">للمشاهدة لاحقًا</div></div>
+            <div class="pf-stat"><div class="n">${st.saved}</div><div class="l">كورسات محفوظة</div></div>
+          </div>
+        </section>
+        <section class="pf-card">
+          <div class="pf-rank"><span class="ic">🏆</span><div style="flex:1"><h2 class="pf-h" style="margin:0">التصنيف العالمي</h2><div class="pf-sub" style="margin:2px 0 0">ترتيبك بين كل مستخدمي المنصة</div></div><span class="pf-soon">قريبًا</span></div>
+          <!-- TODO(rank): نظام التصنيف العالمي لسه ما اتصنعش بجد — المكان ده محجوز لحد ما الخطة تتحدّد -->
+        </section>`)}
+
+      ${panel('settings', `
+        <section class="pf-card">
+          <h2 class="pf-h">☁️ بياناتك على حسابك</h2><p class="pf-sub">قوائمك وآخر حلقة وسجل المشاهدة وبحثك بتتحفظ على حسابك وتلحقك على أي جهاز.</p>
+          <div class="pf-sw"><div class="tx"><b>المزامنة التلقائية</b><small id="pfSyncState">آخر مزامنة: ${esc(ago(acc.sync.last))}</small></div>${toggle('pfSyncTg', syncOn, 'المزامنة التلقائية')}</div>
+          <div class="pf-row" style="margin-top:10px"><button class="pf-btn" id="pfSyncNow" type="button">🔄 زامن دلوقتي</button></div><div class="pf-msg" id="pfSyncMsg"></div>
+        </section>
+
+        <section class="pf-card" id="pfRem">
+          <h2 class="pf-h">${esc(remTx('remTitle', '⏰ تذكير المذاكرة'))}</h2><p class="pf-sub">${esc(remTx('remSub', 'اختار ميعاد يناسبك وهنفكّرك تذاكر (اختياري — تقدر توقفه في أي وقت).'))}</p>
+          <div class="pf-sw"><div class="tx"><b>${esc(remTx('remToggle', 'فعّل تذكير المذاكرة'))}</b></div><input type="checkbox" class="pf-swi" id="remOn" role="switch" aria-label="${esc(remTx('remToggle', 'فعّل تذكير المذاكرة'))}"></div>
+          <div class="pf-rem-body" id="remBody">
+            <label class="pf-rem-row"><span>${esc(remTx('remTimeLabel', 'ميعاد التذكير'))}</span><input type="time" id="remTime" value="20:00" dir="ltr"></label>
+            <div class="pf-rem-days"><span class="lb">${esc(remTx('remDaysLabel', 'الأيام'))}</span>${['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'].map((d, i) => `<label class="pf-day"><input type="checkbox" class="remDay" value="${i}" checked><span>${d}</span></label>`).join('')}</div>
+            <button type="button" class="pf-btn" id="remCal">${esc(remTx('remCalBtn', '📅 أضف التذكير لتقويم الموبايل'))}</button>
+            <p class="pf-sub" style="margin-top:10px">${esc(remTx('remCalHint', 'التذكير بيشتغل من تقويم موبايلك حتى لو الموقع مقفول. وكمان هنظهر لك شريط تذكير لما تفتح الموقع بعد الميعاد.'))}</p>
+          </div>
+        </section>
+
+        <section class="pf-card" id="pfDemo">
+          <h2 class="pf-h">🧾 بياناتك الشخصية</h2><p class="pf-sub">اختيارية — بنستخدمها عشان نرشّح لك الكورسات المناسبة، ومش بتظهر لأي حد.${(!p.gender || !p.birth_year) ? ' <b>كمّل ملفك من هنا ✨</b>' : ''}</p>
+          <div class="pf-row" style="gap:10px;flex-wrap:wrap">
+            <select class="pf-input" id="pfGender" aria-label="الجنس" style="flex:1 1 140px;width:auto"><option value="">الجنس — اختر</option>${[['male', 'ذكر'], ['female', 'أنثى'], ['na', 'أفضل عدم الإجابة']].map(g => `<option value="${g[0]}"${p.gender === g[0] ? ' selected' : ''}>${g[1]}</option>`).join('')}</select>
+            <input class="pf-input" id="pfAge" type="number" min="5" max="99" inputmode="numeric" dir="ltr" placeholder="السن" aria-label="السن" value="${p.birth_year ? new Date().getFullYear() - p.birth_year : ''}" style="flex:1 1 100px;width:auto">
+            <button class="pf-btn primary" id="pfDemoSave" type="button">حفظ</button>
+          </div><div class="pf-msg" id="pfDemoMsg"></div>
+        </section>
+
+        <section class="pf-card" id="pfAccent">
+          <h2 class="pf-h">🎨 لون الموقع</h2><p class="pf-sub">اختار اللون اللي يريحك — بيتغيّر فورًا وبيتحفظ على جهازك.</p>
+          <div class="hk-acc-grid">${[['','أحمر (الافتراضي)','#e5202c'],['blue','أزرق','#2563eb'],['green','أخضر','#1f9d57'],['purple','بنفسجي','#7c3aed'],['orange','برتقالي','#d4600a'],['pink','وردي','#d6336c']].map(a => `<button type="button" class="hk-acc-opt" data-acc="${a[0]}" aria-pressed="${(document.documentElement.getAttribute('data-accent') || '') === a[0]}"><i style="background:${a[2]}"></i><b>${a[1]}</b></button>`).join('')}</div>
+        </section>
+
+        <section class="pf-card">
+          <h2 class="pf-h">🛡️ الخصوصية</h2>
+          <div class="pf-sw"><div class="tx"><b>ملفي عام</b><small>الناس تقدر تفتح ملفي برابط الرمز.</small></div>${toggle('pfPubTg', p.is_public !== false, 'ملفي عام')}</div>
+          <div class="pf-sw"><div class="tx"><b>إظهار إحصائياتي</b><small>عدد الحلقات والقوائم في ملفي العام.</small></div>${toggle('pfStatsTg', p.show_stats !== false, 'إظهار إحصائياتي')}</div>
+          <p class="pf-sub" style="margin:12px 0 0">اقرا <a href="privacy.html" class="pf-link" style="padding:0">سياسة الخصوصية</a> لتعرف إيه اللي بيتجمع وليه.</p>
+        </section>
+
+        <section class="pf-card">
+          <h2 class="pf-h">🔐 الحساب والأمان</h2>
+          <div class="pf-field" style="margin-top:12px"><label for="pfNewEmail">تغيير الإيميل</label><div class="pf-row"><input class="pf-input" id="pfNewEmail" type="email" dir="ltr" placeholder="الإيميل الجديد" autocomplete="email"><button class="pf-btn" id="pfEmailGo" type="button">تغيير الإيميل</button></div></div>
+          <div class="pf-field"><label for="pfNewPass">تغيير كلمة السر</label><div class="pf-row"><input class="pf-input" id="pfNewPass" type="password" dir="ltr" placeholder="كلمة سر جديدة (6 على الأقل)" autocomplete="new-password"><button class="pf-btn" id="pfPassGo" type="button">تغيير كلمة السر</button></div></div>
+          <div class="pf-msg" id="pfAccMsg"></div>
+          <div class="pf-split pf-actions">
+            <button type="button" class="pf-btn" id="pfExport">⬇️ نزّل بياناتي (JSON)</button>
+            <button type="button" class="pf-btn" id="pfOutAll">📵 خروج من كل الأجهزة</button>
+            <button type="button" class="pf-btn danger" id="pfOut">🚪 تسجيل الخروج</button>
+          </div>
+        </section>
+
+        <details class="pf-danger">
+          <summary>⚠️ حذف الحساب</summary>
+          <div class="in">
+            <p class="pf-sub">بيمسح حسابك وملفك وصورتك وبيانات المزامنة نهائيًا، ومينفعش يتراجع عنه.</p>
+            <div class="pf-row"><input class="pf-input" id="pfDelConfirm" placeholder="اكتب اسم المستخدم للتأكيد" autocomplete="off" aria-label="اسم المستخدم للتأكيد" style="flex:1 1 200px;width:auto"><button class="pf-btn danger" id="pfDelGo" type="button">🗑️ احذف حسابي</button></div><div class="pf-msg" id="pfDelMsg"></div>
+          </div>
+        </details>`)}`;
+    pfLoadInbox(acc); pfInitReminder(); pfInitStreak(); pfInitSub(); pfBindTabs();
+    { const go = document.getElementById('pfHonorGo'), inp = document.getElementById('pfHonorIn'), msg = document.getElementById('pfHonorMsg');
+      if (go && !go.__b) { go.__b = 1; go.addEventListener('click', async () => { msg.textContent = ''; const r = await window.HakimAccount.redeemHonor(inp.value); msg.textContent = r.ok ? '✅ اتفعّل الكود' + (r.label ? ' — ' + r.label : '') : '';  /* قرار: كود غير حقيقي = ولا رسالة (كأن شيئًا لم يحدث) */ if (r.ok) inp.value = ''; }); } }
+    const msg = (id, t, ok) => { const m = $(id); if (m) { m.textContent = t || ''; m.className = 'pf-msg' + (ok ? ' ok' : ''); } };
+    const flip = (btn) => { const on = btn.getAttribute('aria-checked') !== 'true'; btn.setAttribute('aria-checked', on ? 'true' : 'false'); return on; };
+    $('pfDemoSave').addEventListener('click', async () => {
+      const g = $('pfGender').value, ageRaw = String($('pfAge').value || '').trim(), a = parseInt(ageRaw, 10);
+      if (ageRaw && !(a >= 5 && a <= 99)) return msg('pfDemoMsg', 'اكتب سنّك (رقم من 5 إلى 99)');
+      const r = await acc.updateProfile({ gender: g || null, birth_year: ageRaw ? new Date().getFullYear() - a : null });
+      if (r.error) msg('pfDemoMsg', r.error); else { msg('pfDemoMsg', ''); hakimToast('اتحفظت بياناتك ✅', 'success'); }
+    });
+    document.querySelectorAll('.hk-acc-opt').forEach(b => b.addEventListener('click', () => {
+      const a = b.dataset.acc, de = document.documentElement;
+      if (a) de.setAttribute('data-accent', a); else de.removeAttribute('data-accent');
+      try { if (a) localStorage.setItem('hakim_accent', a); else localStorage.removeItem('hakim_accent'); } catch (e) {}
+      document.querySelectorAll('.hk-acc-opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', getComputedStyle(de).getPropertyValue('--red').trim() || '#e5202c');
+    }));
+    $('pfCam').addEventListener('click', () => $('pfFile').click());
+    $('pfFile').addEventListener('change', async (e) => {
+      const f = e.target.files[0]; if (!f) return; hakimToast('جارٍ رفع الصورة...', 'success');
+      const r = await acc.uploadAvatar(f); hakimToast(r.error || 'اتغيّرت صورتك ✅', r.error ? 'error' : 'success');
+    });
+    $('pfEditName').addEventListener('click', () => { $('pfNameEdit').style.display = ''; $('pfNameInp').focus(); });
+    $('pfNameCancel').addEventListener('click', () => { $('pfNameEdit').style.display = 'none'; msg('pfNameMsg', ''); });
+    $('pfNameSave').addEventListener('click', async () => { const r = await acc.updateProfile({ username: $('pfNameInp').value }); if (r.error) msg('pfNameMsg', r.error); else hakimToast('اتغيّر اسمك ✅', 'success'); });
+    $('pfEditBio').addEventListener('click', () => { $('pfBioEdit').style.display = ''; $('pfBioInp').focus(); });
+    $('pfBioCancel').addEventListener('click', () => { $('pfBioEdit').style.display = 'none'; });
+    $('pfBioSave').addEventListener('click', async () => { const r = await acc.updateProfile({ bio: $('pfBioInp').value.trim().slice(0, 160) || null }); if (r.error) msg('pfBioMsg', r.error); else hakimToast('اتحفظت النبذة ✅', 'success'); });
+    $('pfCopyCode').addEventListener('click', async () => hakimToast((await copy(p.code)) ? 'اتنسخ الرمز' : p.code, 'success'));
+    $('pfShare').addEventListener('click', () => shareProfile(p.code, p.username));
+    $('pfOut').addEventListener('click', () => { acc.signOut(); hakimToast('تم تسجيل الخروج', 'success'); });
+    $('pfSyncTg').addEventListener('click', (e) => { const on = flip(e.currentTarget); acc.sync.setEnabled(on); msg('pfSyncMsg', on ? 'المزامنة شغّالة' : 'المزامنة موقوفة — بياناتك هتفضل على الجهاز ده بس', true); });
+    $('pfSyncNow').addEventListener('click', async () => { msg('pfSyncMsg', 'جارٍ المزامنة...', true); const r = await acc.sync.now(); if (r && r.ok) { msg('pfSyncMsg', r.changed ? 'تمت المزامنة — فيه بيانات جديدة اتجمّعت من أجهزتك ✅' : 'كل حاجة متزامنة ✅', true); $('pfSyncState').textContent = 'آخر مزامنة: دلوقتي'; if (r.changed) renderOwn(); } else msg('pfSyncMsg', (r && r.error) || 'المزامنة موقوفة'); });
+    $('pfPersTg').addEventListener('click', (e) => { const on = flip(e.currentTarget); try { localStorage.setItem('hakim_personalize', on ? '1' : '0'); } catch (er) {} msg('pfTasteMsg', on ? 'التخصيص شغّال' : 'التخصيص موقوف', true); });
+    $('pfClearSearch').addEventListener('click', () => { try { localStorage.removeItem('hakim_search_log'); } catch (er) {} msg('pfTasteMsg', 'اتمسح سجل بحثك ✅', true); });
+    $('pfPubTg').addEventListener('click', async (e) => { const b = e.currentTarget, on = flip(b), r = await acc.updateProfile({ is_public: on }); if (r.error) { flip(b); hakimToast(r.error, 'error'); } else hakimToast(on ? 'ملفك بقى عام' : 'ملفك بقى خاص', 'success'); });
+    $('pfStatsTg').addEventListener('click', async (e) => { const b = e.currentTarget, on = flip(b), r = await acc.updateProfile({ show_stats: on }); if (r.error) { flip(b); hakimToast(r.error, 'error'); } else hakimToast(on ? 'إحصائياتك ظاهرة' : 'إحصائياتك مخفية', 'success'); });
+    $('pfEmailGo').addEventListener('click', async () => { const r = await acc.changeEmail($('pfNewEmail').value); msg('pfAccMsg', r.error || r.note || 'تم', !r.error); });
+    $('pfPassGo').addEventListener('click', async () => { const r = await acc.changePassword($('pfNewPass').value); msg('pfAccMsg', r.error || 'اتغيّرت كلمة السر ✅', !r.error); if (!r.error) $('pfNewPass').value = ''; });
+    $('pfExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(acc.exportData(), null, 2)], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'my-data.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+    $('pfOutAll').addEventListener('click', async () => { if (!confirm('هتخرج من كل الأجهزة. متأكد؟')) return; await acc.signOutEverywhere(); hakimToast('خرجت من كل الأجهزة', 'success'); });
+    $('pfDelGo').addEventListener('click', async () => {
+      if ($('pfDelConfirm').value.trim().toLowerCase() !== String(p.username).toLowerCase()) { msg('pfDelMsg', 'اكتب اسم المستخدم بالظبط للتأكيد'); return; }
+      if (!confirm('الحذف نهائي ومينفعش يتراجع عنه. تكمّل؟')) return;
+      msg('pfDelMsg', 'جارٍ الحذف...', true); const r = await acc.deleteAccount();
+      if (r.error) msg('pfDelMsg', r.error); else hakimToast('اتحذف حسابك', 'success');
+    });
+    if (keepY) window.scrollTo(0, keepY);
+  }
+
+  /* ---------------- بروفايل شخص تاني (رابط المشاركة) ---------------- */
+  async function renderPublic(code) {
+    const root = $('pfRoot'), c = (window.HakimAccount && HakimAccount.cfg()) || { url: '', key: '' };
+    if (!/^[A-Z0-9]{8}$/.test(code)) { root.innerHTML = '<div class="pf-card pf-center">الرمز غير صحيح.</div>'; return; }
+    if (!c.url) { root.innerHTML = '<div class="pf-card pf-center">الحسابات غير مفعّلة.</div>'; return; }
+    try {
+      const res = await fetch(`${c.url}/rest/v1/public_profiles?code=eq.${encodeURIComponent(code)}&select=*`, { headers: { apikey: c.key, Authorization: 'Bearer ' + c.key } });
+      const rows = res.ok ? await res.json() : [];
+      if (!rows[0]) { root.innerHTML = '<div class="pf-card pf-center"><div class="big">🔍</div>مفيش مستخدم بالرمز ده، أو الملف خاص.</div>'; return; }
+      const p = rows[0], joined = p.created_at ? new Date(p.created_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long' }) : '';
+      const stx = p.stats ? `<div class="pf-grid" style="margin-top:12px"><div class="pf-stat"><div class="n">${p.stats.watched || 0}</div><div class="l">حلقة اتشافت</div></div><div class="pf-stat"><div class="n">${p.stats.courses || 0}</div><div class="l">كورس</div></div><div class="pf-stat"><div class="n">${(p.stats.favorites || 0) + (p.stats.following || 0)}</div><div class="l">في قوائمه</div></div></div>` : '';
+      root.innerHTML = `<section class="pf-card pf-hero"><div class="pf-hero-in"><div class="pf-head">${avatarHtml(p, false)}<div class="pf-info"><div class="pf-name"><span>${esc(p.username)}</span></div>${joined ? `<div class="pf-meta"><span class="pf-since">📅 عضو من ${esc(joined)}</span></div>` : ''}</div></div>${p.bio ? `<div class="pf-bio"><div class="tx">${esc(p.bio)}</div></div>` : ''}<div class="pf-code"><span class="lb">الرمز</span><b>${esc(p.code)}</b><div class="acts"><button class="pf-btn sm" id="pfShare" type="button">🔗 شارك البروفايل</button></div></div></div>${p.stats ? `<div class="pf-strip"><div><div class="n">${p.stats.watched || 0}</div><div class="l">حلقة اتشافت</div></div><div><div class="n">${p.stats.courses || 0}</div><div class="l">كورس</div></div><div><div class="n">${(p.stats.favorites || 0) + (p.stats.following || 0)}</div><div class="l">في قوائمه</div></div></div>` : ''}</section><div class="pf-row"><a class="pf-btn primary" href="profile.html">ملفي أنا</a></div>`;
+      $('pfShare').addEventListener('click', () => shareProfile(p.code, p.username));
+    } catch (e) { root.innerHTML = '<div class="pf-card pf-center">تعذّر تحميل البروفايل.</div>'; }
+  }
+
+  async function init() {
+    await hakimApplySiteSettings();
+    hakimInjectCustomCode();
+    if (hakimShowMaintenanceIfNeeded()) return;
+    hakimAddTelegramButton();
+    hakimInitInstallButton();
+    hakimInitTheme(); hakimInitMenu(); hakimInitMyListsMenu(); hakimInitSectionsMenu();
+    const setTop = () => document.documentElement.style.setProperty('--pf-top', pfHeaderH() + 'px'); setTop(); window.addEventListener('resize', setTop); window.addEventListener('load', setTop);
+    await hakimLoadScript('site-text.js');
+    let t = 0; while (!window.HakimAccount && t++ < 30) await new Promise((r) => setTimeout(r, 200));
+    if (viewCode) { renderPublic(viewCode); }
+    else if (window.HakimAccount) { HakimAccount.onChange(renderOwn); }   /* onChange بينادي renderOwn فورًا لو الحساب جاهز أو أول ما يجهز — النداء المباشر كان بيعرض "سجّل دخولك" لحظة للمسجّلين */
+    else renderOwn();
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>

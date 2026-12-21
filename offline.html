@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<title>مفيش اتصال — منصة حكيم التعليمية</title>
+<style>
+  :root { --bg: #0b0b0c; --surface: #151517; --line: #2a2a2c; --text: #f2f2f2; --muted: #9a9a9d; --red: #e5202c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+  .card { width: 100%; max-width: 440px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 34px 24px; }
+  .ico { font-size: 3.2rem; line-height: 1; margin-bottom: 10px; }
+  h1 { margin: 0 0 8px; font-size: 1.35rem; }
+  p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.8; }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button, a.btn { font: inherit; font-weight: 700; font-size: 0.92rem; padding: 11px 20px; border-radius: 12px; cursor: pointer; text-decoration: none; border: 1px solid var(--line); background: none; color: inherit; }
+  button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  .status { margin-top: 16px; font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+  .status.ok { color: #2ecc71; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="ico">📡</div>
+  <h1>مفيش اتصال بالإنترنت</h1>
+  <p>الصفحة دي لسه ما اتحمّلتش على جهازك. اتأكد من النت وجرّب تاني — وهنرجّعك لحد ما تكون جاهز أول ما الاتصال يرجع.</p>
+  <div class="row">
+    <button class="primary" id="retry" type="button">🔄 حاول تاني</button>
+    <a class="btn" href="index.html">🏠 الرئيسية</a>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  var st = document.getElementById('status'), btn = document.getElementById('retry'), busy = false, timer = null;
+  function say(t, cls) { st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = t; }
+  /* فحص حقيقي: بنطلب نفس الصفحة من الموقع نفسه (من غير كاش). navigator.onLine بيقول بس إن الجهاز موصول بشبكة، مش إن الموقع بيرد */
+  function probe() {
+    var ctl = ('AbortController' in window) ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    var u = location.href.split('#')[0]; u += (u.indexOf('?') < 0 ? '?' : '&') + '_hk=' + Date.now();
+    return fetch(u, { cache: 'no-store', credentials: 'same-origin', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(t); return r.status; })
+      .catch(function () { clearTimeout(t); return 0; });
+  }
+  function check(manual) {
+    if (busy) return; busy = true; btn.disabled = true;
+    say('بنتأكد من الاتصال بالموقع...');
+    probe().then(function (code) {
+      busy = false; btn.disabled = false;
+      if (code === 200) { say('الموقع بيرد ✅ جارٍ التحميل...', 'ok'); setTimeout(function () { location.reload(); }, 300); return; }
+      if (code === 404) { say('الصفحة دي مش موجودة على الموقع (404). ارجع للرئيسية وافتحها من هناك.'); return; }
+      if (code && code !== 504) { say('الموقع رد بخطأ (' + code + '). جرّب بعد دقيقة — ممكن يكون بيتحدّث.'); return; }
+      say(navigator.onLine
+        ? 'جهازك شايف إن فيه نت، لكن الموقع نفسه ما ردّش. النت ممكن يكون ضعيف أو الموقع بيتحدّث دلوقتي — هنحاول تاني لوحدنا.'
+        : 'لسه مفيش اتصال بالإنترنت — هنحاول تاني لوحدنا.');
+    });
+  }
+  btn.addEventListener('click', function () { check(true); });
+  window.addEventListener('online', function () { check(false); });
+  timer = setInterval(function () { if (!document.hidden) check(false); }, 12000);
+  check(false);
+})();
+</script>
+</body>
+</html>

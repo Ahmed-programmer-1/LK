@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script src="urls.js"></script>
+<script src="core.js"></script>
+<script>window.__hakimBIP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__hakimBIP=e;window.dispatchEvent(new Event('hakim-bip'));});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاشتراكات — منصة حكيم التعليمية</title>
+<meta name="description" content="باقات الاشتراك: بدون إعلانات أثناء التصفّح، وبدون إعلانات على مشغّل الفيديو بأقوى مزيل إعلانات، وشارات وإطارات مميزة لحسابك.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e5202c">
+<style>
+/* ============================================================
+   منصة حكيم التعليمية — نظام التصميم (نسخة موسّعة)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+:root {
+  --bg: #0c0c0d;
+  --surface: #161616;
+  --surface-2: #1c1c1e;
+  --line: #2a2a2c;
+  --text: #f2f2f2;
+  --text-muted: #9a9a9d;
+
+  --red: #e5202c;
+  --red-dim: #a3141c;
+  --red-glow: rgba(229,32,44,0.35);
+
+  --green: #2fb85f;
+  --amber: #e8a33d;
+
+  --font-display: 'Tajawal', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+
+  --radius-card: 10px;
+  --radius-sm: 8px;
+
+  --shadow-lift: 0 16px 32px rgba(0,0,0,0.55);
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 15% 0%, rgba(229,32,44,0.09), transparent 45%);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- الرأس ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(12,12,13,0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--red-dim);
+}
+
+.site-header-inner { display: flex; align-items: center; gap: 14px; padding: 14px 22px; }
+.brand { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+
+.brand-mark { width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(229,32,44,0.55)); animation: logo-pulse 3.2s ease-in-out infinite; }
+@keyframes logo-pulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(229,32,44,0.45)); }
+  50% { filter: drop-shadow(0 0 14px rgba(229,32,44,0.85)); }
+}
+
+.brand-text h1, .brand-text .site-brand-name { font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; margin: 0; letter-spacing: 0.3px; }
+.brand-text h1 span, .brand-text .site-brand-name span { color: var(--red); }
+.brand-text p { margin: 0; font-size: 0.74rem; color: var(--text-muted); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.mylists-wrap { position: relative; display: flex; align-items: center; }
+.nav-pill { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; max-width: 210px; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.nav-pill-label { overflow: hidden; text-overflow: ellipsis; }
+.nav-pill svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; transition: transform .22s ease; }
+.nav-pill:hover { border-color: var(--red-dim); background: var(--surface-2); }
+.nav-pill:focus-visible, .mylists-row:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.nav-pill.active-mylists { background: rgba(229,32,44,0.12); border-color: var(--red); color: var(--red); }
+.nav-pill.active-mylists svg { transform: rotate(180deg); }
+.install-btn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--red); background: var(--red); color: #fff; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: filter .15s ease, transform .15s ease; }
+.install-btn:hover { filter: brightness(1.12); }
+.install-btn:active { transform: scale(0.97); }
+.install-btn svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 640px) { .install-btn { width: 34px; height: 34px; padding: 0; justify-content: center; } .install-label { display: none; } }
+.mylists-dropdown {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
+  width: max-content; min-width: 230px; max-width: min(340px, calc(100vw - 20px));
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.98); transform-origin: top right; pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.mylists-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
+.mylists-rows { display: flex; flex-direction: column; gap: 2px; }
+.mylists-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 14px; border-radius: 10px; color: var(--text); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: background .14s ease, color .14s ease; }
+.mylists-row:hover { background: rgba(229,32,44,0.12); }
+.mylists-row.is-all { color: var(--red); background: rgba(229,32,44,0.07); font-weight: 700; }
+.mylists-row.current { background: rgba(229,32,44,0.16); color: var(--red); }
+.mylists-row .count { font-size: 0.74rem; color: var(--text-muted); background: var(--surface-2); border-radius: 999px; padding: 1px 8px; font-weight: 600; }
+@media (max-width: 640px) {
+  .mylists-wrap { position: static; }
+  .nav-pill { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; }
+  .nav-pill-label { display: none; }
+  .mylists-dropdown { top: calc(100% + 6px); left: 12px; right: 12px; width: auto; min-width: 0; max-width: none; transform-origin: top center; }
+}
+.mylists-rows { display: flex; flex-direction: column; gap: 2px; }
+.mylists-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.84rem; }
+.mylists-row:hover { background: var(--surface-2); }
+.mylists-row .count { color: var(--text-muted); font-size: 0.74rem; flex-shrink: 0; }
+.mylists-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mylists-divider { height: 1px; background: var(--line); margin: 6px 2px; }
+.mylists-empty-hint { padding: 8px 10px; color: var(--text-muted); font-size: 0.78rem; }
+.mylists-new-form { display: flex; gap: 6px; padding: 4px 2px 2px; }
+.mylists-new-form input { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; color: var(--text); font-size: 0.78rem; }
+.mylists-new-form button { background: var(--red); color: #fff; border: none; border-radius: 8px; padding: 7px 11px; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
+.icon-btn.active-mylists { color: var(--red); border-color: var(--red); }
+.icon-btn.active-mylists svg { transform: rotate(180deg); }
+.icon-btn svg { transition: transform .18s ease; }
+.mylists-card-remove { background: none; border: 1px solid var(--line); color: var(--text-muted); border-radius: 8px; padding: 6px 10px; font-size: 0.75rem; cursor: pointer; }
+.mylists-card-remove:hover { color: #ff5c5c; border-color: #ff5c5c; }
+.mylists-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.mylists-subtab-btn { background: var(--surface); border: 1px solid var(--line); color: var(--text-muted); border-radius: 20px; padding: 9px 16px; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.mylists-subtab-btn .n { color: var(--text-muted); font-size: 0.72rem; }
+.mylists-subtab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+.mylists-subtab-btn.active .n { color: rgba(255,255,255,0.8); }
+.mylists-course-card { position: relative; }
+.mylists-course-card .mylists-card-remove { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(12,12,13,0.85); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--surface); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-muted); transition: all 0.15s ease; flex-shrink: 0;
+}
+.icon-btn:hover { color: var(--red); border-color: var(--red-dim); }
+.icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.icon-btn .sun { display: none; }
+
+/* ---------- شريط البحث والتصنيف ---------- */
+.tab-btn {
+  background: var(--surface); border: 1px solid var(--line); color: var(--text-muted);
+  font-family: var(--font-body); font-weight: 500; font-size: 0.82rem; padding: 8px 18px;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s ease;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--red-dim); }
+.tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
+
+/* ---------- شبكة الكروت ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; padding: 22px 0 60px; }
+.course-card { position: relative; display: block; cursor: pointer; opacity: 0; transform: translateY(10px); animation: card-in 0.45s ease forwards; }
+@keyframes card-in { to { opacity: 1; transform: translateY(0); } }
+
+.card-media { position: relative; width: 100%; aspect-ratio: 2/3; border-radius: var(--radius-card); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+.card-badge { position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 4px 11px; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+.card-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); opacity: 0; transition: opacity 0.2s ease; }
+.card-play svg { width: 46px; height: 46px; fill: #fff; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); transform: scale(0.85); transition: transform 0.2s ease; }
+.card-body { padding: 10px 2px 0; }
+.card-body h3 { margin: 0 0 3px; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; text-align: center; color: var(--text); }
+.card-body p { margin: 0; font-size: 0.76rem; color: var(--text-muted); text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.course-card:hover .card-media, .course-card:focus-visible .card-media { border-color: var(--red); box-shadow: var(--shadow-lift), 0 0 0 1px var(--red-glow); }
+.course-card:hover .card-media img { transform: scale(1.06); }
+.course-card:hover .card-play { opacity: 1; }
+.course-card:hover .card-play svg { transform: scale(1); }
+
+/* ---------- حالة عدم وجود كورسات ---------- */
+
+/* ---------- التذييل ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 34px; text-align: center; }
+.site-footer p { margin: 0 0 6px; font-size: 0.78rem; color: var(--text-muted); }
+.site-footer .rights-note { max-width: 560px; margin: 0 auto; font-size: 0.72rem; color: var(--text-muted); opacity: 0.7; }
+.site-footer .admin-link { display: inline-block; margin-top: 10px; font-size: 0.7rem; color: var(--text-muted); opacity: 0.5; }
+.site-footer .admin-link:hover { opacity: 1; color: var(--red); }
+
+/* ============================================================
+   صفحة الكورس (course.html)
+   ============================================================ */
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.82rem; font-weight: 700;
+  margin: 22px 0 0; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; transition: color .15s ease, border-color .15s ease;
+}
+.back-link:hover { color: var(--red); border-color: var(--red-dim); }
+.back-link svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* قسم المعلومات */
+
+/* أزرار الحلقة السابقة / التالية */
+
+/* تبويبات تجميع الحلقات */
+
+/* ============================================================
+   إصلاحات الهاتف — الموقع كان شبه من غير أي تجاوب حقيقي غير
+   نقطتين صغيرين، فده تمرير عام لأهم المشاكل: تكدّس الهيدر،
+   قوائم منسدلة بتخرج بره الشاشة، حشو زيادة على الجنبين، وسكرول أفقي.
+   ============================================================ */
+html, body { overflow-x: hidden; max-width: 100%; }
+@media (max-width: 720px) {
+  .wrap { padding: 0 14px; }
+  .site-header-inner { padding: 10px 14px; gap: 6px; flex-wrap: nowrap; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-text p { display: none; }
+  .brand-text h1, .brand-text .site-brand-name { font-size: 1rem; }
+  .header-actions { gap: 3px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .admin-card { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .brand-text h1, .brand-text .site-brand-name { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-card, .card-media img, .brand-mark { transition: none !important; animation: none !important; }
+  .course-card { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   مشغّل الفيديو المخصص (player.js)
+   ============================================================ */
+@keyframes hp-spin { to { transform: rotate(360deg); } }
+@keyframes hp-pulse { 0% { transform: scale(1); } 40% { transform: scale(0.85); } 100% { transform: scale(1); } }
+
+/* ============================================================
+   صفحة الأدمن (admin.html)
+   ============================================================ */
+.admin-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 28px; margin-bottom: 20px; }
+.admin-card h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 6px; }
+.admin-card .hint { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 18px; line-height: 1.8; }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+.field input[type="text"], .field input[type="password"], .field input[type="url"], .field textarea, .field select {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+  font-family: var(--font-body); font-size: 0.9rem; padding: 11px 13px; border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--red); outline: none; }
+.field textarea { min-height: 80px; resize: vertical; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+.btn-primary, .btn-secondary, .btn-danger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 22px; border-radius: var(--radius-sm); font-family: var(--font-body);
+  font-weight: 700; font-size: 0.86rem; cursor: pointer; border: none; transition: all 0.15s ease;
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: #ff2e3b; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+.btn-secondary:hover { border-color: var(--red-dim); }
+.btn-danger { background: transparent; color: #ff5c5c; border: 1px solid rgba(255,92,92,0.4); }
+.btn-danger:hover { background: rgba(255,92,92,0.1); }
+
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--surface-2); border: 1px solid var(--line); color: var(--text); padding: 13px 22px; border-radius: var(--radius-sm); font-size: 0.85rem; box-shadow: var(--shadow-lift); z-index: 100; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: var(--green); }
+.toast.error { border-color: #ff5c5c; }
+
+/* ============================================================
+   إضافات: القائمة الجانبية، الأقسام، الإشعارات/الاستطلاعات/المواعيد
+   ============================================================ */
+
+/* قائمة الهامبرغر */
+.hamburger-btn { display: flex; }
+.menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.menu-overlay.show { opacity: 1; pointer-events: auto; }
+.side-menu {
+  position: fixed; top: 0; bottom: 0; right: 0; width: 300px; max-width: 86vw;
+  background: var(--surface); border-left: 1px solid var(--line); z-index: 41;
+  transform: translateX(100%); transition: transform 0.25s ease; overflow-y: auto;
+  padding: 18px;
+}
+.side-menu.show { transform: translateX(0); }
+.side-menu h3 { font-family: var(--font-display); font-size: 0.78rem; color: var(--text-muted); margin: 18px 0 8px; padding: 0 4px; }
+.side-menu h3:first-child { margin-top: 0; }
+.side-menu a.menu-link {
+  display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: var(--radius-sm);
+  color: var(--text); font-size: 0.9rem; font-weight: 600; transition: background 0.15s ease;
+}
+.side-menu a.menu-link:hover { background: var(--surface-2); }
+.side-menu a.menu-link svg { width: 18px; height: 18px; fill: var(--text-muted); flex-shrink: 0; }
+.side-menu .menu-close { position: absolute; top: 14px; left: 14px; }
+
+/* صفحة الأقسام (section.html) والمركز (hub.html) */
+
+.hub-tabs { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 22px 0 0; border-bottom: 1px solid var(--line); }
+.hub-tab { padding: 11px 16px; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.hub-tab.active { color: var(--red); border-color: var(--red); }
+@media (max-width: 640px) { .hub-tab { padding: 9px 10px; font-size: 0.78rem; } }
+.hub-panel { display: none; padding-bottom: 60px; }
+.hub-panel.active { display: block; }
+
+.notif-card, .schedule-card {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-card);
+  padding: 16px 18px; margin-bottom: 12px;
+}
+.notif-card h4, .schedule-card h4 { margin: 0 0 6px; font-size: 0.95rem; font-family: var(--font-display); }
+.notif-card p, .schedule-card p { margin: 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; }
+.notif-card .date, .schedule-card .date { font-size: 0.72rem; color: var(--red); margin-top: 8px; direction: ltr; text-align: right; }
+
+.poll-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 18px; margin-bottom: 16px; }
+.poll-card h4 { margin: 0 0 14px; font-size: 0.98rem; font-family: var(--font-display); }
+.poll-option { margin-bottom: 10px; }
+.poll-option-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; }
+.poll-option-label b { font-weight: 700; }
+.poll-bar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+.poll-bar-fill { height: 100%; background: var(--red); border-radius: 999px; transition: width 0.4s ease; }
+.poll-total { font-size: 0.72rem; color: var(--text-muted); margin-top: 10px; }
+
+.empty-hub { text-align: center; padding: 50px 20px; color: var(--text-muted); font-size: 0.86rem; }
+
+/* شارات المشاهدات والإعجاب (عرض فقط) */
+
+/* ترقيم صفحات الحلقات (أرقام بسيطة) */
+
+
+/* إحصائيات الأدمن */
+
+/* أزرار الإعجاب/عدم الإعجاب التفاعلية وزر الإبلاغ */
+
+/* نموذج الاستطلاع التفاعلي */
+.poll-form-opts label:hover { color: var(--red); }
+.poll-result-msg strong { color: var(--text); }
+
+/* تقييم النجوم (الحلقة + الكورس ككل) */
+
+/* زر تليجرام عائم */
+.floating-telegram {
+  position: fixed; bottom: 22px; left: 22px; width: 52px; height: 52px; border-radius: 50%;
+  background: #229ed9; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4); z-index: 50; transition: transform 0.15s ease;
+}
+.floating-telegram:hover { transform: scale(1.08); }
+.floating-telegram svg { width: 26px; height: 26px; fill: #fff; }
+
+/* شريط إشعارات/استطلاعات بارز في الرئيسية */
+.home-alert-banner {
+  background: linear-gradient(90deg, rgba(229,32,44,0.16), rgba(229,32,44,0.04));
+  border: 1px solid var(--red-dim); border-radius: var(--radius-sm);
+  padding: 12px 16px; margin: 18px 0; display: flex; align-items: center; gap: 10px;
+  font-size: 0.86rem; animation: banner-in 0.4s ease;
+}
+.home-alert-banner svg { width: 18px; height: 18px; fill: var(--red); flex-shrink: 0; }
+.home-alert-banner a { color: var(--red); font-weight: 700; margin-right: auto; white-space: nowrap; }
+@keyframes banner-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+
+/* ---------- رأس مضغوط (نفس الصفحة الرئيسية) ---------- */
+.brand-mark { width: 30px; height: 30px; animation: none; filter: none; }
+.brand-text h1, .brand-text .site-brand-name { font-size: 1.02rem; }
+.brand-text p { display: none; }
+@media (max-width: 900px) {
+  .nav-pill { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
+  .nav-pill-label, .install-label { display: none; }
+  .install-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+}
+@media (max-width: 720px) { .brand-text { display: block; min-width: 0; } .brand-text h1, .brand-text .site-brand-name { font-size: 0.82rem !important; max-width: 38vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .brand-mark { width: 26px !important; height: 26px !important; } }
+</style>
+<script src="nav.js" defer></script>
+<style id="hk-fixes">
+/* ===== إصلاحات الموبايل + زر تيليجرام + روابط الفوتر (أكتوبر 2026) ===== */
+@media (max-width: 720px) { .header-actions .mylists-wrap:nth-of-type(2) { display: none; } } /* قوائمي في الشريط السفلي؛ زر الأقسام ▼ فاضل ظاهر */
+.floating-telegram { width: 60px !important; height: 60px !important; animation: tg-pulse 2.6s infinite; }
+.floating-telegram svg { width: 30px !important; height: 30px !important; }
+@keyframes tg-pulse { 0% { box-shadow: 0 6px 18px rgba(0,0,0,.4), 0 0 0 0 rgba(34,158,217,.6); } 70% { box-shadow: 0 6px 18px rgba(0,0,0,.4), 0 0 0 18px rgba(34,158,217,0); } 100% { box-shadow: 0 6px 18px rgba(0,0,0,.4), 0 0 0 0 rgba(34,158,217,0); } }
+@media (prefers-reduced-motion: reduce) { .floating-telegram { animation: none; } }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; margin-top: 8px; }
+</style>
+<link rel="stylesheet" href="ui.css">
+<style>
+/* ===== صفحة الاشتراكات ===== */
+.pl { max-width: 1040px; margin: 18px auto 40px; }
+.pl-title { font-family: var(--font-display); font-size: 1.7rem; margin: 6px 0 4px; }
+.pl-lead { color: var(--text-muted); margin: 0 0 16px; }
+.pl-mem { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 18px; margin: 12px 0; }
+.pl-mem h2 { margin: 0 0 8px; font-size: 1.15rem; font-family: var(--font-display); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pl-mem p { margin: 0 0 12px; color: var(--text-muted); }
+.pl-mem .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pl-bdg { display: inline-block; padding: 2px 10px; border-radius: 99px; background: var(--red); color: #fff; font-size: .75rem; font-weight: 800; }
+.pl-btn { border: 0; border-radius: 10px; padding: 11px 18px; min-height: 44px; background: var(--red); color: #fff; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.pl-btn:hover { filter: brightness(1.1); } .pl-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pl-btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.pl-msg { margin: 10px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.pl-msg.ok { border-color: rgba(47,184,95,.6); background: rgba(47,184,95,.1); } .pl-msg.warn { border-color: rgba(232,163,61,.6); background: rgba(232,163,61,.1); }
+.pl-periods { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 99px; margin: 8px 0 14px; max-width: 100%; }
+.pl-periods button { border: 0; background: transparent; color: var(--text-muted); padding: 9px 20px; min-height: 40px; border-radius: 99px; cursor: pointer; font: inherit; font-weight: 700; }
+.pl-periods button.on { background: var(--red); color: #fff; }
+.pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; align-items: stretch; }
+.pl-card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 18px; position: relative; }
+.pl-card.pop { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 10px 30px var(--red-glow); }
+.pl-card.mine { border-color: var(--green); }
+.pl-card h3 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pl-price { font-family: var(--font-display); font-size: 2rem; font-weight: 900; line-height: 1.1; } .pl-price small { font-size: .85rem; font-weight: 500; color: var(--text-muted); }
+.pl-save { color: var(--amber); font-size: .8rem; font-weight: 700; min-height: 1.2em; }
+.pl-fe { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; gap: 8px; flex: 1; }
+.pl-fe li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; font-size: .92rem; }
+.pl-fe .soon { font-size: .68rem; color: var(--amber); border: 1px solid rgba(232,163,61,.5); border-radius: 99px; padding: 0 7px; white-space: nowrap; }
+.pl-foot { color: var(--text-muted); font-size: .82rem; margin-top: 18px; line-height: 1.9; }
+
+/* 🔥 البرواز الناري: ميزة «لا إعلانات على مشغّل الفيديو» (الباقة الأغلى) */
+@property --hk-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.fe-fire { list-style: none; position: relative; padding: 2px; border-radius: 15px; margin: 4px 0;
+  background: conic-gradient(from var(--hk-a), #ff2d00, #ff9d00, #ffe14d, #ff4d00, #ff0040, #ff9d00, #ff2d00);
+  animation: hkSpin 3.2s linear infinite, hkFlick 2.2s ease-in-out infinite; }
+.fe-fire .in { display: block; border-radius: 13px; padding: 12px 13px; background: linear-gradient(160deg, #2b0c05, #120709); }
+.fe-fire .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: .02em; padding: 1px 9px; border-radius: 99px; background: linear-gradient(90deg, #ff2d00, #ff9d00); color: #fff; margin-bottom: 6px; }
+.fe-fire .t { display: block; font-weight: 900; font-size: 1rem; background: linear-gradient(90deg, #ffe14d, #ff9d00 55%, #ff4d00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #ffb454; }
+.fe-fire .s { display: block; margin-top: 3px; font-size: .8rem; color: #ffc9a8; line-height: 1.6; }
+@keyframes hkSpin { to { --hk-a: 360deg; } }
+@keyframes hkFlick { 0%, 100% { box-shadow: 0 0 16px rgba(255,90,0,.50), 0 0 34px rgba(255,45,0,.22); } 45% { box-shadow: 0 0 24px rgba(255,150,0,.70), 0 0 46px rgba(255,60,0,.32); } 70% { box-shadow: 0 0 14px rgba(255,70,0,.42), 0 0 30px rgba(255,30,0,.20); } }
+@media (prefers-reduced-motion: reduce) { .fe-fire { animation: none; } }
+@media (max-width: 520px) { .pl-title { font-size: 1.4rem; } .pl-periods button { padding: 8px 14px; } }
+</style>
+<!-- HAKIM-OG-START (بيتحدّث تلقائيًا من الأدمن عند «إعادة التوليد») -->
+<link rel="canonical" href="https://ahmed-programmer-1.github.io/Kl/plans.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="منصة حكيم التعليمية"><meta property="og:title" content="الاشتراكات — منصة حكيم التعليمية"><meta property="og:description" content="باقات الاشتراك: بدون إعلانات أثناء التصفّح، وبدون إعلانات على مشغّل الفيديو بأقوى مزيل إعلانات، وشارات وإطارات مميزة لحسابك."><meta property="og:url" content="https://ahmed-programmer-1.github.io/Kl/plans.html"><meta property="og:image" content="https://ahmed-programmer-1.github.io/Kl/icon-512.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="الاشتراكات — منصة حكيم التعليمية"><meta name="twitter:description" content="باقات الاشتراك: بدون إعلانات أثناء التصفّح، وبدون إعلانات على مشغّل الفيديو بأقوى مزيل إعلانات، وشارات وإطارات مميزة لحسابك."><meta name="twitter:image" content="https://ahmed-programmer-1.github.io/Kl/icon-512.png">
+<!-- HAKIM-OG-END -->
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="bggm" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="#1a1a1c"/><stop offset="100%" stop-color="#0c0c0d"/></radialGradient>
+            <linearGradient id="bladegm" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff5a63"/><stop offset="55%" stop-color="#e5202c"/><stop offset="100%" stop-color="#8c0f18"/></linearGradient>
+            <linearGradient id="flamegm" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#ff2e3b" stop-opacity="0"/><stop offset="100%" stop-color="#ff6a52"/></linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="98" fill="url(#bggm)" stroke="#e5202c" stroke-width="3"/>
+          <path d="M100 34 L112 92 L100 168 L88 92 Z" fill="url(#bladegm)"/>
+          <path d="M100 96 C70 86 58 60 66 30 C74 56 84 70 100 78 Z" fill="url(#flamegm)"/>
+          <path d="M100 96 C130 86 142 60 134 30 C126 56 116 70 100 78 Z" fill="url(#flamegm)"/>
+          <circle cx="100" cy="46" r="5" fill="#fff" opacity="0.9"/>
+        </svg>
+        <div class="brand-text">
+          <h1 class="js-site-name">منصة حكيم التعليمية</h1>
+          <p class="js-tagline">تعلّم بالترتيب الذي تريده أنت</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div class="mylists-wrap">
+          <button class="nav-pill" id="sectionsBtn" title="الأقسام" aria-label="الأقسام" aria-haspopup="true" aria-expanded="false"><span class="nav-pill-label" id="sectionsBtnLabel">الصفحة الرئيسية</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+          <div class="mylists-dropdown" id="sectionsDropdown"></div>
+        </div>
+        <div class="mylists-wrap">
+          <button class="nav-pill" id="myListsBtn" title="قوائمي" aria-label="قوائمي" aria-haspopup="true" aria-expanded="false"><span class="nav-pill-label">قوائمي</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+          <div class="mylists-dropdown" id="myListsDropdown"></div>
+        </div>
+        <button class="install-btn" id="installAppBtn" type="button" title="تثبيت التطبيق" aria-label="تثبيت التطبيق"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 011 1v9.59l3.3-3.3a1 1 0 111.4 1.42l-5 5a1 1 0 01-1.4 0l-5-5a1 1 0 111.4-1.42l3.3 3.3V4a1 1 0 011-1zM5 19a1 1 0 011-1h12a1 1 0 110 2H6a1 1 0 01-1-1z"/></svg><span class="install-label">تثبيت التطبيق</span></button>
+        <button class="icon-btn hamburger-btn" id="menuBtn" title="القائمة" aria-label="القائمة">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <nav class="side-menu" id="sideMenu">
+    <button class="icon-btn menu-close" id="menuCloseBtn" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6.4 4.98L4.98 6.4 10.59 12l-5.61 5.6 1.42 1.42L12 13.41l5.6 5.61 1.42-1.42L13.41 12l5.61-5.6-1.42-1.42L12 10.59z"/></svg></button>
+    <div id="sideMenuItems"></div>
+  </nav>
+
+  <main class="wrap">
+    <a href="index.html" class="back-link"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg> العودة للرئيسية</a>
+    <section class="pl" aria-labelledby="plTitle">
+      <h1 class="pl-title" id="plTitle">💳 الاشتراكات</h1>
+      <p class="pl-lead">اختر باقتك — مزايا اشتراكك بتتفعّل على حسابك تلقائيًا بمجرد ما الدفع يوصل، من غير أي إعادة تحميل.</p>
+      <div class="pl-mem" id="plMem" aria-live="polite"></div>
+      <div class="pl-msg" id="plMsg" role="status" aria-live="polite" hidden></div>
+      <div class="pl-periods" id="plPeriods" role="tablist" aria-label="مدة الاشتراك" hidden>
+        <button type="button" role="tab" data-p="month" class="on" aria-selected="true">شهر</button>
+        <button type="button" role="tab" data-p="3m" aria-selected="false">3 شهور</button>
+        <button type="button" role="tab" data-p="year" aria-selected="false">سنة</button>
+      </div>
+      <div class="pl-grid" id="plPlans"></div>
+      <p class="pl-foot">الدفع بيتم عن طريق Patreon (بتربط حسابك بيه مرة واحدة). الاشتراك بيتجدّد تلقائيًا من Patreon، وبينتهي لو الدفع وقف. لو دفعت ومفعّلش خلال دقايق اضغط «تحديث العضوية»، ولو لسه، تواصل معنا من صفحة اتصل بنا.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="js-footer-rights">© 2026 منصة حكيم التعليمية — جميع الحقوق محفوظة</p>
+      <p class="rights-note js-footer-note">
+        المحتوى التعليمي المعروض على المنصة ملك لأصحابه ومقدّمي الكورسات الأصليين؛
+        هذه المنصة أداة عرض وتنظيم فقط ولا تدّعي ملكية أي مادة تعليمية بها.
+      </p>
+      <nav class="footer-links">
+        <a href="privacy.html" class="admin-link">سياسة الخصوصية</a>
+        <a href="contact.html?tab=complaint" class="admin-link">قسم الشكوى وتقييم بلاغ</a>
+        <a href="contact.html?tab=contact" class="admin-link">اتصل بنا</a>
+        <a href="contact.html?tab=dmca" class="admin-link">DMCA</a>
+      </nav>
+      
+    </div>
+  </footer>
+
+<script>
+/* لا تعدّل هذا الملف — هذه دالة داخلية يستخدمها كل ملف كورس تلقائيًا */
+</script>
+<script>
+/* ============================================================
+   common.js — دوال مشتركة بين كل صفحات الموقع
+   ============================================================ */
+
+/* ملفات البيانات (إعدادات الموقع/القوائم/الكورسات) بنطلبها بنسخة كل 30 ثانية، عشان تعديلات الأدمن (وضع الصيانة مثلًا)
+   تظهر بسرعة بدل ما تستنى كاش المتصفح والـCDN (حوالي 10 دقايق على GitHub Pages) */
+/* تحميل بيانات كارت الكورس: من courses-index.js (ملف واحد سريع) مع رجوع لملف الكورس القديم .js لو لسه موجود */
+/* ---------------- زر تثبيت التطبيق (PWA) ---------------- */
+let __hakimInstallPrompt = null;
+window.addEventListener('appinstalled', () => {
+  window.__hakimBIP = null;
+  document.querySelectorAll('#installAppBtn').forEach(b => { b.style.display = 'none'; });
+  if (typeof hakimToast === 'function') hakimToast('تم تثبيت التطبيق بنجاح ✅', 'success');
+});
+/* ينتظر حدث beforeinstallprompt لحظة قصيرة (مصدره سكربت صغير في أول الصفحة) */
+const HAKIM_PLACEHOLDER_IMG =
+  'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0f13"/><stop offset="1" stop-color="#0f1016"/></linearGradient></defs><rect width="300" height="450" fill="url(#g)"/><circle cx="150" cy="215" r="46" fill="none" stroke="#e5202c" stroke-width="3" opacity=".85"/><path d="M138 192v46l38-23z" fill="#e5202c" opacity=".9"/></svg>`);
+
+/* إعدادات الموقع (اسم/فوتر/حقوق) — يتم تحميلها وتطبيقها على أي عنصر بالكلاسات المذكورة */
+window.addEventListener('resize', () => document.querySelectorAll('.mylists-dropdown.show').forEach(p => p._btn && hakimPlaceDropdown(p._btn, p)));
+
+/* ============================================================
+   قوائمي — المفضلة + المتابعة + قوائم تشغيل مخصصة (محلي بالكامل)
+   ============================================================ */
+/* ============================================================
+   Supabase — تحليلات، تقييمات، شكاوى، اقتراحات (بدون مكتبات خارجية)
+   ============================================================ */
+/* fetch بمهلة (10 ثواني): بدون مهلة أي طلب Supabase واقف كان بيسيب الواجهة على "جارٍ التحميل" للأبد */
+/* حقن كود مخصص (زي سكربت إعلانات Monetag) — بيتفعّل فورًا/يتوقف فورًا
+   عبر مفتاح site_config.ads.enabled في Supabase، حتى لو الكود نفسه
+   محفوظ بالفعل في site-settings.js (المتحكم السريع هو التفعيل بس) */
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = hakimEscapeHtml, $ = function (id) { return document.getElementById(id); };
+  var period = 'month', plans = [], sub = null, link = null, waiting = false, pollT = null, waitUntil = 0, wasPlan = '', booted = false;
+  var PN = { month: 'price_month', '3m': 'price_3m', year: 'price_year' }, PL = { month: 'شهر', '3m': '3 شهور', year: 'سنة' };
+  var COLS = 'id,name,sort,popular,badge,currency,price_month,price_3m,price_year,features,checkout';
+  function A() { return window.HakimAccount || null; }
+  function cfg() { var s = window.SITE_SETTINGS || {}; return { url: String(s.supabaseUrl || '').replace(/\/+$/, ''), key: s.supabaseAnonKey || '' }; }
+  function logged() { var a = A(); return !!(a && a.user); }
+  function say(txt, kind) { var m = $('plMsg'); if (!txt) { m.hidden = true; return; } m.hidden = false; m.className = 'pl-msg' + (kind ? ' ' + kind : ''); m.textContent = txt; }
+  function money(p, v) { var n = Number(v); var s = (n % 1 ? n.toFixed(2) : String(n)); return (p.currency === 'USD' ? '$' + s : s + ' ' + E(p.currency)); }
+
+  async function loadPlans() {
+    var c = cfg(); if (!c.url || !c.key) return [];
+    try {
+      var r = await hakimFetchT(c.url + '/rest/v1/plans?select=' + COLS + '&order=sort.asc,price_month.asc', { headers: { apikey: c.key, Authorization: 'Bearer ' + c.key } }, 10000);
+      var j = r.ok ? await r.json() : []; return Array.isArray(j) ? j : [];
+    } catch (e) { return []; }
+  }
+  async function refresh(force) {
+    var a = A(); if (!a || !a.user) { sub = null; link = null; return; }
+    var rows = await a.rpc('my_subscription', {}); if (rows !== null) { var r0 = Array.isArray(rows) ? rows[0] : rows; sub = r0 && r0.plan ? r0 : null; }
+    var lk = await a.rpc('my_patreon', {}); if (lk !== null) { var l0 = Array.isArray(lk) ? lk[0] : lk; link = l0 && l0.linked_at ? l0 : null; }
+    if (force && a.refreshControls) { try { await a.refreshControls(true); } catch (e) {} }   /* بيفعّل المزايا فورًا (حدث hakim-ctl) */
+  }
+
+  /* قائمة مزايا (مع البرواز الناري لـ vidnoads) */
+  function featuresHtml(fs) {
+    return '<ul class="pl-fe">' + (fs || []).map(function (f) {
+      var lib = window.HK_FEATURE ? HK_FEATURE(f) : null, txt = window.HK_FEATURE_TEXT ? HK_FEATURE_TEXT(f) : (f.label || '');
+      if (lib && lib.fire) return '<li class="fe-fire"><span class="in"><span class="tag">🔥 حصري للباقة الأعلى</span><span class="t">' + E(txt) + '</span>' + (lib.sub ? '<span class="s">' + E(lib.sub) + '</span>' : '') + '</span></li>';
+      return '<li><span aria-hidden="true">' + E(window.HK_FEATURE_ICON ? HK_FEATURE_ICON(f) : '✓') + '</span><span>' + E(txt) + (lib && lib.live === false ? ' <span class="soon">قريبًا</span>' : '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  function memcard() {
+    var box = $('plMem'), a = A();
+    if (!hakimRadical().accounts) { box.innerHTML = '<h2>الاشتراكات محتاجة حساب</h2><p>نظام الحسابات متوقف حاليًا.</p>'; return; }
+    if (!logged()) { box.innerHTML = '<h2>عضويتك الحالية: زائر</h2><p>سجّل دخولك أو أنشئ حساب، وبعدها اربط Patreon واختر باقتك.</p><div class="row"><button type="button" class="pl-btn" id="plLogin">تسجيل الدخول / إنشاء حساب</button></div>'; $('plLogin').onclick = function () { try { a.openAuth('login'); } catch (e) {} }; return; }
+    var h = '';
+    if (sub) {
+      var exp = sub.expires_at ? new Date(sub.expires_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) : 'بدون انتهاء';
+      h += '<h2>✅ عضويتك الحالية: ' + E(sub.name || sub.plan) + (sub.badge ? ' <span class="pl-bdg">' + E(sub.badge) + '</span>' : '') + '</h2><p>ينتهي: <b>' + E(exp) + '</b> — بيتجدّد تلقائيًا لو الدفع مستمر.</p>' + featuresHtml(sub.features);
+    } else h += '<h2>عضويتك الحالية: حساب مجاني</h2>';
+    if (link) h += '<p>✓ حساب Patreon مربوط' + (link.patreon_name ? ': <b>' + E(link.patreon_name) + '</b>' : '') + '.</p><div class="row"><button type="button" class="pl-btn ghost" id="plRefresh">🔄 تحديث العضوية</button><button type="button" class="pl-btn ghost" id="plResync">🔗 مزامنة مع Patreon</button></div>';
+    else h += '<p>اربط حساب Patreon أولًا (مرة واحدة) ثم اختر باقتك. حساب Patreon الواحد بيتربط بحساب واحد في الموقع.</p><div class="row"><button type="button" class="pl-btn" id="plLink">ربط حساب Patreon ↗</button></div>';
+    box.innerHTML = h;
+    var b = $('plLink') || $('plResync'); if (b) b.onclick = patreonStart;
+    if ($('plRefresh')) $('plRefresh').onclick = async function () { this.disabled = true; say('بنحدّث عضويتك...'); await check(true); this.disabled = false; };
+  }
+
+  async function patreonStart() {
+    var a = A(), c = cfg(); say('');
+    try {
+      var tok = await a.token(); if (!tok) throw new Error('سجّل دخولك الأول');
+      var r = await hakimFetchT(c.url + '/functions/v1/patreon/start', { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: '{}' }, 12000);
+      var j = await r.json().catch(function () { return {}; });
+      if (!j.url || !/^https:\/\/www\.patreon\.com\//.test(j.url)) throw new Error(j.error || 'تعذّر بدء ربط Patreon');
+      location.href = j.url;
+    } catch (e) { say(e.message || 'تعذّر بدء ربط Patreon', 'warn'); }
+  }
+
+  function draw() {
+    var box = $('plPlans'); $('plPeriods').hidden = !plans.length;
+    var cur = sub ? sub.plan : '';
+    box.innerHTML = plans.map(function (p) {
+      var price = p[PN[period]], has = price != null && price !== '', mine = cur === p.id, m = Number(p.price_month || 0), per = period === '3m' ? 3 : period === 'year' ? 12 : 1, full = m * per, save = has && full > Number(price) ? Math.round((1 - Number(price) / full) * 100) : 0;
+      var url = p.checkout && p.checkout[period], can = has && url && /^https:\/\//.test(url);
+      return '<div class="pl-card' + (p.popular ? ' pop' : '') + (mine ? ' mine' : '') + '"><h3>' + E(p.name) + (p.popular ? ' <span class="pl-bdg">الأشهر</span>' : '') + '</h3>' +
+        (has ? '<div class="pl-price">' + money(p, price) + ' <small>/ ' + PL[period] + '</small></div><div class="pl-save">' + (save ? 'وفّر ' + save + '%' : '&nbsp;') + '</div>' : '<div class="pl-price"><small>غير متاح لهذه المدة</small></div><div class="pl-save">&nbsp;</div>') +
+        featuresHtml(p.features) +
+        '<button type="button" class="pl-btn' + (mine ? ' ghost' : '') + '" data-p="' + E(p.id) + '"' + (mine || !can ? ' disabled' : '') + '>' + (mine ? '✓ باقتك الحالية' : (can ? 'اشترك الآن' : 'قريبًا')) + '</button></div>';
+    }).join('') || '<p class="pl-lead">لا توجد باقات متاحة دلوقتي.</p>';
+  }
+
+  /* بعد فتح صفحة الدفع: بنراقب اشتراكك تلقائيًا (كل 8 ثواني لمدة 10 دقايق + لحظة رجوعك للتبويب) وأول ما يوصل بنفعّل المزايا */
+  function startWaiting() { waiting = true; waitUntil = Date.now() + 600000; wasPlan = sub ? sub.plan : ''; clearInterval(pollT); pollT = setInterval(function () { if (Date.now() > waitUntil) { waiting = false; clearInterval(pollT); return; } check(false); }, 8000); }
+  async function check(force) {
+    var before = sub ? sub.plan + '|' + sub.expires_at : '';
+    await refresh(true);
+    var now = sub ? sub.plan + '|' + sub.expires_at : '';
+    memcard(); draw();
+    if (now && now !== before) { say('🎉 اشتراكك اتفعّل: ' + (sub.name || sub.plan) + ' — المزايا شغّالة على حسابك دلوقتي.', 'ok'); waiting = false; clearInterval(pollT); try { hakimToast('🎉 اتفعّل اشتراكك', 'success'); } catch (e) {} }
+    else if (force) say(sub ? 'عضويتك محدّثة ✅' : 'لسه ما وصلش اشتراك على حسابك. لو دفعت من أقل من دقيقتين استنى شوية وجرّب تاني، أو اضغط «مزامنة مع Patreon».', sub ? 'ok' : 'warn');
+  }
+
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest('#plPeriods button'); if (tab) { period = tab.getAttribute('data-p'); [].forEach.call($('plPeriods').children, function (x) { var on = x === tab; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); draw(); return; }
+    var b = e.target.closest('button[data-p]'); if (!b || !b.closest('#plPlans')) return;
+    var p = plans.filter(function (x) { return x.id === b.getAttribute('data-p'); })[0]; if (!p) return;
+    if (!logged()) { say('سجّل دخولك الأول.', 'warn'); try { A().openAuth('login'); } catch (er) {} return; }
+    if (!link) { say('اربط حساب Patreon أولًا من الكارت اللي فوق، وبعدها اشترك.', 'warn'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var url = p.checkout && p.checkout[period]; if (!url || !/^https:\/\//.test(url)) { say('رابط الاشتراك لهذه المدة لسه مش متاح.', 'warn'); return; }
+    window.open(url, '_blank', 'noopener'); say('كمّل الدفع في Patreon — وأول ما يوصل هنفعّل باقتك هنا تلقائيًا (من غير ما تعمل حاجة).', 'ok'); startWaiting();
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && waiting) check(false); });
+  window.addEventListener('hakim-ctl', function () { if (booted) { /* تغيّرت تحكمات الحساب من مكان تاني في الصفحة */ } });
+
+  async function boot() {
+    plans = await loadPlans(); memcard(); draw();                       /* الباقات تظهر فورًا، وبعدها نعرف حالة الحساب */
+    var a = A(), tries = 0; while (!(a = A()) && tries++ < 40) await new Promise(function (r) { setTimeout(r, 150); });
+    await refresh(false); booted = true; memcard(); draw();
+    var st = new URLSearchParams(location.search).get('patreon');
+    if (st) {
+      var M = { ok: ['تم ربط Patreon وتفعيل باقتك ✅', 'ok'], linked: ['تم ربط حسابك ✅ — اختر باقة واشترك.', 'ok'], taken: ['حساب Patreon ده مربوط بحساب تاني في الموقع. استخدم حساب Patreon مختلف أو تواصل معنا.', 'warn'], expired: ['انتهت مهلة الربط — جرّب تاني.', 'warn'], err: ['تعذّر الربط — جرّب تاني.', 'warn'] };
+      if (M[st]) say(M[st][0], M[st][1]); try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      if (st === 'ok' || st === 'linked') await check(false);
+    }
+  }
+  window.__plansBoot = boot;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  async function init() {
+    await hakimApplySiteSettings();
+    hakimInjectCustomCode();
+    if (hakimShowMaintenanceIfNeeded()) return;
+    hakimAddTelegramButton();
+    hakimInitInstallButton();
+    hakimInitTheme(); hakimInitMenu(); hakimInitMyListsMenu(); hakimInitSectionsMenu();
+    await hakimLoadScript('site-text.js');
+    try { hakimTrackPageView('plans'); } catch (e) {}
+    try { await hakimLoadScript('plans-features.js'); } catch (e) {}
+    if (window.__plansBoot) window.__plansBoot();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
