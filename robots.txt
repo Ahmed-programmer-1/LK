@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /mylists.html
+Disallow: /profile.html
+Disallow: /offline.html
+Disallow: /_export/
 
 Sitemap: https://ahmed-programmer-1.github.io/Kl/sitemap.xml
