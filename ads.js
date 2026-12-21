@@ -63,10 +63,18 @@
   /* ---------- حقن كود إعلاني (السكربتات بتتنفّذ فعلًا) ---------- */
   function injectHtml(el, html) {
     var t = document.createElement('template'); t.innerHTML = html;
-    Array.prototype.slice.call(t.content.childNodes).forEach(function (n) {
-      if (n.nodeName === 'SCRIPT') { var s = document.createElement('script'); Array.prototype.slice.call(n.attributes).forEach(function (a) { s.setAttribute(a.name, a.value); }); s.text = n.textContent; el.appendChild(s); }
-      else el.appendChild(document.importNode(n, true));
-    });
+    var nodes = Array.prototype.slice.call(t.content.childNodes);
+    (function next() {   /* لو سكربت خارجي، نستنى تحميله قبل اللي بعده (كود الشبكة غالبًا «مكتبة ثم استدعاء») */
+      while (nodes.length) {
+        var n = nodes.shift();
+        if (n.nodeName !== 'SCRIPT') { el.appendChild(document.importNode(n, true)); continue; }
+        var s = document.createElement('script'); Array.prototype.slice.call(n.attributes).forEach(function (a) { s.setAttribute(a.name, a.value); }); s.text = n.textContent;
+        var wait = !!s.getAttribute('src') && !n.hasAttribute('async');
+        if (wait) s.onload = s.onerror = next;
+        el.appendChild(s);
+        if (wait) return;
+      }
+    })();
   }
   function css() {
     if (document.getElementById('hkAdCss')) return;
@@ -178,7 +186,7 @@
     var links = (CFG.smartLinks || []).filter(function (l) { return l && l.url && l.enabled !== false && (l.triggers || []).length && liveNow(l); });
     if (!links.length) return;
     document.addEventListener('click', function (e) {
-      if (!e.isTrusted || e.target.closest('.hk-ad,[data-noad],.hk-ad-modal')) return;
+      if (!e.isTrusted || e.__hkAd || e.target.closest('.hk-ad,#hkAdFloat,#hkWall,[data-noad],.hk-ad-modal')) return;
       var hit = null, hits = [];
       for (var k in SL_SEL) { if (e.target.closest(SL_SEL[k])) { hits.push(k); if (!hit) hit = k; } }
       hits = hits.filter(function (k) { var isVid = !!VID_TRIG[k]; return isVid ? !NOV : !NOB; }); hit = hits[0] || null;   /* مشترك: نشيل الأماكن اللي مزايا اشتراكه بتغطيها */
@@ -189,7 +197,7 @@
       var pool = links.filter(function (l) { return l.triggers.some(function (tk) { return hits.indexOf(tk) > -1; }) && (isAlways(l) || ((+(st.by[l.id] || 0) < (+l.perSession || 3)) && (now - (+st.by['t' + l.id] || 0) > (+l.gapSec >= 0 ? +l.gapSec : 45) * 1000))); });
       if (!pool.length) return;
       var l = pickWeighted(pool);
-      if (!openAd(l.url)) return;
+      if (!openAd(l.url)) return; e.__hkAd = true;
       if (!isAlways(l)) { st.by[l.id] = (+st.by[l.id] || 0) + 1; st.by['t' + l.id] = now; ss('hakim_sl', st); }
       track('redirect', { id: 'sl-' + l.id, name: l.name || l.url }, 'smart:' + hit);
     }, true);
@@ -241,13 +249,13 @@
   function mountRedirect() {
     if (!allowed('redirect')) return;
     document.addEventListener('click', function (e) {
-      if (!e.isTrusted || NOB || e.target.closest('.hk-ad,[data-noad],.hk-ad-modal')) return;
+      if (!e.isTrusted || NOB || e.__hkAd || e.target.closest('.hk-ad,#hkAdFloat,#hkWall,[data-noad],.hk-ad-modal')) return;
       var st = sj('hakim_ad_st', { free: 0, last: 0 }), now = Date.now();
       if (st.free > 0) { st.free--; ss('hakim_ad_st', st); return; }
       var gap = ((CFG.redirect && CFG.redirect.minGapSec != null) ? +CFG.redirect.minGapSec : 60) * 1000;
       if (now - st.last < gap) return;
       var pool = redirectPool(); if (!pool.length) return;
-      var ad = pickWeighted(pool); if (!openAd(ad.url)) return;
+      var ad = pickWeighted(pool); if (!openAd(ad.url)) return; e.__hkAd = true;
       st.free = (CFG.redirect && CFG.redirect.freeSteps != null) ? +CFG.redirect.freeSteps : 2; st.last = now; ss('hakim_ad_st', st);
       track('redirect', { id: ad.id || 'rd', name: ad.name || ad.url }, 'click');
     }, true);

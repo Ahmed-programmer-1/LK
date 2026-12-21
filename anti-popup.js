@@ -127,7 +127,7 @@
   }
 
   function removeIfAd(el) {
-    if (!(el instanceof Element)) return;
+    if (!(el instanceof Element) || el.hasAttribute("data-hk-bait")) return;
     if (isAllowedDomain(el.src)) return; // إعلانك الشرعي - منلمسوش خالص
     if (el.tagName === "IFRAME" || el.tagName === "DIV") {
       if (looksLikeAd(el)) {

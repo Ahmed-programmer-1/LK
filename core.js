@@ -594,7 +594,7 @@ function hakimSessionId() {
 function hakimDetectAdblock() {
   return new Promise((resolve) => {
     const bait = document.createElement('div');
-    bait.className = 'ad-banner ads ad-container adsbox';
+    bait.className = 'ad-banner ads ad-container adsbox'; bait.setAttribute('data-hk-bait', '');
     bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;';
     document.body.appendChild(bait);
     setTimeout(() => {
