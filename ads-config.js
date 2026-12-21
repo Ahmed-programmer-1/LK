@@ -33,13 +33,19 @@ window.ADS_CONFIG = {
   ],
   "networks": [],
   "redirect": {
-    "urls": [],
-    "freeSteps": 2,
-    "minGapSec": 60
+    "freeSteps": 1,
+    "minGapSec": 60,
+    "urls": [
+      {
+        "id": "rd1",
+        "name": "https://www.google.com",
+        "url": "https://www.google.com"
+      }
+    ]
   },
   "popup": {
-    "everyMin": 15,
-    "delaySec": 10
+    "delaySec": 10,
+    "everyMin": 15
   },
   "smartLinks": [],
   "scripts": [],
@@ -47,5 +53,8 @@ window.ADS_CONFIG = {
     "enabled": false,
     "shine": true,
     "cta": []
+  },
+  "framed": {
+    "seconds": 8
   }
 };
