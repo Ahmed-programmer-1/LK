@@ -121,11 +121,22 @@
     if (r.json && r.json.access_token) { saveSession(r.json); await refreshProfile(); emit(); return { ok: true }; }
     return { ok: true, confirm: true, noEmail: nm };
   }
+  /* الإيميل بيرجع من السيرفر فقط لو كلمة السر صح (login-username.sql) */
+  async function emailByUsername(u, password) {
+    var c = cfg();
+    try {
+      var res = await tfetch(c.url + '/rest/v1/rpc/login_email', { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_username: u, p_password: password }) });
+      if (!res.ok) return { error: 'off' };
+      var j = await res.json(); return j && j.ok ? { email: j.email } : { error: (j && j.error) || 'off' };
+    } catch (e) { return { error: 'off' }; }
+  }
   async function signIn(identifier, password) {
     var email = String(identifier || '').indexOf('@') > -1 ? cleanEmail(identifier) : cleanName(identifier);
     if (email.indexOf('@') < 0) {
-      if (!noEmailOn()) return { error: 'اكتب الإيميل اللي سجّلت بيه (مش اسم المستخدم)' };
-      var pm = NOMAIL_USER_RE.test(email) ? pseudoEmail(email) : ''; if (!pm) return { error: 'اسم المستخدم أو كلمة السر غلط' }; email = pm;   /* دخول بدون إيميل */
+      var f = await emailByUsername(email, password);
+      if (f.email) email = f.email;
+      else if (f.error !== 'rate' && noEmailOn() && NOMAIL_USER_RE.test(email) && pseudoEmail(email)) email = pseudoEmail(email);   /* حسابات بدون إيميل */
+      else return { error: f.error === 'rate' ? 'محاولات كتير غلط — استنى ربع ساعة أو ادخل بالإيميل' : f.error === 'bad' ? 'اسم المستخدم أو كلمة السر غلط' : 'تعذّر الدخول باسم المستخدم دلوقتي — ادخل بالإيميل' };
     }
     var r = await authCall('token?grant_type=password', { email: email, password: password });
     if (!r.ok || !r.json || !r.json.access_token) return { error: authErr(r.json, r.status) };
@@ -302,24 +313,25 @@
   }
 
   /* ---------------- واجهة الدخول/التسجيل ---------------- */
-  var CSS = '.hk-auth-ov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.66);display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.hk-auth-ov.show{display:flex}' +
-    /* margin:auto = متوسّط لما الكارت قصير، ولما يطول عن الشاشة بيبدأ من فوق ويتمرّر (بدل ما يتقص من الأعلى والأسفل) */
-    '.hk-auth{width:100%;max-width:420px;margin:auto;box-sizing:border-box;background:var(--surface,#161616);color:var(--text,#f2f2f2);border:1px solid var(--line,#2a2a2c);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-family:inherit}' +
-    '.hk-auth h3{margin:0 0 4px;font-size:1.15rem}.hk-auth p.sub{margin:0 0 14px;font-size:.82rem;color:var(--text-muted,#9a9a9d)}' +
-    '.hk-auth .tabs{display:flex;gap:6px;margin-bottom:14px}.hk-auth .tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line,#2a2a2c);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}.hk-auth .tabs button.on{background:var(--red,#e5202c);border-color:var(--red,#e5202c);color:#fff}' +
-    '.hk-auth label{display:block;font-size:.78rem;margin:10px 0 4px;color:var(--text-muted,#9a9a9d)}.hk-auth input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--line,#2a2a2c);background:var(--surface-2,#1c1c1e);color:inherit;font:inherit}' +
-    '.hk-auth .go{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:var(--red,#e5202c);color:#fff;font:inherit;font-weight:800;cursor:pointer}.hk-auth .go[disabled]{opacity:.6}' +
+  var CSS = '.hk-auth-ov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.hk-auth-ov.show{display:flex}' +
+    '.hk-auth{width:100%;max-width:430px;margin:auto;box-sizing:border-box;background:var(--surface,#161616);color:var(--text,#f2f2f2);border:1px solid var(--line,#2a2a2c);border-top:3px solid var(--red,#e5202c);border-radius:22px;padding:26px 28px;box-shadow:0 24px 70px rgba(0,0,0,.6);font-family:inherit}' +
+    '.hk-auth h3{margin:0 0 6px;font-size:1.3rem}.hk-auth p.sub{margin:0 0 18px;font-size:.86rem;line-height:1.7;color:var(--text-muted,#9a9a9d)}' +
+    '.hk-auth .tabs{display:flex;gap:4px;margin-bottom:16px;padding:4px;border-radius:14px;background:var(--surface-2,#1c1c1e);border:1px solid var(--line,#2a2a2c)}.hk-auth .tabs button{flex:1;min-height:42px;border-radius:10px;border:0;background:none;color:var(--text-muted,#9a9a9d);font:inherit;font-weight:800;cursor:pointer}.hk-auth .tabs button.on{background:var(--red,#e5202c);color:#fff}' +
+    '.hk-auth label{display:block;font-size:.82rem;font-weight:700;margin:14px 0 6px;color:var(--text-muted,#9a9a9d)}.hk-auth input,.hk-auth select{width:100%;min-height:50px;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#2a2a2c);background:var(--surface-2,#1c1c1e);color:var(--text,#f2f2f2);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}.hk-auth input:focus,.hk-auth select:focus{outline:0;border-color:var(--red,#e5202c);box-shadow:0 0 0 3px rgba(229,32,44,.25)}' +
+    '.hk-auth input:-webkit-autofill{-webkit-text-fill-color:var(--text,#f2f2f2);-webkit-box-shadow:0 0 0 60px var(--surface-2,#1c1c1e) inset;caret-color:var(--text,#f2f2f2)}' +
+    '.hk-auth .go{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:14px;background:var(--red,#e5202c);color:#fff;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}.hk-auth .go:hover{filter:brightness(1.08)}.hk-auth .go[disabled]{opacity:.6}' +
+    '.hk-auth .lnk{background:none;border:0;color:var(--text-muted,#9a9a9d);font:inherit;font-size:.82rem;cursor:pointer;min-height:32px;text-decoration:underline;padding:0}' +
+    '.hk-auth .gbtn{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;border:1px solid var(--line,#2a2a2c);background:#fff;color:#1f1f1f;font:inherit;font-weight:800;cursor:pointer}.hk-auth .gbtn:hover{box-shadow:0 2px 10px rgba(0,0,0,.25)}' +
+    '.hk-auth .why{margin:8px 0 0;font-size:.75rem;color:var(--text-muted,#9a9a9d)}' +
+    '.hk-auth .hk-pw{position:relative}.hk-auth .hk-pw input{padding-right:52px}.hk-auth .hk-pw .eye{position:absolute;right:4px;top:0;bottom:0;width:44px;background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer;opacity:.75}' +
+    '.hk-auth .x{float:left;width:38px;height:38px;border-radius:50%;background:var(--surface-2,#1c1c1e);border:1px solid var(--line,#2a2a2c);color:inherit;font-size:1.3rem;cursor:pointer;line-height:1}.hk-auth button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
     '.hk-auth .msg{min-height:18px;margin-top:10px;font-size:.8rem;color:#ff7b84}.hk-auth .msg.ok{color:#4ade80}.hk-auth .lnk{background:none;border:0;color:var(--text-muted,#9a9a9d);font:inherit;font-size:.78rem;cursor:pointer;margin-top:8px;text-decoration:underline;padding:0}' +
-    '.hk-auth .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border-radius:12px;border:1px solid var(--line,#2a2a2c);background:#fff;color:#1f1f1f;font:inherit;font-weight:800;cursor:pointer}.hk-auth .gbtn:hover{box-shadow:0 2px 10px rgba(0,0,0,.25)}' +
     '.hk-auth .or{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:var(--text-muted,#9a9a9d);font-size:.75rem}.hk-auth .or:before,.hk-auth .or:after{content:"";flex:1;height:1px;background:var(--line,#2a2a2c)}' +
-    '.hk-auth input,.hk-auth select{min-height:46px}.hk-auth select{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--line,#2a2a2c);background:var(--surface-2,#1c1c1e);color:inherit;font:inherit}.hk-auth .why{margin:8px 0 0;font-size:.72rem;color:var(--text-muted,#9a9a9d)}' +
     '.hk-auth #hkF_pass .lnk{display:block;margin:6px 0 0}' +
     '.hk-auth .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hk-auth .opt-badge{background:var(--red,#e5202c);color:#fff;padding:1px 9px;border-radius:99px;font-size:.72rem;font-weight:700;margin-inline:6px}.hk-auth #hkAuthHonor{text-transform:uppercase}' +
-    '.hk-auth .hk-pw{position:relative}.hk-auth .hk-pw input{padding-right:46px}.hk-auth .hk-pw .eye{position:absolute;right:4px;left:auto;top:0;bottom:0;width:40px;background:none;border:0;color:inherit;font-size:1.05rem;cursor:pointer;opacity:.75}' +
     '.hk-auth .hk-honor{margin-top:12px;border:1px dashed var(--line,#2a2a2c);border-radius:10px;padding:8px 10px}.hk-auth .hk-honor summary{cursor:pointer;font-size:.8rem;color:var(--text-muted,#9a9a9d);min-height:32px;display:flex;align-items:center;gap:6px}.hk-auth .hk-honor input{margin-top:8px}' +
-    '@media(max-width:480px){.hk-auth{padding:16px;border-radius:16px}.hk-auth h3{font-size:1.05rem}.hk-auth .tabs button{padding:10px 6px;font-size:.85rem}.hk-auth input,.hk-auth select{font-size:16px}}' +
-    '@media(max-height:560px){.hk-auth-ov{align-items:flex-start}.hk-auth{padding:14px}.hk-auth p.sub{display:none}}' +
-    '.hk-auth .x{float:left;background:none;border:0;color:inherit;font-size:1.3rem;cursor:pointer;line-height:1}' +
+    '@media(max-width:560px){.hk-auth-ov{padding:12px 0 0}.hk-auth{max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0;border-bottom:0;padding:20px 18px max(20px,env(safe-area-inset-bottom))}.hk-auth h3{font-size:1.15rem}}' +
+    '@media(max-height:620px){.hk-auth{padding-top:14px;padding-bottom:14px}.hk-auth p.sub{display:none}.hk-auth .tabs{margin-bottom:10px}.hk-auth label{margin-top:8px}.hk-auth input,.hk-auth select,.hk-auth .gbtn,.hk-auth .go{min-height:44px}.hk-auth .go{margin-top:10px}}' +
     '.hk-acc-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line,#2a2a2c);background:var(--surface-2,#1c1c1e);color:inherit;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;flex:0 0 auto}' +
     '.hk-acc-btn:hover{border-color:var(--red,#e5202c)}.hk-acc-btn .nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hk-acc-btn img,.hk-acc-btn .ini{width:24px;height:24px;border-radius:50%;object-fit:cover;background:var(--red,#e5202c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem}' +
     '@media(max-width:720px){.hk-acc-btn{padding:0 9px;height:34px}.hk-acc-btn .nm{display:none}}' +
@@ -371,7 +383,8 @@
     q('#hkAuthEmailLbl').textContent = 'الإيميل';
     em.type = 'email'; em.autocomplete = m === 'signup' ? 'email' : 'username'; em.placeholder = 'name@example.com';
     var nmOn = noEmailOn();   /* بدون إيميل: التسجيل = اسم مستخدم + كلمة سر بس، والدخول بالاسم (أو الإيميل لو الحساب قديم) */
-    if (nmOn && m === 'login') { q('#hkAuthEmailLbl').textContent = 'اسم المستخدم أو الإيميل'; em.type = 'text'; em.placeholder = 'اسم المستخدم'; em.autocomplete = 'username'; }
+    if (m === 'login') { q('#hkAuthEmailLbl').textContent = 'الإيميل أو اسم المستخدم'; em.type = 'text'; em.placeholder = 'اكتب إيميلك أو اسمك'; }
+    em.dir = m === 'login' ? 'auto' : 'ltr';
     q('#hkAuthEmailLbl').style.display = em.style.display = (nmOn && m === 'signup') ? 'none' : '';
     var nmNote = q('#hkNoMailNote'); if (nmNote) nmNote.style.display = (nmOn && m === 'signup') ? '' : 'none';
     q('#hkAuthPass').autocomplete = m === 'signup' ? 'new-password' : 'current-password';
@@ -394,9 +407,9 @@
   async function submit() {
     var go = modalEl.querySelector('#hkAuthGo'); if (go.disabled) return;   /* منع التنفيذ المزدوج (ضغطتين Enter/نقر) */
     var rawE = modalEl.querySelector('#hkAuthEmail').value, nmOn = noEmailOn(), pass = modalEl.querySelector('#hkAuthPass').value, user = cleanName(modalEl.querySelector('#hkAuthUser').value);
-    var email = (nmOn && mode === 'login' && String(rawE).indexOf('@') < 0) ? cleanName(rawE) : cleanEmail(rawE);
+    var email = (mode === 'login' && String(rawE).indexOf('@') < 0) ? cleanName(rawE) : cleanEmail(rawE);
     if (mode === 'signup' && !user) { msg('اكتب اسم المستخدم'); return; }
-    if (!email && !(nmOn && mode === 'signup')) { msg(nmOn && mode === 'login' ? 'اكتب اسم المستخدم' : 'اكتب الإيميل'); return; }
+    if (!email && !(nmOn && mode === 'signup')) { msg(mode === 'login' ? 'اكتب الإيميل أو اسم المستخدم' : 'اكتب الإيميل'); return; }
     if (mode !== 'login' || String(email).indexOf('@') > -1) { if (email && !(nmOn && mode === 'signup') && !emailOk(email)) { msg('الإيميل مش مكتوب صح — مثال: name@example.com'); return; } }
     if (mode === 'signup' && !pass) { msg('اكتب كلمة السر (6 خانات على الأقل)'); return; }
     go.disabled = true; msg('جارٍ التنفيذ...', true);
