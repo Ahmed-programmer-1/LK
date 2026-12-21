@@ -2,7 +2,17 @@
 
 window.ADS_CONFIG = {
   "enabled": true,
-  "rules": {},
+  "rules": {
+    "course": {
+      "bannerTop": true,
+      "bannerBottom": true,
+      "bannerFloat": true,
+      "popup": true,
+      "redirect": true,
+      "pageScript": false,
+      "smartLink": false
+    }
+  },
   "myAds": [
     {
       "id": "admxx55ejf",
@@ -56,5 +66,8 @@ window.ADS_CONFIG = {
   },
   "framed": {
     "seconds": 8
-  }
+  },
+  "seoSafe": true,
+  "floatOn": "both",
+  "blockedSections": []
 };
