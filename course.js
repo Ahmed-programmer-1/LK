@@ -1576,12 +1576,18 @@ const HakimPlayer = (() => {
   }
   function selectEpisode(i) {
     selectedIndex = i;
-    if (playingView) { playLesson(i, true); renderLessonList(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }   /* من صفحة المشاهدة: الضغط على مكعب بيشغّل الحلقة فورًا */
+    if (playingView) { playLesson(i, true); prepareAround(i); renderLessonList(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }   /* من صفحة المشاهدة: الضغط على مكعب بيشغّل الحلقة فورًا */
     renderLessonList(); renderPlayBar();
+  }
+  function prepareAround(i) {
+    const path = k => (window.__COURSE_ID && window.hakimEpPath && !(window.SITE_SETTINGS && window.SITE_SETTINGS.episodePages === false)) ? hakimEpPath(id, k + 1) : null;
+    const args = [currentVideos, i, path];
+    if (window.hkPrepare) window.hkPrepare.apply(null, args); else window.__hkPrePending = args;
   }
   function renderPlayBar() {
     const host = document.getElementById('playBar'); if (!host) return;
     const v = currentVideos[selectedIndex];
+    prepareAround(v ? selectedIndex : 0);
     if (!v) { host.innerHTML = currentVideos.length ? '<p class="play-hint">اختر حلقة من فوق، وبعدها اضغط تشغيل 👆</p>' : ''; return; }
     host.innerHTML = `<div class="play-bar-inner"><span class="play-bar-text">الحلقة المختارة: <b>${hakimEscapeHtml(v.title || ('الحلقة ' + episodeNumber(selectedIndex)))}</b></span><button type="button" class="play-cta" id="playSelBtn">▶ تشغيل</button></div>`;
     document.getElementById('playSelBtn').addEventListener('click', () => openPlayer(selectedIndex, true));
@@ -1609,6 +1615,7 @@ const HakimPlayer = (() => {
     showPlayerView();
     if (!(opts && opts.noPush)) { syncEpisodeUrl(index, true); pushedPlayer = true; }
     await playLesson(index, autoplay);
+    prepareAround(index);
   }
   function backToSelection() {
     if (pushedPlayer) { pushedPlayer = false; history.back(); return; }

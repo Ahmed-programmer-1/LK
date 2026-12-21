@@ -539,6 +539,15 @@ async function hakimSbRpc(fn, params) {
   } catch (e) { return null; }
 }
 
+/* 📦 نتائج الاستطلاعات تظهر فورًا: آخر نسخة عند الزائر، وإلا اللقطة اللي الأدمن نشرها (poll-results.js)، وبعدها الحي من Supabase */
+function hakimPollSeed(pid) {
+  let r = null;
+  try { r = JSON.parse(localStorage.getItem('hk_pr_' + pid) || 'null'); } catch (e) {}
+  r = r || (window.HK_SNAP && window.HK_SNAP.polls && window.HK_SNAP.polls[pid]);
+  return (r && r.votes) ? { votes: Object.assign({}, r.votes), voters: Number(r.voters) || 0 } : { votes: {}, voters: 0 };
+}
+function hakimPollSave(pid, res) { try { localStorage.setItem('hk_pr_' + pid, JSON.stringify(res)); } catch (e) {} }
+
 async function hakimSbSelect(pathWithQuery) {
   const { url, anonKey } = hakimSbConfig();
   if (!url || !anonKey) return null;

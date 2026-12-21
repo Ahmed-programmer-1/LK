@@ -625,14 +625,14 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
     const pid = String(p.id), opts = p.options || [], max = Math.max(1, Math.min(p.maxSelections || 1, opts.length || 1));
     const KEY = 'hakim_pollv_' + pid, ready = hakimSbReady();
     let mine = []; try { mine = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-    let res = { votes: {}, voters: 0 }, busy = false, timer = null;
+    let res = hakimPollSeed(pid), busy = false, timer = null;
     const e = hakimEscapeHtml;
     /* 🗳️ استطلاع للمشتركين (subsOnly): الصوت بيتسجّل بحساب المستخدم عن طريق دالة بتتأكد من باقته (cast_poll_votes_sub) */
     const subs = !!p.subsOnly, A = window.HakimAccount, voter = () => (subs && A && A.user) ? 'u:' + A.user.id : hakimSessionId();
     async function pull() {
       if (!ready) return;
       const [rows, my] = await Promise.all([hakimSbRpc('get_poll_results', { p_poll_ids: [pid] }), (subs && !(A && A.user)) ? Promise.resolve([]) : hakimSbRpc('get_my_poll_votes', { p_poll_ids: [pid], p_voter: voter() })]);
-      if (Array.isArray(rows)) { res = { votes: {}, voters: 0 }; rows.forEach(r => { res.votes[r.option_id] = Number(r.votes) || 0; res.voters = Number(r.voters) || res.voters; }); }
+      if (Array.isArray(rows)) { res = { votes: {}, voters: 0 }; rows.forEach(r => { res.votes[r.option_id] = Number(r.votes) || 0; res.voters = Number(r.voters) || res.voters; }); hakimPollSave(pid, res); }
       if (Array.isArray(my)) { mine = my.map(r => r.option_id); try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (er) {} }
     }
     function draw() {
@@ -673,7 +673,7 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
     timer = setInterval(async () => { if (document.hidden || busy) return; await pull(); draw(); }, 15000);
   }
   async function renderPolls() {
-    await hakimLoadScript('polls.js');
+    await Promise.all([hakimLoadScript('polls.js'), hakimLoadScript('poll-results.js')]);
     const list = window.POLLS || [];
     const host = document.getElementById('pollsList');
     if (list.length === 0) { host.innerHTML = `<div class="empty-hub">${hakimEscapeHtml((window.SITE_TEXT && window.SITE_TEXT.noPolls) || 'لا توجد استطلاعات حاليًا.')}</div>`; return; }

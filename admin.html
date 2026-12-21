@@ -897,6 +897,7 @@ html[data-theme="light"] .org-badge.folder { color: #b45309; }
         <button class="icon-btn" id="draftRestoreBtn" title="استرجاع المسودة" aria-label="استرجاع المسودة" style="font-size:18px;line-height:1;display:none">↩️</button>
         <button class="icon-btn" id="approveVersionBtn" title="اعتماد النسخة: يرفع رقم نسخة الموقع ويبني لقطة جاهزة للصفوف العلوية في الرئيسية (أسرع ظهور)" aria-label="اعتماد النسخة" style="font-size:18px;line-height:1">✅</button>
         <button class="icon-btn" id="changeDomainBtn" title="تغيير الدومين / رابط الموقع (بيتحوّل في كل الملفات تلقائيًا)" aria-label="تغيير الدومين" style="font-size:18px;line-height:1">🌐</button>
+        <button class="icon-btn" id="cacheTimeBtn" title="مدة كاش الزوار" aria-label="مدة كاش الزوار" style="font-size:18px;line-height:1">⏱️</button>
         <button class="icon-btn" id="logoutBtn" title="تسجيل الخروج" aria-label="تسجيل الخروج">
           <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L17.17 10H9v2h8.17l-1.58 1.59L17 15l4-4zM5 5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h7v-2H5V5z"/></svg>
         </button>
@@ -2835,6 +2836,21 @@ function scheduleSiteVersionBump() {
   clearTimeout(__verTimer);
   __verTimer = setTimeout(async () => { try { const ex = await _ghGet0(SITE_VER_FILE); await _ghPut0(SITE_VER_FILE, siteVersionText(), ex ? ex.sha : null, 'تحديث رقم نسخة الموقع'); } catch (e) { console.warn('site version', e); } }, 4000);
 }
+/* 📦 لقطة نتائج الاستطلاعات (أرقام عامة بس) كملف ثابت يظهر فورًا للزوار */
+async function publishPollSnapshot() {
+  const pf = await ghGetFile('polls.js'), sf = await ghGetFile('site-settings.js');
+  if (!pf || !sf) return;
+  const run = (text, key) => { const w = {}; new Function('window', text)(w); return w[key]; };
+  const list = run(pf.text, 'POLLS') || [], s = run(sf.text, 'SITE_SETTINGS') || {};
+  const ids = list.map(p => String(p.id));
+  if (!ids.length || !s.supabaseUrl || !s.supabaseAnonKey) return;
+  const res = await fetch(s.supabaseUrl + '/rest/v1/rpc/get_poll_results', { method: 'POST', headers: { apikey: s.supabaseAnonKey, Authorization: 'Bearer ' + s.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_poll_ids: ids }) });
+  if (!res.ok) throw new Error('Supabase ' + res.status);
+  const polls = {};
+  (await res.json()).forEach(r => { const id = String(r.poll_id || (ids.length === 1 ? ids[0] : '')); if (!id) return; const o = polls[id] || (polls[id] = { votes: {}, voters: 0 }); o.votes[r.option_id] = Number(r.votes) || 0; o.voters = Number(r.voters) || o.voters; });
+  const old = await ghGetFile('poll-results.js');
+  await ghPutFile('poll-results.js', '/* لقطة نتائج الاستطلاعات — بتتولّد من «تحديث شامل» */\nwindow.HK_SNAP = ' + JSON.stringify({ at: new Date().toISOString(), polls }) + ';\n', old ? old.sha : null, 'لقطة نتائج الاستطلاعات');
+}
 async function bumpSiteVersionNow() { clearTimeout(__verTimer); const ex = await _ghGet0(SITE_VER_FILE); await _ghPut0(SITE_VER_FILE, siteVersionText(), ex ? ex.sha : null, 'تحديث رقم نسخة الموقع'); }
 async function courseDirMarkerIfNeeded(paths) {
   const w = urlWord(); if (COURSE_DIR.ok.has(w)) return null;
@@ -4085,6 +4101,7 @@ async function fullSiteRefresh() {
     await doRebuildAllCoursePages();
     step('3/5 إعادة توليد صفحات الأقسام...');
     try { await regenerateSectionPages(); } catch (e) { console.warn('sections', e); toast('تعذّر تحديث صفحات الأقسام: ' + e.message, 'error'); }
+    try { await publishPollSnapshot(); } catch (e) { console.warn('snapshot', e); toast('لقطة الاستطلاعات ما اتنشرتش: ' + e.message, 'error'); }
     step('4/5 تحديث نسخة الـservice worker...');
     try {
       const sw = await ghGetFile('sw.js');
@@ -9394,7 +9411,7 @@ async function fillSettingsForm() {
     $('#s_siteName').value = settings.siteName || '';
     $('#s_siteShortName').value = settings.siteShortName || '';
     { const h = settings.homeTitle || {}; $('#s_ht_show').checked = h.show !== false; $('#s_ht_text').value = h.text || ''; $('#s_ht_size').value = h.size || 17; $('#s_ht_sizeVal').textContent = h.size || 17; }
-    $('#s_tagline').value = settings.tagline || ''; $('#s_adwall').checked = !!settings.adwall; $('#s_dailyLimit').value = (settings.dailyLimit === undefined || settings.dailyLimit === null) ? 2 : settings.dailyLimit;
+    $('#s_tagline').value = settings.tagline || ''; $('#s_adwall').checked = settings.adwall !== false; $('#s_dailyLimit').value = (settings.dailyLimit === undefined || settings.dailyLimit === null) ? 2 : settings.dailyLimit;
     $('#s_footerRights').value = settings.footerRights || '';
     $('#s_footerNote').value = settings.footerNote || '';
     $('#s_reportUrl').value = settings.reportUrl || '';
@@ -10214,5 +10231,34 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="admin-card" id="infoBody" style="max-width:860px;width:96vw;margin:0;max-height:92vh;overflow:auto"></div>
 </div>
 <script src="admin-modules.js"></script>
+<script>
+/* ⏱️ مدة كاش الزوار: بتتكتب في sw.js (سطر FRESH) */
+(function () {
+  const btn = document.getElementById('cacheTimeBtn'); if (!btn) return;
+  const RE = /const FRESH = (\d+) \* 60 \* 1000;/;
+  btn.addEventListener('click', async () => {
+    try {
+      const f = await ghGetFile('sw.js'), m = f && RE.exec(f.text);
+      if (!m) { toast('ارفع ملف sw.js الجديد الأول (أو سجّل دخولك)', 'error'); return; }
+      const d = document.createElement('dialog');
+      d.style.cssText = 'direction:rtl;width:min(360px,92vw);border-radius:16px;border:1px solid #444;background:#17171a;color:#fff;padding:20px;font-family:inherit';
+      d.innerHTML = '<form method="dialog"><h3 style="margin:0 0 8px">⏱️ مدة كاش الزوار</h3><p style="margin:0 0 12px;font-size:.85rem;opacity:.8;line-height:1.8">بالدقائق، من 30 إلى 1440 (يوم). الصفحة المحفوظة بتظهر فورًا، وبعد المدة دي بتتجدّد في الخلفية.</p>'
+        + '<input type="number" name="min" min="30" max="1440" required list="cacheTimes" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;font-size:16px"><datalist id="cacheTimes"><option value="30"><option value="60"><option value="180"><option value="720"><option value="1440"></datalist>'
+        + '<div style="display:flex;gap:8px;margin-top:14px"><button value="save" class="btn btn-primary" style="flex:1">حفظ</button><button value="cancel" formnovalidate class="btn" style="flex:1">إلغاء</button></div></form>';
+      document.body.appendChild(d); d.querySelector('input').value = m[1];
+      d.addEventListener('close', async () => {
+        const v = Math.round(+d.querySelector('input').value), ok = d.returnValue === 'save'; d.remove();
+        if (!ok || !(v >= 30 && v <= 1440)) return;
+        try {
+          const cur = await ghGetFile('sw.js');
+          await ghPutFile('sw.js', cur.text.replace(RE, 'const FRESH = ' + v + ' * 60 * 1000;'), cur.sha, 'مدة الكاش: ' + v + ' دقيقة');
+          toast('اتحفظت مدة الكاش: ' + v + ' دقيقة ✅', 'success');
+        } catch (e) { toast('تعذّر الحفظ: ' + e.message, 'error'); }
+      });
+      d.showModal();
+    } catch (e) { toast('تعذّر قراءة الإعداد: ' + e.message, 'error'); }
+  });
+})();
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.__hkAdwall) return; window.__hkAdwall = true;
-  var FLAG = 'hk_adwall_t', OKK = 'hk_adwall_ok';
+  var FLAG = 'hk_adwall_t';
   var path = location.pathname;
   if (window.__HAKIM_PREVIEW || /(^|\/)(admin|maintenance|offline)(\.html)?$/.test(path)) return;
   if (/bot|crawl|spider|slurp|bing|facebookexternalhit|whatsapp|telegram|preview|lighthouse|headless|pagespeed/i.test(navigator.userAgent || '')) return;   /* محركات البحث والمعاينات ما تشوفش الحاجز */
@@ -24,8 +24,10 @@
       function finish() { if (done || net === null || !cosmeticDone) return; done = true; if (bait.parentNode) bait.parentNode.removeChild(bait); resolve(cosmetic || net); }
       setTimeout(function () { var cs = getComputedStyle(bait); cosmetic = !bait.offsetHeight || cs.display === 'none' || cs.visibility === 'hidden'; cosmeticDone = true; finish(); if (net === null) setTimeout(function () { if (net === null) { net = false; finish(); } }, 2500); }, 150);
       var control = fetch(new URL('manifest.json?c=' + Date.now(), document.baseURI).href, { cache: 'no-store' }).then(function (r) { return r.ok; }).catch(function () { return false; });
-      var ad = fetch('https://static.doubleclick.net/instream/ad_status.js', { mode: 'no-cors', cache: 'no-store' }).then(function () { return false; }).catch(function () { return true; });
-      Promise.all([control, ad]).then(function (r) { net = r[0] ? r[1] : false; finish(); });
+      /* رابطين إعلانيين: لو أي واحد اتحجب والنت شغّال = فيه مانع */
+      var probe = function (url, method) { return fetch(url, { method: method, mode: 'no-cors', cache: 'no-store' }).then(function () { return false; }, function () { return true; }); };
+      var ads = [probe('https://static.doubleclick.net/instream/ad_status.js', 'GET'), probe('https://securepubads.g.doubleclick.net/tag/js/gpt.js', 'HEAD')];
+      Promise.all([control].concat(ads)).then(function (r) { net = r[0] ? (r[1] || r[2]) : false; finish(); });
     });
   }
 
@@ -40,18 +42,19 @@
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     w.innerHTML = '<div class="hkw"><div class="hkw-ico" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.500-8-9V6z"/><path d="M12 8v5M12 16.500v.01"/></svg></div><h2 id="hkWallT">' + esc(T('adwallTitle', 'أوقف مانع الإعلانات أو DNS الحظر')) + '</h2><p>' + esc(T('adwallBody', 'تم اكتشاف مانع إعلانات أو DNS حظر الإعلانات (مثل AdGuard DNS أو NextDNS أو Private DNS أو إضافات المتصفح). المشاهدة على الموقع مجانية وتستمر بفضل الإعلانات لتغطية تكاليف السيرفرات وتحديث الحلقات.')).replace('DNS حظر الإعلانات', '<mark>$&</mark>').replace('المشاهدة على الموقع مجانية وتستمر بفضل الإعلانات', '<b>$&</b>') + '</p>' + '<ol>' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + (retry ? '<div class="hkw-retry">' + esc(T('adwallRetry', 'المانع لسه شغّال 😕 — تأكد إنك أوقفته على الموقع ده بالذات، وبعدها اضغط «اختبر الآن» تاني.')) + '</div>' : '') + '<button type="button" class="hkw-btn" id="hkWallBtn">' + esc(T('adwallBtn', 'لقد أوقفت المانع — تحقق الآن')) + '</button></div>';
     document.body.appendChild(w); document.documentElement.style.overflow = 'hidden';
-    document.getElementById('hkWallBtn').onclick = function () { ss(FLAG, '1'); ss(OKK, null); location.reload(); };   /* الاختبار = ريفريش + إعادة الكشف: لو اتقفل يدخل عادي، لو لسه النافذة بترجع */
+    document.getElementById('hkWallBtn').onclick = function () { ss(FLAG, '1'); location.reload(); };   /* الاختبار = ريفريش + إعادة الكشف: لو اتقفل يدخل عادي، لو لسه النافذة بترجع */
     try { new MutationObserver(function () { if (!document.getElementById('hkWall') && w.__alive) { w.__alive = false; document.body.appendChild(w); setTimeout(function () { w.__alive = true; }, 50); } }).observe(document.body, { childList: true }); w.__alive = true; } catch (e) {}
   }
 
   function run() {
     var retry = sj(FLAG) === '1';
-    if (!retry && sj(OKK) === '1') return;   /* اتأكدنا قبل كده في الجلسة دي إن مفيش مانع */
-    detect().then(function (blocked) {
+    detect()   /* الفحص في كل صفحة: لو المانع اتشغّل بعد الدخول بيتكشف */
+     .then(function (blocked) {
       if (blocked) { var go = function () { show(retry); }; if (window.SITE_TEXT) go(); else loadOnce('site-text.js', go); }
-      else { ss(FLAG, null); ss(OKK, '1'); }
+      else ss(FLAG, null);
     });
   }
-  function start() { whenSettings(function () { if (window.SITE_SETTINGS && window.SITE_SETTINGS.adwall) run(); }); }
+  function start() { whenSettings(function () { if (!window.SITE_SETTINGS || window.SITE_SETTINGS.adwall === false) return;   /* مفعّلة افتراضيًا، وتتقفل من الأدمن */
+    run(); document.addEventListener('visibilitychange', function () { if (!document.hidden) run(); }); }); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
