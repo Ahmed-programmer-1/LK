@@ -18,7 +18,7 @@ window.SITE_SETTINGS = {
   "dlNudge": {
     "ids": []
   },
-  "adwall": true,
+  "adwall": false,
   "homeTitle": {
     "show": true,
     "text": "",
