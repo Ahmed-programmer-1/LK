@@ -1,7 +1,7 @@
 /* إعدادات الإعلانات — تُدار من admin.html ← الإعلانات */
 
 window.ADS_CONFIG = {
-  "enabled": true,
+  "enabled": false,
   "rules": {
     "course": {
       "bannerTop": true,
