@@ -427,7 +427,10 @@ document.addEventListener('click', function (e) {
   if (!('serviceWorker' in navigator) || window.__HAKIM_PREVIEW || location.protocol === 'file:') return;
   var go = function () { navigator.serviceWorker.register('sw.js').then(function () {
     var c = navigator.connection || {}; if (c.saveData || /2g/.test(c.effectiveType || '')) return;   /* باقة محدودة: من غير تسخين */
-    navigator.serviceWorker.ready.then(function (reg) { setTimeout(function () { if (reg.active) reg.active.postMessage({ t: 'hk-warm' }); }, 3000); });
+    navigator.serviceWorker.ready.then(function (reg) {
+      var warm = function () { setTimeout(function () { if (reg.active && !document.hidden) reg.active.postMessage({ t: 'hk-warm' }); }, 15000); };   /* بعد ما الصفحة تخلص تمامًا */
+      if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm, { once: true });
+    });
   }).catch(function () {}); };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
 } catch (e) {} })();

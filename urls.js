@@ -78,4 +78,5 @@
 /* حاجز مانع الإعلانات (مجلد adwall/ المستقل): بيتحمّل في كل الصفحات الحالية والجديدة، ويقرر بنفسه حسب إعداد الأدمن */
 (function () { var go = function () { var s = document.createElement('script'); s.src = new URL('adwall/adwall.js', document.baseURI).href; s.defer = true; document.head.appendChild(s); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
 /* ⚡ التجهيز بالخلفية (prefetch.js) */
-(function () { var s = document.createElement('script'); s.src = new URL('prefetch.js', document.baseURI || location.href).href; s.async = true; (document.head || document.documentElement).appendChild(s); })();
+(function () { var add = function () { var s = document.createElement('script'); s.src = new URL('prefetch.js', document.baseURI || location.href).href; s.async = true; (document.head || document.documentElement).appendChild(s); };
+  if (document.readyState === 'complete') add(); else window.addEventListener('load', add, { once: true }); })();
