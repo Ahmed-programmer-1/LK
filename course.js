@@ -1896,7 +1896,7 @@ const HakimPlayer = (() => {
           ${data.category ? `<span>${hakimEscapeHtml(data.category)}</span>` : ''}
           ${statusLabel ? `<span>${hakimEscapeHtml(statusLabel)}</span>` : ''}
           ${info0.dubType ? `<span class="hk-dub ${hakimEscapeHtml(info0.dubType)}">${({ sub: 'مترجم', dub: 'مدبلج', both: 'مترجم ومدبلج' })[info0.dubType] || ''}</span>` : ''}
-          <span class="hk-rate hk-rate-head" id="headRate" hidden></span>
+          <span class="hk-rate hk-rate-head" id="headRate" ${hakimSbReady() ? 'style="visibility:hidden"' : 'hidden'}><b>★</b> 0.0</span>
           ${(data.categories || []).map(c => `<span>${hakimEscapeHtml(c)}</span>`).join('')}
           ${(info0.releaseDate || []).filter(r => r !== 'exclusive').map(r => `<span>${RELEASE_DATE_LABELS[r] || r}</span>`).join('')}
           ${info0.minAge ? `<span class="age-warn" title="غير مناسب لمن هم أقل من ${hakimEscapeHtml(String(info0.minAge))} سنة">🚫 ${hakimEscapeHtml(String(info0.minAge))}+</span>` : ''}
@@ -1908,7 +1908,7 @@ const HakimPlayer = (() => {
       </div>`;
     banner.querySelectorAll('img').forEach(hakimLazyFade);
     /* تقييم الكورس في رأس الصفحة (نفس رقم الكروت) */
-    (async () => { try { if (!hakimSbReady()) return; const avg = await courseRating(); const el = document.getElementById('headRate'); if (el && avg != null && !isNaN(parseFloat(avg))) { el.innerHTML = '<b>★</b> ' + parseFloat(avg).toFixed(1); el.hidden = false; } } catch (e) {} })();
+    (async () => { try { if (!hakimSbReady()) return; const avg = await courseRating(); const el = document.getElementById('headRate'); if (el && avg != null && !isNaN(parseFloat(avg))) { el.innerHTML = '<b>★</b> ' + parseFloat(avg).toFixed(1); el.style.visibility = ''; el.hidden = false; } } catch (e) {} })();
 
     renderCourseActionsRow(pageId);
     renderSeasons(seasonEntries);
