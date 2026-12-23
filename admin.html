@@ -897,6 +897,7 @@ html[data-theme="light"] .org-badge.folder { color: #b45309; }
         <button class="icon-btn" id="draftRestoreBtn" title="استرجاع المسودة" aria-label="استرجاع المسودة" style="font-size:18px;line-height:1;display:none">↩️</button>
         <button class="icon-btn" id="approveVersionBtn" title="اعتماد النسخة: يرفع رقم نسخة الموقع ويبني لقطة جاهزة للصفوف العلوية في الرئيسية (أسرع ظهور)" aria-label="اعتماد النسخة" style="font-size:18px;line-height:1">✅</button>
         <button class="icon-btn" id="changeDomainBtn" title="تغيير الدومين / رابط الموقع (بيتحوّل في كل الملفات تلقائيًا)" aria-label="تغيير الدومين" style="font-size:18px;line-height:1">🌐</button>
+        <button class="icon-btn" id="folderNameBtn" title="اسم مجلد الكورسات في الروابط" aria-label="اسم مجلد الكورسات" style="font-size:18px;line-height:1">📁</button>
         <button class="icon-btn" id="cacheTimeBtn" title="مدة كاش الزوار" aria-label="مدة كاش الزوار" style="font-size:18px;line-height:1">⏱️</button>
         <button class="icon-btn" id="logoutBtn" title="تسجيل الخروج" aria-label="تسجيل الخروج">
           <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L17.17 10H9v2h8.17l-1.58 1.59L17 15l4-4zM5 5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h7v-2H5V5z"/></svg>
@@ -5309,6 +5310,15 @@ async function itProcess(img, o) {
   const types = { webp: ['image/webp', 'webp'], avif: ['image/avif', 'avif'], jpeg: ['image/jpeg', 'jpg'], png: ['image/png', 'png'] };
   let [type, ext] = types[fmt] || types.webp, note = '';
   let blob = await itBlob(c, type, q);
+  /* حد أقصى للحجم (للأغلفة والإعلانات): نقلّل الجودة، وبعدها المقاس، لحد ما الصورة تبقى تحت الحد */
+  if (o.maxKB && fmt !== 'png' && blob) {
+    let cv = c, qq = q;
+    while (blob.size > o.maxKB * 1024 && (qq > 0.45 || cv.width > 320)) {
+      if (qq > 0.45) qq = Math.max(0.45, qq - 0.08);
+      else { const n = document.createElement('canvas'); n.width = Math.max(320, Math.round(cv.width * 0.85)); n.height = Math.round(cv.height * n.width / cv.width); const x = n.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, n.width, n.height); cv = n; }
+      blob = await itBlob(cv, type, qq);
+    }
+  }
   if (!blob || blob.type !== type) { note = fmt === 'avif' ? 'المتصفح ده مش بيدعم AVIF — اتحولت WebP' : ''; [type, ext] = types.webp; blob = await itBlob(c, type, q); if (!blob || blob.type !== type) { [type, ext] = types.jpeg; blob = await itBlob(c, type, 0.85); } }
   return { blob, ext, w, h, note };
 }
@@ -5972,6 +5982,7 @@ const SITE_TEXT_SCHEMA = [
     ['adwallBody', '🛡️ نص نافذة مانع الإعلانات', 'المشاهدة على الموقع مجانية، والإعلانات هي اللي بتغطي تكاليفه.'],
     ['adwallSteps', '🛡️ خطوات الإغلاق (افصل بينها بعلامة • )', 'أوقف مانع الإعلانات (uBlock أو AdBlock أو Brave Shields) لهذا الموقع، ولو عندك أكثر من إضافة أوقفها كلها • لو بتستخدم DNS يحجب الإعلانات (AdGuard أو NextDNS أو Private DNS) أوقفه مؤقتًا'],
     ['adwallBtn', '🛡️ نص زر الاختبار', 'أوقفته، تحقق الآن'],
+    ['adwallSkip', 'نافذة المانع: زر التخطي', 'تخطّي'],
     ['adwallRetry', '🛡️ رسالة لو المانع لسه شغّال بعد الاختبار', 'المانع لسه شغّال. اتأكد إنك وقفت كل الإضافات والـDNS، وبعدين أعد تحميل الصفحة.'],
     ['siteSlogan', '🏷️ جملة شعار الموقع (واضحة — بتظهر في وصف جوجل لكل الصفحات: الرئيسية والأقسام والكورسات والحلقات والصفحات الثابتة + بيانات الموقع المنظّمة)', 'كورسات تعليمية مجانية مرتبة حلقة بحلقة — تعلّم بالترتيب الذي تريده أنت'],
     ['urlWord', '🔗 كلمة الرابط بالإنجليزي (بتظهر في روابط الكورسات والحلقات: /course/اسم/s1/ep5.html) — حروف إنجليزي وأرقام وشرطة فقط. تغييرها = إعادة توليد كل الصفحات + تحويل 301 من القديم', 'course'],
@@ -6273,11 +6284,20 @@ async function changeUrlWord(oldWord, newWord) {
   setOverlay(true, 'جارٍ تغيير كلمة الرابط...');
   try {
     await doRebuildAllCoursePages();
+    await saveUrlRedirects(oldWord, newWord);
     for (const id of state.courseIds) { const d = (state.courseCache[id] || {}).dataObj; if (d) await purgePagesOf(id, oldWord, (d.videos || []).length); }
     if (isVps()) { try { await vpsFetch('/api/redirect_add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: 'main', from: '/' + oldWord + '/', to: '/' + newWord + '/', code: 301, prefix: true }) }); } catch (e) { console.warn('redirect', e); } }
     toast('تم ✅ كلمة الرابط الجديدة اتطبّقت على كل الصفحات' + (isVps() ? ' + اتسجّل تحويل 301 من القديم' : ' (على GitHub مفيش تحويل 301 تلقائي — الروابط القديمة هتتمسح)'), 'success');
   } catch (e) { toast(e.message, 'error'); }
   finally { setOverlay(false); }
+}
+/* url-redirects.js: صفحة 404 بتقراه وتحوّل أي رابط بالاسم القديم للجديد */
+async function saveUrlRedirects(oldWord, newWord) {
+  const ex = await ghGetFile('url-redirects.js');
+  const m = ex && /=\s*(\{[\s\S]*\});/.exec(ex.text); let d = {};
+  try { d = m ? JSON.parse(m[1]) : {}; } catch (e) {}
+  const old = (d.old || []).concat(oldWord).filter((w, i, a) => w !== newWord && a.indexOf(w) === i);
+  await ghPutFile('url-redirects.js', 'window.HK_REDIRECTS = ' + JSON.stringify({ word: newWord, old }) + ';\n', ex ? ex.sha : null, 'تحويل الروابط القديمة للاسم الجديد');
 }
 /* يمسح صفحات عمل قديمة: بالكلمة القديمة، أو الشكل المسطّح القديم (ID.html و ID_epN.html) */
 async function purgePagesOf(id, oldWord, n) {
@@ -7054,7 +7074,7 @@ async function compressCoverImage(file) {
     im.src = srcUrl;
   });
   await ensureSettingsCache().catch(() => ({}));
-  const r = await itProcess(img, {});   /* إعدادات أدوات الصور: الحجم/الصيغة/الجودة + علامة الشعار واسم المنصة */
+  const r = await itProcess(img, { maxWidth: Math.min(600, itCfg().maxWidth), maxKB: 45 });   /* غلاف: 600 بكسل و45 كيلو كحد أقصى + إعدادات أدوات الصور: الحجم/الصيغة/الجودة + علامة الشعار واسم المنصة */
   if (r.note) toast(r.note, 'error');
   return { dataUrl: await itBlobToDataUrl(r.blob), ext: r.ext };
 }
@@ -8848,7 +8868,7 @@ function adsResetForm() {
 function adsNetReset() { ADS.netEditing = null; $('#ad_netFormTitle').textContent = '🧩 كود شبكة إعلانية'; $('#anCancelBtn').style.display = 'none'; $('#an_name').value = ''; $('#an_code').value = ''; $('#an_on').checked = true; $all('.an_pl').forEach(x => { x.checked = false; }); }
 async function adsUploadFile(input, target) {
   const f = input.files[0]; if (!f) return; setOverlay(true, 'جارٍ رفع الصورة...');
-  try { const r = await itProcessFile(f, { watermark: false }); target.value = await itUploadBlob(r.blob, `ad-${Date.now().toString(36)}.${r.ext}`); toast('اترفعت الصورة ✅', 'success'); }
+  try { const r = await itProcessFile(f, { watermark: false, maxWidth: 1200, maxKB: 60 }); target.value = await itUploadBlob(r.blob, `ad-${Date.now().toString(36)}.${r.ext}`); toast('اترفعت الصورة ✅', 'success'); }
   catch (e) { toast(e.message, 'error'); } finally { setOverlay(false); input.value = ''; }
 }
 /* ---- 🔗 سمارت لينك + 📜 ملفات JS + 🧲 جذب البانر ---- */
@@ -10257,6 +10277,47 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       d.showModal();
     } catch (e) { toast('تعذّر قراءة الإعداد: ' + e.message, 'error'); }
+  });
+})();
+</script>
+<script>
+/* 📁 اسم مجلد الكورسات: بيحفظ الكلمة وبعدين changeUrlWord تعيد توليد الصفحات وتمسح القديمة */
+(function () {
+  const btn = document.getElementById('folderNameBtn'); if (!btn) return;
+  const RESERVED = ['images', 'fonts', 'vendor', 'push', 'adwall', 'json', 'admin', 'section', 'index'];
+  const read = (f, key) => { const w = {}; new Function('window', f.text)(w); return w[key] || {}; };
+  btn.addEventListener('click', async () => {
+    try {
+      const tf = await ghGetFile('site-text.js'), sf = await ghGetFile('site-settings.js');
+      if (!sf) { toast('سجّل دخولك واربط التخزين الأول', 'error'); return; }
+      const st = tf ? read(tf, 'SITE_TEXT') : {}, se = read(sf, 'SITE_SETTINGS');
+      const oldWord = String(st.urlWord || se.urlWord || 'course');
+      const d = document.createElement('dialog');
+      d.style.cssText = 'direction:rtl;width:min(380px,92vw);border-radius:16px;border:1px solid #444;background:#17171a;color:#fff;padding:20px;font-family:inherit';
+      d.innerHTML = '<form method="dialog"><h3 style="margin:0 0 8px">📁 اسم مجلد الكورسات</h3><p style="margin:0 0 12px;font-size:.85rem;opacity:.8;line-height:1.8">حروف إنجليزي صغيرة وأرقام وشرطة. الحفظ بيعيد توليد كل صفحات الكورسات والحلقات بالاسم الجديد ويمسح القديمة.</p>'
+        + '<input name="w" dir="ltr" required maxlength="30" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;font-size:16px">'
+        + '<div style="display:flex;gap:8px;margin-top:14px"><button value="save" class="btn btn-primary" style="flex:1">حفظ</button><button value="cancel" formnovalidate class="btn" style="flex:1">إلغاء</button></div></form>';
+      document.body.appendChild(d); d.querySelector('input').value = oldWord;
+      d.addEventListener('close', async () => {
+        const w = d.querySelector('input').value.trim().toLowerCase(), ok = d.returnValue === 'save'; d.remove();
+        if (!ok || w === oldWord) return;
+        if (!/^[a-z0-9-]{2,30}$/.test(w) || RESERVED.indexOf(w) > -1) { toast('الاسم غير صالح أو محجوز', 'error'); return; }
+        try {
+          await ensureSettingsCache().catch(() => ({}));
+          const text = Object.assign({}, st, { urlWord: w });
+          const r = await ghPutFile('site-text.js', serializeWindowAssignment('SITE_TEXT', text, 'نصوص ثابتة قابلة للتعديل من admin.html (محرر النصوص الشامل)'), tf ? tf.sha : null, 'اسم مجلد الكورسات: ' + w);
+          state.siteTextSha = r && r.content && r.content.sha; state._siteTextCache = text;
+          await changeUrlWord(oldWord, w);
+          /* لو لغيت رسالة التأكيد نرجّع الكلمة القديمة */
+          if (!(await ghGetFile('url-redirects.js') || { text: '' }).text.includes('"word":"' + w + '"')) {
+            const cur = await ghGetFile('site-text.js'), back = Object.assign({}, st, { urlWord: oldWord });
+            await ghPutFile('site-text.js', serializeWindowAssignment('SITE_TEXT', back, 'نصوص ثابتة قابلة للتعديل من admin.html (محرر النصوص الشامل)'), cur.sha, 'رجوع لاسم المجلد القديم'); state._siteTextCache = back; state.siteTextSha = null;
+            toast('ما اتغيّرش الاسم', 'error');
+          }
+        } catch (e) { toast('تعذّر التغيير: ' + e.message, 'error'); }
+      });
+      d.showModal();
+    } catch (e) { toast('تعذّرت القراءة: ' + e.message, 'error'); }
   });
 })();
 </script>

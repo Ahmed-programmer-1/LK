@@ -7,6 +7,8 @@
   if (/bot|crawl|spider|slurp|bing|facebookexternalhit|whatsapp|telegram|preview|lighthouse|headless|pagespeed/i.test(navigator.userAgent || '')) return;
 
   var FLAG = 'hk_adwall_reload', wall = null, timer = null, busy = false, prevOverflow = '';
+  /* التخطي: بعد SKIP_WAIT ثانية يقدر يتخطى، وبياخد ضغطة واحدة وترجع النافذة (أو بعد IDLE ثانية لو ما ضغطش) */
+  var SKIP_WAIT = 5, IDLE = 60, skipped = false, count = null, idle = null, off = null, paused = [];
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} return null; }
   /* مشترك «بلا إعلانات» أو حساب تكريم: مفيش حاجز */
   function exempt() { try { var c = JSON.parse(localStorage.getItem('hakim_ctl') || 'null'); return !!(c && (c.ads_off || (c.noads && !(c.exp && Date.now() > c.exp)))); } catch (e) { return false; } }
@@ -48,7 +50,7 @@
     + '#hkWall ol{margin:18px 0 0;padding:14px 16px;padding-inline-start:36px;text-align:start;font-size:.85rem;line-height:1.9;background:var(--surface-2,#1c1c1e);border:1px solid var(--line,#2a2a2c);border-radius:var(--r-md,14px)}#hkWall li+li{margin-top:6px}'
     + '#hkWall button{display:block;width:100%;min-height:48px;margin-top:16px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}'
     + '#hkWall .hkw-btn{border:0;background:var(--red,#e5202c);color:#fff}#hkWall .hkw-btn[disabled]{opacity:.65}#hkWall .hkw-alt{margin-top:10px;background:none;border:1px solid var(--line,#2a2a2c);color:var(--text,#f2f2f2)}'
-    + '#hkWall button[hidden]{display:none}#hkWall .hkw:focus{outline:0}'
+    + '#hkWall button[hidden]{display:none}#hkWall #hkWallSkip[disabled]{opacity:.55;cursor:default}#hkWall .hkw:focus{outline:0}'
     + '#hkWall button:focus-visible{outline:2px solid #fff;outline-offset:3px}'
     + '#hkWall .hkw-msg{margin-top:12px;font-size:.8rem;min-height:1.6em}#hkWall .hkw-msg.bad{color:#ffd166}'
     + '@media (max-width:560px){#hkWall{padding:12px 0 0}#hkWall .hkw{margin:auto 0 0;max-width:none;border-radius:20px 20px 0 0;border-bottom:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}}';
@@ -62,10 +64,12 @@
       + '<p>' + esc(T('adwallBody', 'المشاهدة على الموقع مجانية، والإعلانات هي اللي بتغطي تكاليفه.')) + '</p>'
       + '<ol>' + steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'
       + '<button type="button" class="hkw-btn" id="hkWallBtn">' + esc(T('adwallBtn', 'أوقفته، تحقق الآن')) + '</button>'
+      + '<button type="button" class="hkw-alt" id="hkWallSkip" disabled></button>'
       + '<button type="button" class="hkw-alt" id="hkWallReload" hidden>إعادة تحميل الصفحة</button>'
       + '<div class="hkw-msg" id="hkWallMsg" aria-live="polite">أول ما توقفه النافذة هتختفي لوحدها.</div></div>';
     var img = w.querySelector('.hkw-brand img'); if (img) img.onerror = function () { img.remove(); };
     w.querySelector('#hkWallBtn').onclick = function () { check(true); };
+    w.querySelector('#hkWallSkip').onclick = skip;
     w.querySelector('#hkWallReload').onclick = function () { location.reload(); };
     return w;
   }
@@ -73,12 +77,45 @@
     if (!wall) { wall = build(); prevOverflow = document.documentElement.style.overflow; }
     if (!wall.isConnected) { document.body.appendChild(wall); wall.querySelector('.hkw').focus({ preventScroll: true }); }
     document.documentElement.style.overflow = 'hidden';
-    document.querySelectorAll('video').forEach(function (v) { try { v.pause(); } catch (e) {} });
+    document.querySelectorAll('video').forEach(function (v) { try { if (!v.paused) { v.pause(); paused.push(v); } } catch (e) {} });
+    if (!count) countdown();
     if (!timer) timer = setInterval(function () { if (!document.hidden) check(false); }, 3000);
   }
-  function hide() {
-    clearInterval(timer); timer = null; ss(FLAG, null);
+  function countdown() {
+    var left = SKIP_WAIT, label = T('adwallSkip', 'تخطّي');
+    var tick = function () {
+      var b = wall && wall.querySelector('#hkWallSkip'); if (!b) return;
+      b.disabled = left > 0; b.textContent = left > 0 ? label + ' بعد ' + left : label;
+      if (left <= 0) { clearInterval(count); return; }
+      if (!document.hidden) left--;
+    };
+    count = setInterval(tick, 1000); tick();
+  }
+  function close() {
+    clearInterval(timer); clearInterval(count); timer = count = null;
     if (wall) { wall.remove(); wall = null; document.documentElement.style.overflow = prevOverflow; }
+    var p = paused; paused = [];
+    p.forEach(function (v) { try { var r = v.play(); if (r && r.catch) r.catch(function () {}); } catch (e) {} });
+  }
+  function stopWatching() { clearTimeout(idle); if (off) { off(); off = null; } }
+  function hide() { stopWatching(); skipped = false; ss(FLAG, null); close(); }
+  function skip() {
+    if (!wall || wall.querySelector('#hkWallSkip').disabled) return;
+    skipped = true; close();
+    var done = false;
+    var again = function (delay) {   /* بيتأكد تاني إن المانع لسه شغّال قبل ما يرجّع النافذة */
+      if (done) return; done = true; stopWatching();
+      setTimeout(function () { skipped = false; run(); }, delay);
+    };
+    var onClick = function (e) { if (e.isTrusted) again(800); };
+    var onBlur = function () { setTimeout(function () { var a = document.activeElement; if (a && a.tagName === 'IFRAME') again(1500); }, 0); };   /* ضغطة جوه مشغّل الفيديو */
+    setTimeout(function () {
+      if (done) return;
+      document.addEventListener('click', onClick, true); window.addEventListener('blur', onBlur);
+      off = function () { document.removeEventListener('click', onClick, true); window.removeEventListener('blur', onBlur); };
+      try { window.focus(); } catch (e) {}
+    }, 0);
+    idle = setTimeout(function () { again(0); }, IDLE * 1000);
   }
   /* فحص أثناء ما النافذة ظاهرة */
   function check(manual) {
@@ -96,13 +133,13 @@
   }
   /* أول ظهور: لازم الكشف يتأكد مرتين (عطل لحظي في الشبكة مش مانع) */
   function run() {
-    if (wall || busy || exempt()) return; busy = true;
+    if (wall || busy || skipped || exempt()) return; busy = true;
     detect().then(function (a) {
       if (!a.net && !a.css) { busy = false; ss(FLAG, null); return; }
       setTimeout(function () {
         detect().then(function (b) {
           busy = false;
-          if (!((a.net && b.net) || (a.css && b.css))) return;
+          if (skipped || !((a.net && b.net) || (a.css && b.css))) return;
           if (window.SITE_TEXT) show(); else loadOnce('site-text.js', show);
         }, function () { busy = false; });
       }, 700);

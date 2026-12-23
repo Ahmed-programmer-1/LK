@@ -8,6 +8,20 @@ if(/\/hub\.html$/.test(p)){var t=q.get('tab')||'notifications',m={notifications:
 location.replace(base+(m[t]||'notifications.html'));}})();
 </script>
 <style>body{font-family:system-ui,sans-serif;background:#0b0b0d;color:#f2f2f4;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#fff;background:#e5202c;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;display:inline-block;margin-top:14px}</style>
+<script>
+/* رابط باسم المجلد القديم؟ نحوّله للجديد (url-redirects.js بيتكتب من الأدمن) */
+(function () {
+  var parts = location.pathname.split('/');
+  var base = location.hostname.slice(-10) === '.github.io' && parts.length > 2 ? '/' + parts[1] + '/' : '/';
+  var s = document.createElement('script'); s.src = base + 'url-redirects.js?t=' + Date.now();
+  s.onload = function () {
+    var r = window.HK_REDIRECTS; if (!r) return;
+    var p = location.pathname.slice(base.length).split('/');
+    if (r.old.indexOf(p[0]) > -1) { p[0] = r.word; location.replace(base + p.join('/') + location.search + location.hash); }
+  };
+  document.head.appendChild(s);
+})();
+</script>
 </head><body><div id="box"><h1>🤔 الصفحة دي مش موجودة</h1><p>ممكن الرابط اتغيّر.</p><a id="home" href="index.html">الرجوع للرئيسية</a></div>
 <script>
 /* الرابط النسبي index.html بيتكسر لو الصفحة المفقودة متداخلة (course/x/s1/ep5.html) — بنحدد جذر الموقع الحقيقي: أعمق مجلد فيه manifest.json.

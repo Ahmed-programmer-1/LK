@@ -1471,7 +1471,7 @@ const HakimPlayer = (() => {
     });
     if (hakimSbReady()) {
       try {
-        const avg = await hakimSbRpc('get_course_rating', { p_course_id: pageId });
+        const avg = await courseRating();
         const el = host.querySelector('.ep-avg');
         if (el && avg != null) el.textContent = (typeof avg === 'number' ? avg : parseFloat(avg)).toFixed(1);
       } catch (e) {}
@@ -1803,14 +1803,21 @@ const HakimPlayer = (() => {
       btn.addEventListener('click', () => { const open = more.hidden; more.hidden = !open; btn.textContent = open ? (T.workInfoLess || 'عرض أقل') : (T.workInfoMore || 'عرض المزيد'); });
     }
   }
+  /* تقييم الكورس: طلب واحد يتشارك فيه رأس الصفحة وصف الحلقة */
+  let ratingReq = null;
+  function courseRating() { return ratingReq || (ratingReq = hakimSbRpc('get_course_rating', { p_course_id: pageId }).catch(e => { ratingReq = null; throw e; })); }
+  function localImg(u) { const m = /^https:\/\/raw\.githubusercontent\.com\/[^\/]+\/[^\/]+\/[^\/]+\/(images\/[^?#\s]+)/.exec(String(u || '')); return m ? m[1] : u; }
   async function init() {
+    /* بنبدأ تحميل كل اللي الرسم محتاجه مرة واحدة بدل ما كل ملف يستنى اللي قبله */
+    const early = ['site-text.js', 'media-utils.js?v=2', 'courses-index.js', 'courses-list.js'].map(f => hakimLoadScript(f));
     siteSettingsCache = await hakimApplySiteSettings();
     hakimInjectCustomCode();
     if (hakimShowMaintenanceIfNeeded()) return;
-    await hakimLoadScript('site-text.js');
-    hakimLoadScript('vitals.js'); /* قياس قوة المنصة (غير متزامن) */
+    await early[0];
+    const later = () => hakimLoadScript('vitals.js'); /* قياس قوة المنصة: بعد ما الصفحة تخلص */
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
     hakimLoadScript('ads.js'); /* الإعلانات: بتشتغل بس لو متفعّلة من الأدمن، وممنوعة بالكامل على الصفحات الرئيسية */
-    await hakimLoadScript('media-utils.js?v=2');
+    await early[1];
     hakimAddTelegramButton();
     hakimInitInstallButton();
 
@@ -1878,8 +1885,8 @@ const HakimPlayer = (() => {
 
     banner.innerHTML = `
       <div class="banner-img">
-        <img referrerpolicy="no-referrer" loading="lazy" src="${data.img ? hakimEscapeHtml(window.hakimImgUrl ? hakimImgUrl(data.img, 300) : data.img) : PLACEHOLDER_IMG}" alt="${hakimEscapeHtml(data.name || '')}"
-             onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+        <img referrerpolicy="no-referrer" fetchpriority="high" decoding="async" width="300" height="450" src="${data.img ? hakimEscapeHtml(localImg(data.img)) : PLACEHOLDER_IMG}" data-full="${hakimEscapeHtml(data.img || '')}" alt="${hakimEscapeHtml(data.name || '')}"
+             onerror="if(this.dataset.full&&this.getAttribute('src')!==this.dataset.full){this.src=this.dataset.full}else{this.onerror=null;this.src='${PLACEHOLDER_IMG}'}">
       </div>
       <div>
         <h1>${hakimEscapeHtml(seoH1(data))}</h1>
@@ -1901,7 +1908,7 @@ const HakimPlayer = (() => {
       </div>`;
     banner.querySelectorAll('img').forEach(hakimLazyFade);
     /* تقييم الكورس في رأس الصفحة (نفس رقم الكروت) */
-    (async () => { try { if (!hakimSbReady()) return; const avg = await hakimSbRpc('get_course_rating', { p_course_id: pageId }); const el = document.getElementById('headRate'); if (el && avg != null && !isNaN(parseFloat(avg))) { el.innerHTML = '<b>★</b> ' + parseFloat(avg).toFixed(1); el.hidden = false; } } catch (e) {} })();
+    (async () => { try { if (!hakimSbReady()) return; const avg = await courseRating(); const el = document.getElementById('headRate'); if (el && avg != null && !isNaN(parseFloat(avg))) { el.innerHTML = '<b>★</b> ' + parseFloat(avg).toFixed(1); el.hidden = false; } } catch (e) {} })();
 
     renderCourseActionsRow(pageId);
     renderSeasons(seasonEntries);
