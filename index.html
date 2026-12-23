@@ -610,6 +610,12 @@ html, body { overflow-x: hidden; max-width: 100%; }
     <h2 class="home-title" id="homeTitle" hidden></h2>
     <div id="homeAlertHost"></div>
     <div id="continueHost"></div> <!-- كمّل المشاهدة: أول حاجة للزائر العائد، وفاضي (بدون مساحة) لو مفيش سجل -->
+    <script>/* حجز مكان «كمّل المشاهدة» قبل أول رسمة للزائر اللي عنده سجل بس، عشان الصفحة ما تتزقش لما القسم يوصل */
+    try{(function(){var h=document.getElementById('continueHost'),l=null;try{l=JSON.parse(localStorage.getItem('hakim_watch_history'))}catch(e){}
+      if(!Array.isArray(l)){try{var w=JSON.parse(localStorage.getItem('hakim_last_watch'));l=w&&w.id?[w]:[]}catch(e){l=[]}}
+      if(!l.length||/[?&]q=/.test(location.search)||localStorage.getItem('hk_cw_none')===(localStorage.getItem('hakim_watch_history')||localStorage.getItem('hakim_last_watch')))return;
+      h.innerHTML='<section class="block" aria-hidden="true" style="visibility:hidden"><div class="section-head"><h2 class="section-title">كمّل المشاهدة</h2><button type="button" class="section-link" tabindex="-1">مسح الكل</button></div><div class="discovery-carousel"><div class="discovery-track"><div class="course-card"><div class="card-media"></div><div class="card-body"><h3>&nbsp;<br>&nbsp;</h3></div></div></div></div></section>';
+      var v=(localStorage.getItem('hk_cw_h')||'').split(':');if(+v[0]===innerWidth&&+v[1]>0)h.style.minHeight=v[1]+'px';})()}catch(e){}</script>
     <section class="block hrow" id="rowTop15" hidden aria-label="أفضل الأعمال">
       <div class="section-head"><h2 class="section-title" id="rowTop15Title">أفضل الأعمال</h2></div>
       <div class="hrow-track" id="rowTop15Track"></div>
@@ -1034,7 +1040,7 @@ function hakimIsThisMonth(entry) {
     const __idx0 = window.COURSES_INDEX || {};
     /* المواسم اللاحقة تظهر داخل صفحة الكورس (ذات الصلة) وليس في المكتبة */
     homeIds = (window.COURSES_LIST || []).filter(id => !(__idx0[id] && (__idx0[id].seasonNumber > 1 || !hakimVisibleNow(__idx0[id]))));
-    if (homeIds.length === 0) { clearHomeRowSkeletons(); renderEmptyState(); return; }
+    if (homeIds.length === 0) { clearHomeRowSkeletons(); renderContinueWatching(); renderEmptyState(); return; }
     renderContinueWatching();
     __engP.then(() => { try { if (window.HakimEngage) { HakimEngage.visit(); HakimEngage.maybeInstallNudge(); } } catch (e) {} }).catch(() => {});   /* من غير ما نوقّف رسم الكورسات على engage.js */
     renderHomeRows().catch(clearHomeRowSkeletons);
@@ -1466,7 +1472,7 @@ async function discoveryRenderIds(ids, badgeMap, emptyMsg, tok) {
     const host = document.getElementById('continueHost'); if (!host) return;
     const idx = window.COURSES_INDEX || {}, pub = window.COURSES_LIST || [];
     const list = readHistory().filter(h => idx[h.id] && pub.includes(h.id) && hakimVisibleNow(idx[h.id])).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 12);
-    if (!list.length) { host.innerHTML = ''; return; }
+    if (!list.length) { host.innerHTML = ''; host.style.minHeight = ''; try { localStorage.setItem('hk_cw_none', localStorage.getItem('hakim_watch_history') || localStorage.getItem('hakim_last_watch') || ''); } catch (e) {} return; }
     host.innerHTML = `<section class="block">
       <div class="section-head"><h2 class="section-title">كمّل المشاهدة</h2><button type="button" class="section-link" id="cwClear">مسح الكل</button></div>
       <div class="discovery-carousel">
@@ -1475,6 +1481,7 @@ async function discoveryRenderIds(ids, badgeMap, emptyMsg, tok) {
         <button type="button" class="rail-btn next" aria-label="التالي">›</button>
       </div></section>`;
     host.querySelectorAll('.card-x').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); writeHistory(readHistory().filter(h => h.id !== b.dataset.rm)); renderContinueWatching(); }));
+    host.style.minHeight = ''; try { if (host.offsetHeight) localStorage.setItem('hk_cw_h', innerWidth + ':' + host.offsetHeight); } catch (e) {}
     document.getElementById('cwClear').addEventListener('click', () => { writeHistory([]); try { localStorage.removeItem('hakim_last_watch'); } catch (e) {} renderContinueWatching(); });
     host.addEventListener('click', (e) => { const rb = e.target.closest('.rail-btn'); if (rb) { const tr = host.querySelector('.discovery-track'); tr.scrollBy({ left: (rb.classList.contains('next') ? -1 : 1) * tr.clientWidth * 0.85, behavior: 'smooth' }); } });
   }
