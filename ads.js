@@ -83,6 +83,7 @@
       '.hk-ad-in{background:var(--surface,#121214);border-radius:14px;overflow:hidden;display:block;min-height:50px}.hk-ad-in img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}' +
       '.hk-ad-tag{position:absolute;top:8px;inset-inline-start:10px;z-index:2;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;letter-spacing:.3px}' +
       '@keyframes hk-adglow{0%{background-position:0 50%}100%{background-position:300% 50%}}' +
+      '.hk-cad{position:absolute;top:0;left:0;right:0;bottom:0;background:#000;display:flex;align-items:center;justify-content:center}.hk-cad-body{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:auto}.hk-cad-body img,.hk-cad-body video{max-width:100%;max-height:100%;object-fit:contain}.hk-cad-a{display:flex;width:100%;height:100%;align-items:center;justify-content:center}.hk-cad-tag{position:absolute;top:8px;right:8px;z-index:2;font-size:.68rem;background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:2px 8px}.hk-cad-skip{position:absolute;bottom:10px;left:10px;z-index:2;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.8);color:#fff;font:inherit;font-weight:700;cursor:pointer}.hk-cad-skip:disabled{opacity:.75;cursor:default}.hk-cad-go{position:absolute;bottom:10px;right:10px;z-index:2;color:#fff;background:rgba(0,0,0,.8);border-radius:10px;padding:9px 12px;font-size:.8rem;text-decoration:none}' +
       '.hk-ad-modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}.hk-ad-modal .hk-ad{margin:0;width:min(560px,100%)}' +
       '.hk-ad-x{position:absolute;top:-14px;inset-inline-end:-6px;z-index:3;min-width:38px;height:38px;border-radius:99px;border:0;background:#fff;color:#111;font-weight:800;cursor:pointer;padding:0 12px}.hk-ad-x[disabled]{opacity:.7;cursor:default}' +
       '@media (prefers-reduced-motion:reduce){.hk-ad{animation:none}}';
@@ -178,9 +179,9 @@
   }
 
   /* ---------- 🔗 سمارت لينك: رابط بيتفتح عند الضغط على أماكن محددة داخل صفحة الكورس فقط ---------- */
-  var SL_SEL = { episode: '.ep-tile', season: '.related-card[data-season]', play: '.play-cta, .hp-center-play', navep: '#prevEpBtn, #nextEpBtn', similar: '.similar-card', download: '.dl-btn, .download-btn',
+  var SL_SEL = { episode: '.ep-tile', season: '.related-card[data-season]', play: '.play-cta, .hp-center-play, .hk-cover-play', navep: '#prevEpBtn, #nextEpBtn', similar: '.similar-card', download: '.dl-btn, .download-btn',
     /* 🎬 مشغّل المنصة نفسه (الأزرار الداخلية للمشغّل المدمج) */
-    player: '.hp-center-play, [data-role="playPause"]', playerseek: '[data-role="back"], [data-role="forward"]', playerfull: '[data-role="fullscreen"]' };
+    player: '.hp-center-play, .hk-cover-play, [data-role="playPause"]', playerseek: '[data-role="back"], [data-role="forward"]', playerfull: '[data-role="fullscreen"]' };
   function mountSmartLinks() {
     if (PT !== 'course' || !allowed('smartLink')) return;
     var links = (CFG.smartLinks || []).filter(function (l) { return l && l.url && l.enabled !== false && (l.triggers || []).length && liveNow(l); });
@@ -307,7 +308,43 @@
     if (blockedHere()) return;
     css(); if (!NOB) { mountBanners(); mountFloat(); mountPageScripts(); mountScriptFiles(); mountPopup(); } mountRedirect(); mountSmartLinks();
   }
-  window.HakimAds = { slot: function (el, pl) { if (CFG && CFG.enabled) fillSlot(el, pl); else (window.__hkSlotQ = window.__hkSlotQ || []).push([el, pl]); }, episodeClick: function (u, i) { if (CFG) episodeClick(u, i); else window.__hkAdQ = (window.__hkAdQ || []).concat([[u, i]]); }, pageType: PT };
+  /* ---------- 🎬 إعلان غلاف المشغّل: بيظهر بعد ضغطة التشغيل. بيرجّع true لو هو اللي هيكمّل التشغيل ---------- */
+  function coverAd(box, play) {
+    var c = CFG && CFG.cover; if (!CFG || !CFG.enabled || !c || !c.adOn || NOV) return false;
+    var ctl = rj('hakim_ctl', null); if ((ctl && ctl.ads_off) || blockedHere()) return false;
+    var type = c.type || 'image', ad = { id: 'cover-' + type, name: 'غلاف المشغّل' };
+    var link = /^https?:\/\//i.test(c.link || '') ? c.link : '';
+    if (type === 'link') {   /* أول ضغطة تفتح الرابط والغلاف يفضل، التانية تشغّل */
+      if (!link || box.hkLinked) return false; box.hkLinked = true; if (openAd(link)) track('redirect', ad, 'cover');
+      var lb = box.querySelector('.hk-cover-play span:last-child'); if (lb) lb.textContent = 'اضغط مرة تانية للمشاهدة';
+      return true;
+    }
+    if (!(type === 'image' ? c.image : type === 'video' ? c.video : c.code)) return false;
+    css();
+    var wrap = document.createElement('div'); wrap.className = 'hk-cad'; wrap.setAttribute('data-noad', '');
+    wrap.innerHTML = '<span class="hk-cad-tag">إعلان</span><div class="hk-cad-body"></div><button type="button" class="hk-cad-skip" disabled></button>';
+    var body = wrap.querySelector('.hk-cad-body'), btn = wrap.querySelector('.hk-cad-skip'), left = Math.max(0, Math.min(120, parseInt(c.skipSec, 10) || 0)), timer = 0, done = false;
+    function ready() { clearInterval(timer); left = 0; btn.disabled = false; btn.textContent = '▶ شغّل الحلقة'; }
+    function label() { btn.textContent = 'التخطي بعد ' + left; }
+    function finish() { if (done) return; done = true; clearInterval(timer); var vd = body.querySelector('video'); if (vd) { vd.pause(); vd.removeAttribute('src'); vd.load(); } play(); }
+    btn.addEventListener('click', finish);
+    var anchor = function (inner) { return link ? '<a class="hk-cad-a" href="' + esc(link) + '" target="_blank" rel="noopener sponsored">' + inner + '</a>' : inner; };
+    box.innerHTML = ''; box.appendChild(wrap);
+    if (type === 'image') {
+      body.innerHTML = anchor('<img alt="إعلان" src="' + esc(c.image) + '">');
+      body.querySelector('img').addEventListener('error', function () { body.innerHTML = ''; ready(); });
+    } else if (type === 'video') {
+      body.innerHTML = '<video playsinline autoplay src="' + esc(c.video) + '"></video>' + (link ? '<a class="hk-cad-go" href="' + esc(link) + '" target="_blank" rel="noopener sponsored">زيارة المعلن ↗</a>' : '');
+      var vd = body.querySelector('video');
+      vd.addEventListener('ended', ready); vd.addEventListener('error', ready);
+      var pr = vd.play(); if (pr && pr.catch) pr.catch(function () { vd.muted = true; vd.play().catch(ready); });
+    } else injectHtml(body, c.code);
+    var a = body.querySelector('a'); if (a) a.addEventListener('click', function () { track('click', ad, 'cover'); });
+    track('impression', ad, 'cover');
+    if (left) { label(); timer = setInterval(function () { if (!box.isConnected) { clearInterval(timer); return; } if (document.hidden) return; if (--left <= 0) ready(); else label(); }, 1000); } else ready();
+    return true;
+  }
+  window.HakimAds = { cover: coverAd, slot: function (el, pl) { if (CFG && CFG.enabled) fillSlot(el, pl); else (window.__hkSlotQ = window.__hkSlotQ || []).push([el, pl]); }, episodeClick: function (u, i) { if (CFG) episodeClick(u, i); else window.__hkAdQ = (window.__hkAdQ || []).concat([[u, i]]); }, pageType: PT };
   function boot() {
     var load = typeof hakimLoadScript === 'function' ? hakimLoadScript('ads-config.js') : new Promise(function (res) { var s = document.createElement('script'); s.src = 'ads-config.js?v=' + (window.hakimVer ? hakimVer() : Math.floor(Date.now() / 600000)); s.onload = res; s.onerror = res; document.head.appendChild(s); });
     Promise.resolve(load).then(function () {

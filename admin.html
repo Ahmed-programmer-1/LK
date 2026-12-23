@@ -1832,7 +1832,7 @@ html[data-theme="light"] .org-badge.folder { color: #b45309; }
 
 
       <!-- ============ تبويب: الإعلانات ============ -->
-      <div class="admin-panel" data-tab="ads"><div class="sec-tabs sub-tabs" data-group="ads"><button type="button" class="sec-tab sub-tab active" data-group="ads" data-sub="mine">🎯 إعلاناتي</button><button type="button" class="sec-tab sub-tab" data-group="ads" data-sub="networks">🧩 أكواد الشبكات والأماكن</button><button type="button" class="sec-tab sub-tab" data-group="ads" data-sub="stats">📊 إحصائيات الإعلانات</button><button type="button" class="sec-tab sub-tab" data-group="ads" data-sub="smart">🔗 سمارت لينك وملفات الشبكات</button></div>
+      <div class="admin-panel" data-tab="ads"><div class="sec-tabs sub-tabs" data-group="ads"><button type="button" class="sec-tab sub-tab active" data-group="ads" data-sub="mine">🎯 إعلاناتي</button><button type="button" class="sec-tab sub-tab" data-group="ads" data-sub="networks">🧩 أكواد الشبكات والأماكن</button><button type="button" class="sec-tab sub-tab" data-group="ads" data-sub="stats">📊 إحصائيات الإعلانات</button><button type="button" class="sec-tab sub-tab" data-group="ads" data-sub="smart">🔗 سمارت لينك وملفات الشبكات</button><button type="button" class="sec-tab sub-tab" data-group="ads" data-sub="cover">▶️ غلاف المشغّل</button></div>
         <div class="sub-panel active" data-group="ads" data-sub="mine">
           <div class="admin-card">
             <h2>📢 تشغيل الإعلانات</h2>
@@ -1881,6 +1881,23 @@ html[data-theme="light"] .org-badge.folder { color: #b45309; }
             </div>
             <button type="button" class="btn-primary" id="adSaveRdBtn">حفظ</button>
             <p class="hint" style="margin-top:10px">💡 رابط إعادة توجيه خاص بحلقة واحدة: في تبويب الكورسات، تحت رابط كل حلقة فيه خانة «رابط إعلان عند تشغيل هذه الحلقة».</p>
+          </div>
+        </div>
+        <div class="sub-panel" data-group="ads" data-sub="cover">
+          <div class="admin-card">
+            <h2>▶️ غلاف المشغّل</h2>
+            <label class="toggle-switch"><input type="checkbox" id="cv_on"><span class="track"></span> الغلاف شغّال (الفيديو ما يبدأش إلا بضغطة الزائر)</label>
+            <label class="toggle-switch" style="margin-top:10px"><input type="checkbox" id="cv_adOn"><span class="track"></span> إظهار إعلان بعد ضغطة التشغيل</label>
+            <p class="hint" id="cv_warn" style="margin-top:8px"></p>
+            <div class="field-row">
+              <div class="field"><label>نوع الإعلان</label><select id="cv_type"><option value="image">🖼️ صورة</option><option value="video">🎞️ فيديو</option><option value="code">🧩 كود إعلاني / HTML</option><option value="link">↗️ رابط يتفتح في تبويب جديد</option></select></div>
+              <div class="field cv-f" data-for="image video code"><label>ثواني قبل زر التخطي (0 = فورًا)</label><input type="number" id="cv_skip" min="0" max="120" value="5"></div>
+            </div>
+            <div class="field cv-f" data-for="image"><label>رابط الصورة أو ارفعها</label><input type="text" id="cv_image" dir="ltr" placeholder="https://..."><input type="file" id="cv_imageFile" accept="image/*"></div>
+            <div class="field cv-f" data-for="video"><label>رابط فيديو mp4 أو ارفعه (حتى 5 ميجا)</label><input type="text" id="cv_video" dir="ltr" placeholder="https://...mp4"><input type="file" id="cv_videoFile" accept="video/mp4,video/webm"></div>
+            <div class="field cv-f" data-for="code"><label>الكود الإعلاني</label><textarea id="cv_code" dir="ltr" rows="6"></textarea></div>
+            <div class="field cv-f" data-for="image video link"><label>رابط المعلن (اختياري مع الصورة والفيديو)</label><input type="text" id="cv_link" dir="ltr" placeholder="https://..."></div>
+            <button type="button" class="btn-primary" id="cvSaveBtn">💾 حفظ الغلاف</button>
           </div>
         </div>
         <div class="sub-panel" data-group="ads" data-sub="networks">
@@ -8845,7 +8862,7 @@ function adsRender() {
   $('#ad_freeSteps').value = c.redirect.freeSteps; $('#ad_minGap').value = c.redirect.minGapSec;
   $('#ad_rdUrls').value = (c.redirect.urls || []).map(u => u.url).join('\n');
   $('#ad_popDelay').value = c.popup.delaySec; $('#ad_popEvery').value = c.popup.everyMin; $('#ad_framedSec').value = (c.framed && c.framed.seconds) || 8;
-  const plName = { top: 'علوي', bottom: 'سفلي', 'dlpage-top': 'صفحة التحميل (فوق)', 'dlpage-bottom': 'صفحة التحميل (تحت)', float: 'عائم', popup: 'منبثق', page: 'سكربت عام' };
+  const plName = { cover: 'غلاف المشغّل', top: 'علوي', bottom: 'سفلي', 'dlpage-top': 'صفحة التحميل (فوق)', 'dlpage-bottom': 'صفحة التحميل (تحت)', float: 'عائم', popup: 'منبثق', page: 'سكربت عام' };
   $('#adMyList').innerHTML = c.myAds.length ? c.myAds.map((a, i) => `<div class="small-list-item" style="align-items:center">
     ${a.type === 'banner' && (a.imgMobile || a.imgDesktop) ? `<img src="${escapeHtml(a.imgMobile || a.imgDesktop)}" style="width:70px;height:40px;object-fit:cover;border-radius:8px">` : '<span style="font-size:1.4rem">↗️</span>'}
     <div class="grow"><h4>${a.enabled === false ? '⏸️ ' : ''}${escapeHtml(a.name || a.id)}</h4><p>${a.type === 'banner' ? 'بانر — ' + (a.placements || []).map(p => plName[p]).join('، ') : 'إعادة توجيه'} ${a.start || a.end ? '— ' + (a.start || '…') + ' ← ' + (a.end || '…') : ''}</p></div>
@@ -8855,8 +8872,37 @@ function adsRender() {
   const pg = c.rules || {};
   $('#adRulesTbl').innerHTML = `<thead><tr><th style="text-align:right">الصفحة</th>${AD_FORMATS.map(f => `<th>${f[1]}</th>`).join('')}</tr></thead><tbody>` + AD_RULE_PAGES.map(([k, label, locked]) =>
     `<tr><td>${locked ? '🔒 ' : ''}${label}${locked ? ' <small style="color:var(--text-muted)">ممنوع نهائيًا</small>' : ''}</td>${AD_FORMATS.map(([f]) => `<td style="text-align:center"><input type="checkbox" class="ad_rule" data-p="${k}" data-f="${f}" ${locked ? 'disabled' : ''} ${!locked && pg[k] && pg[k][f] ? 'checked' : ''}></td>`).join('')}</tr>`).join('') + '</tbody>';
-  adsSmartRender();
+  adsSmartRender(); cvRender();
   const sel = $('#adsAd'); if (sel) { const cur = sel.value; sel.innerHTML = '<option value="">الكل</option>' + c.myAds.concat(c.networks).map(x => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.name || x.id)}</option>`).join(''); sel.value = cur; }
+}
+/* ---- ▶️ غلاف المشغّل ---- */
+function cvShow() { const t = $('#cv_type').value; $all('.cv-f').forEach(x => { x.style.display = x.dataset.for.split(' ').includes(t) ? '' : 'none'; }); }
+function cvRender() {
+  const c = ADS.cfg, v = c.cover || {};
+  $('#cv_on').checked = !v.off; $('#cv_adOn').checked = !!v.adOn; $('#cv_type').value = v.type || 'image'; $('#cv_skip').value = v.skipSec != null ? v.skipSec : 5;
+  ['image', 'video', 'code', 'link'].forEach(k => { $('#cv_' + k).value = v[k] || ''; });
+  $('#cv_warn').textContent = c.enabled ? '' : '⚠️ زر «الإعلانات شغّالة على الموقع» (تبويب إعلاناتي) مقفول، فإعلان الغلاف مش هيظهر. الغلاف نفسه شغّال عادي.';
+  cvShow();
+}
+function cvBind() {
+  $('#cv_type').addEventListener('change', cvShow);
+  $('#cv_imageFile').addEventListener('change', () => adsUploadFile($('#cv_imageFile'), $('#cv_image')));
+  $('#cv_videoFile').addEventListener('change', async () => {
+    const f = $('#cv_videoFile').files[0]; if (!f) return;
+    const ext = (/\.(mp4|webm)$/i.exec(f.name) || [])[1];
+    if (!ext || f.size > 5 * 1024 * 1024) { toast('الفيديو لازم mp4 أو webm وحجمه 5 ميجا بالكتير', 'error'); $('#cv_videoFile').value = ''; return; }
+    setOverlay(true, 'جارٍ رفع الفيديو...');
+    try { const name = `cover-ad-${Date.now().toString(36)}.${ext.toLowerCase()}`; await itUploadBlob(f, name); $('#cv_video').value = 'images/' + name; toast('اترفع ✅ — دوس «حفظ الغلاف»', 'success'); }
+    catch (e) { toast(e.message, 'error'); } finally { setOverlay(false); $('#cv_videoFile').value = ''; }
+  });
+  $('#cvSaveBtn').addEventListener('click', async () => {
+    const v = { off: !$('#cv_on').checked, adOn: $('#cv_adOn').checked, type: $('#cv_type').value, skipSec: Math.max(0, Math.min(120, parseInt($('#cv_skip').value, 10) || 0)),
+      image: $('#cv_image').value.trim(), video: $('#cv_video').value.trim(), code: $('#cv_code').value.trim(), link: $('#cv_link').value.trim() };
+    if (v.link && !/^https?:\/\//i.test(v.link)) { toast('الرابط لازم يبدأ بـ https://', 'error'); return; }
+    if (v.adOn && !v[v.type]) { toast('حط محتوى الإعلان (' + ({ image: 'الصورة', video: 'الفيديو', code: 'الكود', link: 'الرابط' })[v.type] + ')', 'error'); return; }
+    ADS.cfg.cover = v;
+    setOverlay(true, 'جارٍ الحفظ...'); try { await adsPersist('حفظ غلاف المشغّل'); toast('اتحفظ ✅', 'success'); cvRender(); } catch (e) { toast(e.message, 'error'); await adsLoad(true); } finally { setOverlay(false); }
+  });
 }
 function adsReadList(sel) { return $all(sel).filter(x => x.checked).map(x => x.value); }
 function adsResetForm() {
@@ -8940,8 +8986,8 @@ function adsDiagnose(ad) {
   return pr.length > 1 ? pr : [];
 }
 function adsBind() {
-  if (window.__adsBound) return; window.__adsBound = true; adsSmartBind();
-  $('#ad_enabled').addEventListener('change', async () => { ADS.cfg.enabled = $('#ad_enabled').checked; try { await adsPersist(ADS.cfg.enabled ? 'تشغيل الإعلانات' : 'إيقاف الإعلانات'); toast(ADS.cfg.enabled ? 'الإعلانات شغّالة ✅' : 'الإعلانات اتقفلت', 'success'); } catch (e) { toast(e.message, 'error'); } });
+  if (window.__adsBound) return; window.__adsBound = true; adsSmartBind(); cvBind();
+  $('#ad_enabled').addEventListener('change', async () => { ADS.cfg.enabled = $('#ad_enabled').checked; setTimeout(cvRender, 0); try { await adsPersist(ADS.cfg.enabled ? 'تشغيل الإعلانات' : 'إيقاف الإعلانات'); toast(ADS.cfg.enabled ? 'الإعلانات شغّالة ✅' : 'الإعلانات اتقفلت', 'success'); } catch (e) { toast(e.message, 'error'); } });
   $('#ad_type').addEventListener('change', () => { $('#ad_bannerBox').style.display = $('#ad_type').value === 'banner' ? '' : 'none'; });
   $('#ad_imgMFile').addEventListener('change', () => adsUploadFile($('#ad_imgMFile'), $('#ad_imgM')));
   $('#ad_imgDFile').addEventListener('change', () => adsUploadFile($('#ad_imgDFile'), $('#ad_imgD')));
