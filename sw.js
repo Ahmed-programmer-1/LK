@@ -1,8 +1,8 @@
 /* ⚡ خدمة الكاش: «من الكاش فورًا» لكل الصفحات والأكواد. النسخة المحفوظة تُعتبر طازجة 30 دقيقة (من غير أي طلب شبكة)،
    وبعدها تظهر فورًا وتتجدّد في الخلفية. أي «تحديث شامل»/حفظ من الأدمن بيوصل أسرع: urls.js بيقارن site-version.js ويمسح الكاش. */
-const CACHE = 'hakim-pages-my0lxc5s';
-const IMG_CACHE = 'hakim-img-my0lxc5s', IMG_MAX = 220;      /* صور من نفس الدومين: كاش أولًا + تحديث في الخلفية + تنظيف تلقائي */
-const ASSET_CACHE = 'hakim-assets-my0lxc5s', ASSET_MAX = 220; /* ملفات الأكواد/التنسيق/الخطوط: الشبكة أولًا بمهلة قصيرة، ولو الشبكة بطيئة ينقذك الكاش */
+const CACHE = 'hakim-pages-my0ob1kt';
+const IMG_CACHE = 'hakim-img-my0ob1kt', IMG_MAX = 220;      /* صور من نفس الدومين: كاش أولًا + تحديث في الخلفية + تنظيف تلقائي */
+const ASSET_CACHE = 'hakim-assets-my0ob1kt', ASSET_MAX = 220; /* ملفات الأكواد/التنسيق/الخطوط: الشبكة أولًا بمهلة قصيرة، ولو الشبكة بطيئة ينقذك الكاش */
 const FRESH = 30 * 60 * 1000;
 const OFFLINE_URL = 'offline.html';
 const XIMG_CACHE = 'hakim-ximg-v1', XIMG_MAX = 24;      /* صور من دومينات تانية (بانرات / Supabase / CDN): العدد صغير لأن الصور الـopaque بتاخد مساحة كبيرة */
