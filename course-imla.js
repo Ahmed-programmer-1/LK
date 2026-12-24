@@ -4,7 +4,7 @@ registerCourse("course-imla", {
     "antiPopupLevel": 30
   },
   "img": "https://raw.githubusercontent.com/Ahmed-programmer-1/LK/main/images/course-imla-1797816500988.webp",
-  "name": "كورس املاء (تجربة)",
+  "name": "كورس املاء",
   "description": "",
   "category": "",
   "level": "",
