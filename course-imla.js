@@ -31,7 +31,7 @@ registerCourse("course-imla", {
     "language": "",
     "writer": "",
     "levelsCount": "واحد",
-    "status": "",
+    "status": "ongoing",
     "dubType": "",
     "subRest": false,
     "country": "",
