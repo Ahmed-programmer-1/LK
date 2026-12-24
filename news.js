@@ -1,3 +1,13 @@
 /* أخبار المنصة — تُدار من admin.html (تبويب الأخبار) */
 
-window.NEWS_ITEMS = [];
+window.NEWS_ITEMS = [
+  {
+    "id": "n1798139133386",
+    "title": "خبر تجربة",
+    "body": "نص خبر تجربة من الفحص",
+    "img": "",
+    "links": [],
+    "pinned": false,
+    "date": "2026-12-24T19:05:33.386Z"
+  }
+];
