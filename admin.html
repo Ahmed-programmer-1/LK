@@ -7230,6 +7230,9 @@ function getSiteBaseUrl() {
   const custom = (localStorage.getItem('hakim_site_url') || '').trim().replace(/\/+$/, '');
   if (custom) return custom + '/';
   if (isVps()) { const sv = (localStorage.getItem('hakim_vps_site_url') || '').trim(); if (sv) return sv.replace(/\/+$/, '') + '/'; }
+  /* لو الأدمن مفتوح من دومين خاص، العنوان ده هو عنوان الموقع (عشان متصفح جديد ما يرجّعش روابط github.io) */
+  const h = location.hostname;
+  if (!isVps() && location.protocol === 'https:' && h.includes('.') && !/\.(github\.io|local)$/.test(h) && !/^[0-9.]+$/.test(h)) return location.origin + location.pathname.replace(/[^/]*$/, '');
   const { owner, repo } = getRepoConfig();
   return `https://${String(owner || '').toLowerCase()}.github.io/${repo}/`;   /* اسم الحساب بحروف صغيرة: الدومين مش حساس لحالة الحروف، وروابط canonical/sitemap لازم تكون موحّدة */
 }
