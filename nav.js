@@ -254,6 +254,7 @@ document.addEventListener('click', function (e) {
     var now = Date.now(), c = 0;
     list.forEach(function (n) {
       if (seen.indexOf(key(n)) > -1) return;
+      if ((n.start && Date.parse(n.start) > now) || (n.end && Date.parse(n.end) <= now)) return;   /* المجدول والمنتهي ما يتعدّوش */
       var t = n.date ? Date.parse(n.date) : NaN;
       if (!isNaN(t) && now - t > 14 * 86400000) return;
       c++;
