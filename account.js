@@ -634,3 +634,73 @@
   })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* 🎁 بطاقة تجربة «مميز» يومين (الرئيسية وصفحة الباقات) — القرار كله في قاعدة البيانات (trial_status / claim_trial)، هنا عرض بس */
+(function () {
+  var H = window.HakimAccount;
+  var onHome = !!document.getElementById('continueHost'), onPlans = /\/plans(\.html)?$/.test(location.pathname);
+  if (!H || (!onHome && !onPlans)) return;
+  var KEY = 'hk_trial_ui', last = '', busy = false;
+  var NAMES = { noads: 'تصفّح بدون إعلانات', badge: 'شارة في ملفك', frame: 'إطار مميز لصورتك', batch: 'تحميل متعدد', early: 'حلقات مبكرة', hq: 'سيرفرات حصرية', priority: 'أولوية في الدعم', vote: 'تصويت المشتركين' };
+  function uid() { return H.user ? H.user.id : ''; }
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function flag(set) { try { if (set) localStorage.setItem('hk_trial_done', '1'); return localStorage.getItem('hk_trial_done') === '1'; } catch (e) { return false; } }
+  function device() { var d = ''; try { d = localStorage.getItem('hk_trial_dev') || ''; if (!d) { d = (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 40); localStorage.setItem('hk_trial_dev', d); } } catch (e) {} return d; }
+  function toast(m, t) { if (typeof window.hakimToast === 'function') window.hakimToast(m, t); else alert(m); }
+  function remove() { var c = document.getElementById('hkTrial'); if (c) c.remove(); }
+  function draw(v) {
+    var show = v && v.on && (v.s === 'eligible' || v.s === 'verify' || (v.s === 'guest' && !flag()));
+    if (!show) { remove(); return; }
+    var c = document.getElementById('hkTrial');
+    if (!c) {
+      if (!document.getElementById('hkTrialCss')) {
+        var st = document.createElement('style'); st.id = 'hkTrialCss';
+        st.textContent = '.hk-trial{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid #ffb000;background:linear-gradient(135deg,rgba(255,176,0,.16),rgba(229,32,44,.12))}.hk-trial h2{margin:0 0 4px;font-size:1.05rem}.hk-trial p{margin:0;font-size:.82rem;opacity:.85;line-height:1.7}.hk-trial button{min-height:44px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;color:#3a2000;background:linear-gradient(135deg,#fff1a8,#ffd23f 40%,#ffb000)}.hk-trial button:disabled{opacity:.6}@media(max-width:600px){.hk-trial button{width:100%}}';
+        document.head.appendChild(st);
+      }
+      c = document.createElement('section'); c.id = 'hkTrial'; c.className = 'hk-trial';
+      var at = document.getElementById('continueHost');
+      if (at) at.parentNode.insertBefore(c, at.nextSibling); else { var m = document.querySelector('main'); if (!m) return; m.insertBefore(c, m.firstChild); }
+    }
+    var list = ['حلقات بدون حد يومي'].concat((v.f || []).map(function (x) { return NAMES[x && x.k] || ''; }).filter(Boolean));
+    c.innerHTML = '<div><h2>🎁 جرّب «مميز» يومين مجانًا</h2><p>' + list.join(' · ') + '<br>إعلانات مشغّل الفيديو بتفضل شغّالة. ' + (v.s === 'guest' ? 'لازم حساب بإيميل.' : 'من غير أي دفع.') + '</p></div><button type="button">' + (v.s === 'guest' ? 'سجّل وفعّل التجربة' : 'فعّل التجربة') + '</button>';
+    c.querySelector('button').onclick = function () { click(this, v); };
+  }
+  async function click(btn, v) {
+    if (!H.user) { H.openAuth('signup'); return; }
+    if (v.s === 'verify') { toast('التجربة للحسابات اللي بإيميل مؤكد (أو دخول جوجل). أكّد إيميلك من الرسالة اللي وصلتك.', 'error'); return; }
+    if (busy) return; busy = true; btn.disabled = true;
+    var r = null; try { r = await H.rpc('claim_trial', { p_device: device() }); } catch (e) {}
+    busy = false; btn.disabled = false;
+    if (r && r.ok) {
+      flag(true); save({ u: uid(), on: true, s: 'used' }); remove();
+      try { localStorage.removeItem('hakim_ctl'); } catch (e) {}
+      try { await H.refreshControls(true); } catch (e) {}
+      toast('🎉 اتفعّلت تجربة «مميز» لمدة يومين', 'success'); return;
+    }
+    var err = r && r.error;
+    var msg = { used: 'التجربة اتستخدمت قبل كده', device: 'التجربة اتفعّلت قبل كده على الجهاز ده', network: 'وصلنا لحد التجارب من الشبكة دي، جرّب بعدين', subscriber: 'أنت مشترك بالفعل', verify: 'لازم إيميل مؤكد' }[err];
+    toast(msg || 'تعذّر التفعيل — جرّب تاني', 'error');
+    if (err === 'used' || err === 'device' || err === 'subscriber') { flag(true); save({ u: uid(), on: true, s: 'used' }); remove(); }
+  }
+  async function load() {
+    if (!H.enabled()) { remove(); return; }
+    var u = uid(), c = read();
+    if (c && c.u === u) draw(c); else remove();
+    var j = null;
+    try {
+      if (u) j = await H.rpc('trial_status', {});
+      else {
+        var cf = H.cfg(), res = await fetch(cf.url + '/rest/v1/rpc/trial_status', { method: 'POST', headers: { apikey: cf.key, Authorization: 'Bearer ' + cf.key, 'Content-Type': 'application/json' }, body: '{}' });
+        j = res.ok ? await res.json() : (res.status === 404 ? { on: false } : null);
+      }
+    } catch (e) {}
+    if (!j || uid() !== u) return;                 /* تعذّر الاتصال (أو ملف SQL لسه ما اتشغّلش لمسجّل): ما نغيّرش حاجة */
+    var v = { u: u, on: !!j.on, s: j.state || '', f: j.features || [] };
+    if (v.s === 'used') flag(true);
+    save(v); draw(v);
+  }
+  H.onChange(function () { if (last !== 'u:' + uid()) { last = 'u:' + uid(); load(); } });
+  setTimeout(function () { if (!last) { last = 'u:' + uid(); load(); } }, 2500);
+})();
