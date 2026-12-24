@@ -1,7 +1,7 @@
 /* إعدادات الإعلانات — تُدار من admin.html ← الإعلانات */
 
 window.ADS_CONFIG = {
-  "enabled": true,
+  "enabled": false,
   "rules": {
     "course": {
       "bannerTop": true,
@@ -13,26 +13,7 @@ window.ADS_CONFIG = {
       "smartLink": false
     }
   },
-  "myAds": [
-    {
-      "id": "admy1yh9eh",
-      "name": "إعلان تجربة",
-      "type": "banner",
-      "link": "https://example.com",
-      "enabled": true,
-      "weight": 1,
-      "imgMobile": "https://ahmed-programmer-1.github.io/LK/icon-512.png",
-      "imgDesktop": "https://ahmed-programmer-1.github.io/LK/icon-512.png",
-      "placements": [
-        "top"
-      ],
-      "devices": [
-        "mobile",
-        "tablet",
-        "desktop"
-      ]
-    }
-  ],
+  "myAds": [],
   "networks": [],
   "redirect": {
     "freeSteps": 1,
