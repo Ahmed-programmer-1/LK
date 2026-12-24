@@ -58,9 +58,12 @@
       if (!enabled()) return 'off';
       if (!supported()) return 'unsupported';
       try {
+        /* إذن المتصفح بيتطلب أول حاجة، والدوسة لسه «طازة» — لو استنينا تحميل OneSignal الموبايل ممكن يتجاهل الطلب */
+        if (Notification.permission === 'default') await Notification.requestPermission();
+        if (Notification.permission !== 'granted') return 'denied';
         var OS = await load();
-        if (!OS.Notifications.permission) await OS.Notifications.requestPermission();
-        if (!OS.Notifications.permission) return 'denied';
+        /* الإذن لوحده مش كفاية: لازم الاشتراك نفسه يكون مفعّل في OneSignal */
+        if (!OS.User.PushSubscription.optedIn) await OS.User.PushSubscription.optIn();
         lastId = await waitId(OS);
         if (!lastId) return 'error';
         var a = mine(); if (a.indexOf(courseId) < 0) a.push(courseId); setMine(a);
