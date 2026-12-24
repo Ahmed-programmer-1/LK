@@ -6,4 +6,4 @@ Disallow: /profile.html
 Disallow: /offline.html
 Disallow: /_export/
 
-Sitemap: https://ahmed-programmer-1.github.io/LK/sitemap.xml
+Sitemap: https://hakim-academy.online/sitemap.xml
