@@ -17,7 +17,7 @@ window.POLLS = [
     ],
     "mode": "live",
     "allowChange": true,
-    "closed": false,
+    "closed": true,
     "subsOnly": false,
     "show": "always"
   }
