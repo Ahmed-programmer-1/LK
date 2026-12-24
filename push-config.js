@@ -6,8 +6,8 @@ window.PUSH_CONFIG = {
   "templates": {
     "new_episode": {
       "name": "حلقة جديدة",
-      "heading": "تجربة",
-      "body": "اختبار اشعار"
+      "heading": "حلقة جديدة في {course} 🎬",
+      "body": "نزلت «{episode}» — شاهدها الآن!"
     },
     "many_episodes": {
       "name": "عدّة حلقات جديدة",
