@@ -41,5 +41,29 @@ window.SITE_SETTINGS = {
     "team": [],
     "updated": "٢١ ديسمبر ٢٠٢٦"
   },
-  "dailyLimit": 2
+  "dailyLimit": 2,
+  "radical": {
+    "v": 1,
+    "accounts": true,
+    "hiddenPages": [
+      "schedule"
+    ],
+    "noEmail": {
+      "on": false,
+      "domain": ""
+    },
+    "install": {
+      "mode": "visit_timer",
+      "everyMin": 10,
+      "max": 3,
+      "delay": 5,
+      "designs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
 };
