@@ -13,7 +13,26 @@ window.ADS_CONFIG = {
       "smartLink": false
     }
   },
-  "myAds": [],
+  "myAds": [
+    {
+      "id": "admy1yh9eh",
+      "name": "إعلان تجربة",
+      "type": "banner",
+      "link": "https://example.com",
+      "enabled": true,
+      "weight": 1,
+      "imgMobile": "https://ahmed-programmer-1.github.io/LK/icon-512.png",
+      "imgDesktop": "https://ahmed-programmer-1.github.io/LK/icon-512.png",
+      "placements": [
+        "top"
+      ],
+      "devices": [
+        "mobile",
+        "tablet",
+        "desktop"
+      ]
+    }
+  ],
   "networks": [],
   "redirect": {
     "freeSteps": 1,
