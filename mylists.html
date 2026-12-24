@@ -735,9 +735,17 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
     return pl ? pl.courseIds : [];
   }
 
+  /* الكورسات المحذوفة من الموقع ما تتعدّش وما تظهرش (القوائم المحفوظة نفسها ما بتتغيّرش) */
+  function liveLists() {
+    const d = hakimGetMyLists(), L = window.COURSES_LIST;
+    if (!Array.isArray(L) || !L.length) return d;
+    const f = a => (a || []).filter(id => L.includes(id));
+    return Object.assign({}, d, { favorites: f(d.favorites), following: f(d.following), later: f(d.later), playlists: d.playlists.map(p => Object.assign({}, p, { courseIds: f(p.courseIds) })) });
+  }
+
   function renderMyListsSubtabs() {
     const host = document.getElementById('myListsSubtabs');
-    const d = hakimGetMyLists();
+    const d = liveLists();
     if (!d.playlists.find(p => p.id === myListsCurrent) && myListsCurrent !== 'favorites' && myListsCurrent !== 'following' && myListsCurrent !== 'later') {
       myListsCurrent = 'favorites';
     }
@@ -805,7 +813,7 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
   async function renderMyListsGrid() {
     const grid = document.getElementById('myListsGrid');
     const emptyHost = document.getElementById('myListsEmpty');
-    const d = hakimGetMyLists();
+    const d = liveLists();
     const ids = myListsIds(myListsCurrent, d);
 
     if (ids.length === 0) {
@@ -973,7 +981,7 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
     switchTab(initialTab);
     try { localStorage.removeItem('hakim_wishlist'); } catch (e) {}
     initSuggestionForm();
-    if (initialTab === 'mylists') initMyListsTab(params.get('list') || 'favorites');
+    if (initialTab === 'mylists') { try { await hakimLoadScript('courses-list.js'); } catch (e) {} initMyListsTab(params.get('list') || 'favorites'); }
     await ({ notifications: renderNotifications, polls: renderPolls, schedule: renderSchedule }[initialTab] || (() => {}))();
   }
 
