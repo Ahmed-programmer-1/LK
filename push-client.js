@@ -31,9 +31,28 @@
   }
   function mine() { try { return JSON.parse(localStorage.getItem('hakim_push_courses')) || []; } catch (e) { return []; } }
   function setMine(a) { try { localStorage.setItem('hakim_push_courses', JSON.stringify(a)); } catch (e) {} }
-  var tag = function (id) { return 'c_' + id; };
+  /* معرّف اشتراك المتصفح في OneSignal. ممكن يتأخر بعد الإذن (أو يبقى مؤقت «local-…») فبنستنى الـUUID الحقيقي */
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var lastId = null;
+  function waitId(OS) {
+    return new Promise(function (resolve) {
+      var ps = OS.User.PushSubscription, poll, limit;
+      function check() {
+        var id = ps.id;
+        if (!id || !UUID.test(id)) return false;
+        clearInterval(poll); clearTimeout(limit); try { ps.removeEventListener('change', check); } catch (e) {}
+        resolve(id); return true;
+      }
+      if (check()) return;
+      try { ps.addEventListener('change', check); } catch (e) {}
+      poll = setInterval(check, 500);
+      limit = setTimeout(function () { clearInterval(poll); try { ps.removeEventListener('change', check); } catch (e) {} resolve(null); }, 20000);
+    });
+  }
   window.HakimPush = {
-    enabled: enabled, supported: supported, tag: tag,
+    enabled: enabled, supported: supported,
+    /* المعرّف اللي اتأكدنا منه في آخر follow/unfollow رجّع ok */
+    subscriptionId: function () { return lastId; },
     /* بيرجّع: ok | denied | unsupported | off | error */
     follow: async function (courseId) {
       if (!enabled()) return 'off';
@@ -42,14 +61,15 @@
         var OS = await load();
         if (!OS.Notifications.permission) await OS.Notifications.requestPermission();
         if (!OS.Notifications.permission) return 'denied';
-        await OS.User.addTag(tag(courseId), '1');
+        lastId = await waitId(OS);
+        if (!lastId) return 'error';
         var a = mine(); if (a.indexOf(courseId) < 0) a.push(courseId); setMine(a);
         return 'ok';
       } catch (e) { return 'error'; }
     },
     unfollow: async function (courseId) {
       if (!enabled() || !supported()) return 'off';
-      try { var OS = await load(); await OS.User.removeTag(tag(courseId)); setMine(mine().filter(function (x) { return x !== courseId; })); return 'ok'; }
+      try { var OS = await load(); lastId = await waitId(OS); if (!lastId) return 'error'; setMine(mine().filter(function (x) { return x !== courseId; })); return 'ok'; }
       catch (e) { return 'error'; }
     }
   };
