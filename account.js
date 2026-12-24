@@ -142,6 +142,15 @@
     if (!r.ok || !r.json || !r.json.access_token) return { error: authErr(r.json, r.status) };
     saveSession(r.json); await refreshProfile(); emit(); syncNow(false); return { ok: true };
   }
+  /* زر جوجل يظهر فقط لو الدخول بجوجل مفعّل في Supabase (وإلا الضغط عليه يودّي لصفحة خطأ) */
+  function googleCheck(el) {
+    var c = cfg();
+    el.classList.add('no-google');
+    tfetch(c.url + '/auth/v1/settings', { headers: { apikey: c.key } }, 6000)
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { if (j && j.external && j.external.google) el.classList.remove('no-google'); })
+      .catch(function () { el.classList.remove('no-google'); });
+  }
   function signInWithGoogle() {
     var c = cfg();
     try { sessionStorage.setItem('hakim_oauth', '1'); } catch (e) {}
@@ -314,6 +323,7 @@
 
   /* ---------------- واجهة الدخول/التسجيل ---------------- */
   var CSS = '.hk-auth-ov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.hk-auth-ov.show{display:flex}' +
+    '.hk-auth-ov.no-google #hkF_google{display:none!important}' +
     '.hk-auth{width:100%;max-width:430px;margin:auto;box-sizing:border-box;background:var(--surface,#161616);color:var(--text,#f2f2f2);border:1px solid var(--line,#2a2a2c);border-top:3px solid var(--red,#e5202c);border-radius:22px;padding:26px 28px;box-shadow:0 24px 70px rgba(0,0,0,.6);font-family:inherit}' +
     '.hk-auth h3{margin:0 0 6px;font-size:1.3rem}.hk-auth p.sub{margin:0 0 18px;font-size:.86rem;line-height:1.7;color:var(--text-muted,#9a9a9d)}' +
     '.hk-auth .tabs{display:flex;gap:4px;margin-bottom:16px;padding:4px;border-radius:14px;background:var(--surface-2,#1c1c1e);border:1px solid var(--line,#2a2a2c)}.hk-auth .tabs button{flex:1;min-height:42px;border-radius:10px;border:0;background:none;color:var(--text-muted,#9a9a9d);font:inherit;font-weight:800;cursor:pointer}.hk-auth .tabs button.on{background:var(--red,#e5202c);color:#fff}' +
@@ -367,6 +377,7 @@
     modalEl.querySelector('#hkAuthGo').addEventListener('click', submit);
     modalEl.querySelector('#hkAuthForgot').addEventListener('click', function () { setMode(mode === 'forgot' ? 'login' : 'forgot'); });
     modalEl.querySelector('#hkAuthGoogle').addEventListener('click', signInWithGoogle);
+    googleCheck(modalEl);
     modalEl.querySelector('#hkAuthEye').addEventListener('click', function () { var p = modalEl.querySelector('#hkAuthPass'), sh = p.type === 'password'; p.type = sh ? 'text' : 'password'; this.textContent = sh ? '🙈' : '👁'; });
     modalEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); submit(); } if (e.key === 'Escape') closeAuth(); });
     return modalEl;

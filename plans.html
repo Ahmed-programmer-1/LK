@@ -435,6 +435,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="منصة حكيم التعليمية"><meta property="og:title" content="الاشتراكات — منصة حكيم التعليمية"><meta property="og:description" content="باقات الاشتراك: بدون إعلانات أثناء التصفّح، وبدون إعلانات على مشغّل الفيديو بأقوى مزيل إعلانات، وشارات وإطارات مميزة لحسابك."><meta property="og:url" content="https://ahmed-programmer-1.github.io/LK/plans.html"><meta property="og:image" content="https://ahmed-programmer-1.github.io/LK/icon-512.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="الاشتراكات — منصة حكيم التعليمية"><meta name="twitter:description" content="باقات الاشتراك: بدون إعلانات أثناء التصفّح، وبدون إعلانات على مشغّل الفيديو بأقوى مزيل إعلانات، وشارات وإطارات مميزة لحسابك."><meta name="twitter:image" content="https://ahmed-programmer-1.github.io/LK/icon-512.png">
 <!-- HAKIM-OG-END -->
+<style>.pl-periods[hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -489,7 +490,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
       <div class="pl-msg" id="plMsg" role="status" aria-live="polite" hidden></div>
       <div class="pl-periods" id="plPeriods" role="tablist" aria-label="مدة الاشتراك" hidden>
         <button type="button" role="tab" data-p="month" class="on" aria-selected="true">شهر</button>
-        <button type="button" role="tab" data-p="3m" aria-selected="false">3 شهور</button>
         <button type="button" role="tab" data-p="year" aria-selected="false">سنة</button>
       </div>
       <div class="pl-grid" id="plPlans"></div>
@@ -593,7 +593,7 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
     var h = '';
     if (sub) {
       var exp = sub.expires_at ? new Date(sub.expires_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) : 'بدون انتهاء';
-      h += '<h2>✅ عضويتك الحالية: ' + E(sub.name || sub.plan) + (sub.badge ? ' <span class="pl-bdg">' + E(sub.badge) + '</span>' : '') + '</h2><p>ينتهي: <b>' + E(exp) + '</b> — بيتجدّد تلقائيًا لو الدفع مستمر.</p>' + featuresHtml(sub.features);
+      h += '<h2>✅ عضويتك الحالية: ' + E(sub.name || sub.plan) + (sub.badge ? ' <span class="pl-bdg">' + E(sub.badge) + '</span>' : '') + '</h2><p>ينتهي: <b>' + E(exp) + '</b> ' + (sub.plan === 'trial' ? ' — تجربة مجانية بتنتهي لوحدها، من غير أي خصم.' : ' — بيتجدّد تلقائيًا لو الدفع مستمر.') + '</p>' + featuresHtml(sub.features);
     } else h += '<h2>عضويتك الحالية: حساب مجاني</h2>';
     if (link) h += '<p>✓ حساب Patreon مربوط' + (link.patreon_name ? ': <b>' + E(link.patreon_name) + '</b>' : '') + '.</p><div class="row"><button type="button" class="pl-btn ghost" id="plRefresh">🔄 تحديث العضوية</button><button type="button" class="pl-btn ghost" id="plResync">🔗 مزامنة مع Patreon</button></div>';
     else h += '<p>اربط حساب Patreon أولًا (مرة واحدة) ثم اختر باقتك. حساب Patreon الواحد بيتربط بحساب واحد في الموقع.</p><div class="row"><button type="button" class="pl-btn" id="plLink">ربط حساب Patreon ↗</button></div>';
@@ -614,7 +614,7 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
   }
 
   function draw() {
-    var box = $('plPlans'); $('plPeriods').hidden = !plans.length;
+    var box = $('plPlans'); var yr = plans.some(function (p) { return p.price_year != null && p.price_year !== ''; }); $('plPeriods').hidden = !(plans.length && yr);
     var cur = sub ? sub.plan : '';
     box.innerHTML = plans.map(function (p) {
       var price = p[PN[period]], has = price != null && price !== '', mine = cur === p.id, m = Number(p.price_month || 0), per = period === '3m' ? 3 : period === 'year' ? 12 : 1, full = m * per, save = has && full > Number(price) ? Math.round((1 - Number(price) / full) * 100) : 0;
