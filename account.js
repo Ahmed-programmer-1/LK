@@ -646,11 +646,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
-/* 🎁 بطاقة تجربة «مميز» يومين (الرئيسية وصفحة الباقات) — القرار كله في قاعدة البيانات (trial_status / claim_trial)، هنا عرض بس */
+/* 🎁 بطاقة تجربة «مميز» يومين (صفحة الباقات فقط) — القرار كله في قاعدة البيانات (trial_status / claim_trial)، هنا عرض بس */
 (function () {
   var H = window.HakimAccount;
-  var onHome = !!document.getElementById('continueHost'), onPlans = /\/plans(\.html)?$/.test(location.pathname);
-  if (!H || (!onHome && !onPlans)) return;
+  var onPlans = /\/plans(\.html)?$/.test(location.pathname);
+  if (!H || !onPlans) return;
   var KEY = 'hk_trial_ui', last = '', busy = false;
   var NAMES = { noads: 'تصفّح بدون إعلانات', badge: 'شارة في ملفك', frame: 'إطار مميز لصورتك', batch: 'تحميل متعدد', early: 'حلقات مبكرة', hq: 'سيرفرات حصرية', priority: 'أولوية في الدعم', vote: 'تصويت المشتركين' };
   function uid() { return H.user ? H.user.id : ''; }
@@ -671,8 +671,8 @@
         document.head.appendChild(st);
       }
       c = document.createElement('section'); c.id = 'hkTrial'; c.className = 'hk-trial';
-      var at = document.getElementById('continueHost');
-      if (at) at.parentNode.insertBefore(c, at.nextSibling); else { var m = document.querySelector('main'); if (!m) return; m.insertBefore(c, m.firstChild); }
+      var mem = document.getElementById('plMem'), m = document.querySelector('main');
+      if (mem) mem.parentNode.insertBefore(c, mem); else { if (!m) return; m.insertBefore(c, m.firstChild); }
     }
     var list = ['حلقات بدون حد يومي'].concat((v.f || []).map(function (x) { return NAMES[x && x.k] || ''; }).filter(Boolean));
     c.innerHTML = '<div><h2>🎁 جرّب «مميز» يومين مجانًا</h2><p>' + list.join(' · ') + '<br>إعلانات مشغّل الفيديو بتفضل شغّالة. ' + (v.s === 'guest' ? 'لازم حساب بإيميل.' : 'من غير أي دفع.') + '</p></div><button type="button">' + (v.s === 'guest' ? 'سجّل وفعّل التجربة' : 'فعّل التجربة') + '</button>';
