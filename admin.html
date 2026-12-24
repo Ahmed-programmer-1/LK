@@ -1650,9 +1650,10 @@ html[data-theme="light"] .org-badge.folder { color: #b45309; }
             <div id="plnWarn" class="hint" style="display:none;color:#ffb454;margin-top:10px"></div>
           </div>
           <div class="admin-card">
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">📦 الباقات</h2><button type="button" class="btn-primary" id="plnNew">➕ باقة جديدة</button></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">📦 الباقات</h2><button type="button" class="btn-secondary" id="plnImport">⬇️ استيراد من Patreon</button><button type="button" class="btn-primary" id="plnNew">➕ باقة جديدة</button></div>
             <div id="plnList" style="margin-top:12px"></div>
           </div>
+          <div class="admin-card" id="plnImportBox" style="display:none"></div>
           <div class="admin-card" id="plnEditor" style="display:none"></div>
         </div>
         <div class="sub-panel" data-group="plans" data-sub="pmembers">
@@ -7843,7 +7844,7 @@ async function sbAdminRpc(fn, args) {
   if (!url || !serviceKey) throw new Error('من فضلك احفظ رابط ومفتاح Supabase السري في إعدادات الموقع أولًا.');
   const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
   if (!res.ok) { const e = new Error(res.status === 404 ? `الدالة ${fn} مش موجودة — شغّل ملف hakim-database.sql الجديد في Supabase` : `فشل ${fn} (${res.status})`); e.status = res.status; try { e.body = await res.text(); } catch (x) {} throw e; }
-  return res.json();
+  const txt = await res.text(); return txt ? JSON.parse(txt) : null;  /* دوال void بترجع رد فاضي */
 }
 async function sbAdminPatch(path, body) {
   const { url, serviceKey } = getSbServiceConfig();
@@ -8063,9 +8064,10 @@ async function plansInit() {
   if (!PLN.bound) {
     PLN.bound = true;
     $('#plnNew').addEventListener('click', () => plnEdit(null));
+    $('#plnImport').addEventListener('click', plnImport);
     $('#plnEditor').addEventListener('click', (e) => { const r = e.target.closest('[data-frm]'); if (r && PLN.edit) { PLN.sync(); PLN.edit.features.splice(+r.dataset.frm, 1); PLN.paint(); } });
     $('#plnEditor').addEventListener('input', (e) => { if (PLN.edit && e.target.closest('#peFeats')) PLN.sync(); });
-    $('#plnList').addEventListener('click', (e) => { const b = e.target.closest('[data-pe]'); if (b) plnEdit(b.dataset.pe); const d = e.target.closest('[data-pd]'); if (d) plnDelete(d.dataset.pd); });
+    $('#plnList').addEventListener('click', (e) => { const b = e.target.closest('[data-pe]'); if (b) plnEdit(b.dataset.pe); const d = e.target.closest('[data-pd]'); if (d) plnDelete(d.dataset.pd); const t = e.target.closest('[data-pt]'); if (t) plnTest(t.dataset.pt, t); });
     $('#plmGo').addEventListener('click', plmSearch); $('#plmQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') plmSearch(); });
     $('#plmList').addEventListener('click', (e) => { const g = e.target.closest('[data-pg]'); if (g) plmGrantOpen(g.dataset.pg); const r = e.target.closest('[data-pr]'); if (r) plmRevoke(r.dataset.pr); const u = e.target.closest('[data-pu]'); if (u) plmUnlink(u.dataset.pu); });
     $('#plgRefresh').addEventListener('click', plgLoad); $('#ppProbe').addEventListener('click', ppProbe);
@@ -8090,7 +8092,7 @@ async function plnLoad() {
   w.style.display = msgs.length ? '' : 'none'; w.innerHTML = msgs.map(escapeHtml).join('<br>');
   $('#plnList').innerHTML = PLN.plans.map(p => {
     const subs = (t.by_plan && t.by_plan[p.id]) || 0;
-    return `<div class="admin-card" style="margin:0 0 10px;padding:12px;${p.active ? '' : 'opacity:.7'}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:1.05rem">${escapeHtml(p.name)}</b> <code dir="ltr">${escapeHtml(p.id)}</code>${p.popular ? ' <span class="pill-ok">الأشهر</span>' : ''}${p.active ? '' : ' <span class="pill-warn">موقوفة (مش ظاهرة للبيع)</span>'} <span class="hint" style="margin:0">${subs} مشترك</span><span style="flex:1"></span><button type="button" class="btn-secondary" data-pe="${escapeHtml(p.id)}">✏️ تعديل</button><button type="button" class="btn-secondary" data-pd="${escapeHtml(p.id)}" style="color:#ff7b84">🗑️</button></div>
+    return `<div class="admin-card" style="margin:0 0 10px;padding:12px;${p.active ? '' : 'opacity:.7'}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:1.05rem">${escapeHtml(p.name)}</b> <code dir="ltr">${escapeHtml(p.id)}</code>${p.popular ? ' <span class="pill-ok">الأشهر</span>' : ''}${p.active ? '' : ' <span class="pill-warn">موقوفة (مش ظاهرة للبيع)</span>'} <span class="hint" style="margin:0">${subs} مشترك</span><span style="flex:1"></span><button type="button" class="btn-secondary" data-pe="${escapeHtml(p.id)}">✏️ تعديل</button><button type="button" class="btn-secondary" data-pd="${escapeHtml(p.id)}" style="color:#ff7b84">🗑️</button>${p.id === 'trial' ? '' : `<button type="button" class="btn-secondary" data-pt="${escapeHtml(p.id)}">🧪 اختبر الباقة</button>`}</div>
       <div class="hint" style="margin:6px 0">شهر ${plnMoney(p, p.price_month)} · 3 شهور ${plnMoney(p, p.price_3m)} · سنة ${plnMoney(p, p.price_year)} · Tier: <code dir="ltr">${escapeHtml(p.patreon_tier_id || '—')}</code> · روابط: ${Object.keys(p.checkout || {}).length}/3</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${(p.features || []).map(f => { const lib = window.HK_FEATURE && HK_FEATURE(f); return `<span class="chip" style="${lib && lib.fire ? 'border-color:#ff7a00;color:#ffb454' : ''}">${escapeHtml((window.HK_FEATURE_ICON ? HK_FEATURE_ICON(f) : '') + ' ' + (window.HK_FEATURE_TEXT ? HK_FEATURE_TEXT(f) : f.label || f.k))}${lib && lib.live === false ? ' 🚧' : ''}</span>`; }).join('') || '<span class="hint" style="margin:0">من غير مزايا</span>'}</div></div>`;
   }).join('') || '<p class="hint">مفيش باقات. اضغط «➕ باقة جديدة».</p>';
@@ -8141,6 +8143,126 @@ function plnEdit(id) {
     try { await sbAdminRpc('admin_save_plan', { p: body }); toast('اتحفظت الباقة ✅', 'success'); ed.style.display = 'none'; await plnLoad(); } catch (e) { toast(plnErr(e), 'error'); } finally { setOverlay(false); }
   });
   ed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+/* 🧪 فحص باقة واحدة: إعدادها + دالة Patreon + مطابقة Patreon نفسه + هل حصل تفعيل بدفع حقيقي. ما بيقولش «شغالة» إلا لو فيه دليل دفع. */
+async function plnPatreonCheck() {
+  const r = await __nativeFetch(ppBase() + '/functions/v1/patreon/check', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', apikey: SEC.anon, Authorization: 'Bearer ' + SEC.anon, 'x-admin-token': SEC.token }, body: '{}' });
+  if (r.status === 404) return { ok: false, reason: 'old_function' };
+  if (r.status === 401) return { ok: false, reason: 'session' };
+  return await r.json();
+}
+const PLT_WHY = { old_function: 'دالة patreon المنشورة قديمة — انشر النسخة الجديدة', no_token: 'ناقص السر PATREON_CREATOR_TOKEN في Supabase', bad_token: 'Patreon رفض التوكن (غلط أو منتهي) — حدّث PATREON_CREATOR_TOKEN', session: 'جلسة الأدمن انتهت — سجّل الدخول تاني', patreon: 'Patreon ما ردّش صح — جرّب بعد شوية', network: 'مفيش اتصال بدالة patreon' };
+async function plnTest(id, btn) {
+  const p = PLN.plans.find(x => x.id === id); if (!p) return;
+  const card = btn.closest('.admin-card'); let out = card.querySelector('.plt-out');
+  if (!out) { out = document.createElement('div'); out.className = 'plt-out'; out.style.marginTop = '8px'; card.appendChild(out); }
+  btn.disabled = true; out.textContent = 'بفحص...';
+  const rows = []; const add = (st, t) => rows.push([st, t]);
+  let onPatreon = false, paidAt = '';
+  try {
+    const tier = String(p.patreon_tier_id || ''), price = Number(p.price_month || 0), link = String((p.checkout || {}).month || '');
+    add(price > 0 ? 'ok' : 'bad', price > 0 ? 'السعر الشهري: ' + plnMoney(p, price) : 'مفيش سعر شهري');
+    add(tier ? 'ok' : 'bad', tier ? 'Tier ID: ' + tier : 'مفيش Patreon Tier ID');
+    let u = null; try { u = new URL(link); } catch (e) {}
+    if (!u || u.protocol !== 'https:' || !/(^|\.)patreon\.com$/.test(u.hostname)) add('bad', link ? 'رابط الشهر مش رابط Patreon سليم' : 'مفيش رابط اشتراك شهري');
+    else if (u.searchParams.get('rid') && u.searchParams.get('rid') !== tier) add('bad', 'رقم rid في الرابط مختلف عن Tier ID');
+    else add(u.searchParams.get('rid') ? 'ok' : 'warn', u.searchParams.get('rid') ? 'رابط الشهر مطابق للـTier' : 'الرابط مفيهوش rid — مش هيفتح الباقة دي تحديدًا');
+    for (const [k, col, l] of [['3m', 'price_3m', '3 شهور'], ['year', 'price_year', 'سنة']]) if (p[col] != null && p[col] !== '' && !(p.checkout || {})[k]) add('warn', 'فيه سعر «' + l + '» من غير رابط اشتراك');
+    try {
+      const h = await (await __nativeFetch(ppBase() + '/functions/v1/patreon/health', { cache: 'no-store' })).json();
+      const miss = Object.entries(h.secrets || {}).filter(x => !x[1]).map(x => x[0]);
+      add(h.ok && h.service && !miss.length ? 'ok' : 'bad', h.ok && !miss.length ? 'دالة patreon شغالة والأسرار الأساسية موجودة' : 'دالة patreon ناقصها: ' + (miss.join('، ') || 'الاتصال'));
+    } catch (e) { add('bad', PLT_WHY.network); }
+    let c; try { c = await plnPatreonCheck(); } catch (e) { c = { ok: false, reason: 'network' }; }
+    if (!c || !c.ok) add('warn', 'ما اتأكدتش من Patreon: ' + (PLT_WHY[c && c.reason] || (c && c.reason) || 'سبب غير معروف'));
+    else {
+      onPatreon = true;
+      add(c.published ? 'ok' : 'bad', c.published ? 'صفحة Patreon منشورة' : 'صفحة Patreon لسه مش منشورة (Publish) — محدش يقدر يدفع');
+      const t = (c.tiers || []).find(x => String(x.id) === tier);
+      if (!t) add('bad', 'رقم الـTier ده مش موجود في صفحتك على Patreon');
+      else {
+        add('ok', 'الـTier موجود في Patreon: ' + t.title);
+        add(t.amount_cents === Math.round(price * 100) ? 'ok' : 'bad', t.amount_cents === Math.round(price * 100) ? 'السعر مطابق لـPatreon' : 'السعر مختلف: Patreon ' + (t.amount_cents / 100) + ' والموقع ' + price);
+        add(t.published ? 'ok' : 'bad', t.published ? 'الباقة منشورة في Patreon' : 'الباقة مش منشورة في Patreon');
+      }
+    }
+    try {
+      const ev = (await sbAdminRpc('admin_sub_events', { p_limit: 300 })) || [];
+      const paid = ev.find(e => e.kind === 'patreon_apply' && e.plan === id); if (paid) paidAt = new Date(paid.at).toLocaleString('ar-EG');
+      add(ev.some(e => e.kind === 'webhook_ok') ? 'ok' : 'info', ev.some(e => e.kind === 'webhook_ok') ? 'Webhook وصل للموقع قبل كده' : 'مفيش Webhook في آخر 300 حدث');
+      add(paid ? 'ok' : 'info', paid ? 'آخر تفعيل من Patreon للباقة دي: ' + paidAt : 'لسه مفيش تفعيل من Patreon للباقة دي');
+    } catch (e) { add('warn', 'ما قدرتش أقرا سجل الاشتراكات'); }
+    if (!p.active) add('info', 'الباقة مخفية عن الزوار (مش «ظاهرة للبيع»)');
+    const bad = rows.filter(r => r[0] === 'bad').length;
+    const verdict = bad ? '❌ الباقة لسه مش جاهزة — عدد المشاكل: ' + bad
+      : !onPatreon ? '⚠️ إعداد الموقع سليم، لكن ما قدرتش أتأكد من Patreon'
+      : !paidAt ? '🟡 الإعداد مطابق لـPatreon — لسه ما اتجربتش بدفع حقيقي'
+      : '✅ الباقة شغالة (اتفعّلت من Patreon فعلًا: ' + paidAt + ')';
+    out.innerHTML = '<div style="font-weight:800;margin-bottom:4px">' + escapeHtml(verdict) + '</div>' + rows.map(r => '<div class="hint" style="margin:0">' + RT_ICON[r[0]] + ' ' + escapeHtml(r[1]) + '</div>').join('');
+  } finally { btn.disabled = false; }
+}
+/* ⬇️ استيراد من Patreon: بيعرض الفرق الأول، ومفيش حفظ غير بعد «تطبيق». بيغيّر Tier ID والسعر الشهري ورابط الشهر (والعملة لو مختلفة) بس. */
+const plnNorm = (s) => String(s || '').replace(/[\u064B-\u0652\u0640]/g, '').trim().toLowerCase();
+function plnTierLink(tier, vanity) {
+  let u = String(tier.url || '').trim(); if (u.startsWith('/')) u = 'https://www.patreon.com' + u;
+  if (/^https:\/\/(www\.)?patreon\.com\//.test(u) && u.includes(tier.id)) return u;
+  return vanity ? 'https://www.patreon.com/checkout/' + encodeURIComponent(vanity) + '?rid=' + tier.id : '';
+}
+function plnImportPlan(c, plans) {
+  const out = [], skipped = [], used = new Set();
+  const mine = plans.filter(p => p.id !== 'trial');
+  const tiers = (c.tiers || []).filter(t => t.amount_cents > 0).sort((a, b) => a.amount_cents - b.amount_cents);
+  const pick = new Map();
+  tiers.forEach(t => { const p = mine.find(x => String(x.patreon_tier_id || '') === t.id); if (p) { pick.set(t.id, p); used.add(p.id); } });
+  tiers.forEach(t => {
+    if (pick.has(t.id)) return;
+    const same = mine.filter(x => !used.has(x.id) && plnNorm(x.name) === plnNorm(t.title));
+    if (same.length === 1 && tiers.filter(y => plnNorm(y.title) === plnNorm(t.title)).length === 1) { pick.set(t.id, same[0]); used.add(same[0].id); }
+  });
+  tiers.forEach(t => {
+    const p = pick.get(t.id); if (!p) { skipped.push(t.title + ' (' + (t.amount_cents / 100) + '): مفيش باقة في الموقع بنفس الاسم'); return; }
+    const link = plnTierLink(t, c.vanity), price = t.amount_cents / 100, cur = String(c.currency || p.currency || 'USD').toUpperCase(), diff = [];
+    if (String(p.patreon_tier_id || '') !== t.id) diff.push(['Tier ID', p.patreon_tier_id || '—', t.id]);
+    if (Number(p.price_month || 0) !== price) diff.push(['السعر الشهري', p.price_month == null ? '—' : p.price_month, price]);
+    if (link && (p.checkout || {}).month !== link) diff.push(['رابط الشهر', (p.checkout || {}).month || '—', link]);
+    if (cur !== (p.currency || 'USD')) diff.push(['العملة', p.currency || 'USD', cur]);
+    const stale = [['3m', 'price_3m', '3 شهور'], ['year', 'price_year', 'سنة']].filter(([k, col]) => p[col] != null && p[col] !== '' && !(p.checkout || {})[k]);
+    out.push({ plan: p, tier: t, link, price, cur, diff, stale, warn: [!t.published ? 'الباقة مش منشورة في Patreon' : '', !link ? 'ما قدرتش أعمل رابط' : ''].filter(Boolean) });
+  });
+  return { out, skipped };
+}
+function plnImportBody(x, clearStale) {
+  const p = x.plan, co = Object.assign({}, p.checkout || {}); if (x.link) co.month = x.link;
+  const body = { id: p.id, name: p.name, badge: p.badge || '', sort: p.sort || 0, currency: x.cur, price_month: String(x.price), price_3m: p.price_3m == null ? null : String(p.price_3m), price_year: p.price_year == null ? null : String(p.price_year), active: !!p.active, popular: !!p.popular, patreon_tier_id: x.tier.id, checkout: co, features: p.features || [] };
+  if (clearStale) x.stale.forEach(([, col]) => { body[col] = null; });
+  return body;
+}
+async function plnImport() {
+  const box = $('#plnImportBox'), btn = $('#plnImport'); btn.disabled = true; box.style.display = ''; box.textContent = 'بقرا صفحتك من Patreon...';
+  const close = () => { box.style.display = 'none'; box.innerHTML = ''; };
+  try {
+    let c; try { c = await plnPatreonCheck(); } catch (e) { c = { ok: false, reason: 'network' }; }
+    if (!c || !c.ok) { box.textContent = '❌ ' + (PLT_WHY[c && c.reason] || (c && c.reason) || 'سبب غير معروف'); return; }
+    PLN.plans = await sbAdminRpc('admin_list_plans', {});
+    const r = plnImportPlan(c, PLN.plans), changes = r.out.filter(x => x.diff.length || x.stale.length), anyStale = changes.some(x => x.stale.length);
+    const line = (t) => '<div class="hint" style="margin:0;word-break:break-all">' + t + '</div>';
+    box.innerHTML = '<h3 style="margin:0 0 8px">⬇️ اللي جه من Patreon</h3>' +
+      r.out.map(x => '<div style="margin-bottom:8px"><b>' + escapeHtml(x.plan.name) + '</b> ← ' + escapeHtml(x.tier.title) + (x.diff.length ? '' : ' ✅ مطابقة') +
+        x.diff.map(d => line(escapeHtml(d[0] + ': ' + d[1] + ' ← ' + d[2]))).join('') +
+        x.stale.map(s => line('⚠️ سعر «' + s[2] + '» (' + escapeHtml(String(x.plan[s[1]])) + ') من غير رابط')).join('') +
+        x.warn.map(w => line('⚠️ ' + escapeHtml(w))).join('') + '</div>').join('') +
+      r.skipped.map(s => line('⏭️ ' + escapeHtml(s))).join('') +
+      (!r.out.length ? line('مفيش باقات مدفوعة مطابقة.') : '') +
+      (anyStale ? '<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="plnImpClear"> امسح أسعار 3 شهور/السنة اللي من غير رابط</label>' : '') +
+      '<div style="display:flex;gap:8px;margin-top:8px">' + (changes.length ? '<button type="button" class="btn-primary" id="plnImpApply">✅ تطبيق</button>' : '') + '<button type="button" class="btn-secondary" id="plnImpClose">إغلاق</button></div>';
+    $('#plnImpClose').onclick = close;
+    if ($('#plnImpApply')) $('#plnImpApply').onclick = async function () {
+      this.disabled = true; const clear = !!($('#plnImpClear') && $('#plnImpClear').checked); let ok = 0; const fail = [];
+      for (const x of changes) { if (!x.diff.length && !(clear && x.stale.length)) continue; try { await sbAdminRpc('admin_save_plan', { p: plnImportBody(x, clear) }); ok++; } catch (e) { fail.push(x.plan.name + ': ' + plnErr(e)); } }
+      if (fail.length) box.textContent = '❌ اتحفظ ' + ok + ' وفشل: ' + fail.join(' — '); else { close(); toast('اتحفظ ' + ok + ' باقة من Patreon ✅', 'success'); }
+      await plnLoad();
+    };
+  } catch (e) { box.textContent = '❌ ' + plnErr(e); } finally { btn.disabled = false; }
 }
 async function plnDelete(id) {
   const p = PLN.plans.find(x => x.id === id); if (!p || !confirm(`تحذف باقة «${p.name}»؟ (مينفعش لو فيها مشتركين شغّالين)`)) return;
