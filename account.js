@@ -218,7 +218,7 @@
     try {
       var blob = await squareBlob(file, 256);
       var res = await authed('/storage/v1/object/avatars/' + uid + '/avatar.jpg', { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: blob });
-      if (!res.ok) return { error: res.status === 404 || res.status === 400 ? 'مخزن الصور مش جاهز — شغّل hakim-database.sql في Supabase' : 'تعذّر رفع الصورة (' + res.status + ')' };
+      if (!res.ok) return { error: res.status === 404 || res.status === 400 ? 'رفع الصور مش متاح دلوقتي، حاول بعدين' : 'تعذّر رفع الصورة (' + res.status + ')' };
       var c = cfg();
       return updateProfile({ avatar_url: c.url + '/storage/v1/object/public/avatars/' + uid + '/avatar.jpg?v=' + Date.now() });
     } catch (e) { return { error: e.message }; }
@@ -238,7 +238,7 @@
     var uid = A.session && A.session.user && A.session.user.id; if (!uid) return { error: 'سجّل دخولك الأول' };
     try { await authed('/storage/v1/object/avatars/' + uid + '/avatar.jpg', { method: 'DELETE' }); } catch (e) {}
     var res = await authed('/rest/v1/rpc/delete_my_account', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-    if (!res.ok) return { error: res.status === 404 ? 'الميزة دي محتاجة تشغّل hakim-database.sql في Supabase' : 'تعذّر حذف الحساب (' + res.status + ')' };
+    if (!res.ok) return { error: res.status === 404 ? 'الميزة دي مش متاحة دلوقتي، حاول بعدين' : 'تعذّر حذف الحساب (' + res.status + ')' };
     wipeSynced(); saveSession(null); emit(); return { ok: true };
   }
 
@@ -301,7 +301,7 @@
       if (owner && owner !== uid) wipeSynced();           /* جهاز مشترك: ما نخلطش بيانات مستخدمين */
       _set.call(localStorage, 'hakim_sync_owner', uid);
       var res = await authed('/rest/v1/user_sync?select=data&user_id=eq.' + encodeURIComponent(uid));
-      if (!res.ok) { S.err = res.status === 404 ? 'مزامنة الحساب محتاجة تشغّل hakim-database.sql' : 'تعذّرت المزامنة (' + res.status + ')'; return { error: S.err }; }
+      if (!res.ok) { S.err = res.status === 404 ? 'المزامنة مش متاحة دلوقتي، حاول بعدين' : 'تعذّرت المزامنة (' + res.status + ')'; return { error: S.err }; }
       var rows = await res.json(), remote = rows[0] && rows[0].data, changed = false;
       if (remote && remote.v) changed = merge(remote);
       var blob = buildBlob();

@@ -901,7 +901,7 @@ window.addEventListener('resize', () => document.querySelectorAll('.mylists-drop
     if (!p) {
       /* بدل "جارٍ التحميل" للأبد: نقول السبب الحقيقي (الصف مش موجود / فشل الاتصال) ونوفّر زر إعادة المحاولة */
       const why = acc.profileError || '';
-      const msg = why === 'missing' ? 'حسابك اتسجّل بس ملفك الشخصي لسه ما اتجهّزش على السيرفر. (للأدمن: شغّل hakim-database.sql في Supabase وتأكد من الـtrigger وسياسات RLS على جدول profiles.)'
+      const msg = why === 'missing' ? 'حسابك اتسجّل بس ملفك الشخصي لسه ما اتجهّزش على السيرفر.'
         : (why === 'http401' || why === 'http403') ? 'السيرفر رفض قراءة ملفك الشخصي (' + esc(why) + '). غالبًا صلاحيات جدول profiles ناقصة في Supabase. (للأدمن: شغّل hakim-database-all.sql كامل — القسم الأخير فيه بيمنح الصلاحيات.) لو المشكلة بس في الجلسة، جرّب تسجيل الخروج والدخول من جديد.'
         : why ? 'تعذّر تحميل ملفك الشخصي دلوقتي (' + esc(why) + ') — غالبًا النت بطيء أو السيرفر مشغول.' : 'جارٍ تحميل ملفك...';
       root.innerHTML = '<div class="pf-card pf-center"><p class="pf-sub" style="margin:0 0 ' + (why ? '14' : '0') + 'px">' + msg + '</p>' + (why ? '<button type="button" class="pf-btn primary" id="pfRetry">🔄 إعادة المحاولة</button>' : '') + '</div>';
